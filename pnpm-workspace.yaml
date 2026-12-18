@@ -25,3 +25,8 @@ overrides:
   "cross-spawn@<7.1.1": ">=7.1.1 <8"
   "fflate@<0.7.5": ">=0.7.5 <0.9"
   "ws@<8.23.0": ">=8.23.0 <9"
+# Install scripts reviewed: wrangler (deploy CLI) works without them – esbuild ships its
+# binary as an optional dependency and workerd is only needed for `wrangler dev`.
+allowBuilds:
+  esbuild: false
+  workerd: false
