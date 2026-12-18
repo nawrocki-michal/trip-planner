@@ -1,3 +1,4 @@
+import { callFetch } from './blob.ts';
 import { isSlug } from './slug.ts';
 
 /**
@@ -35,7 +36,7 @@ export class SupabaseEventSink implements EventSink {
   private readonly projectUrl: string;
   private readonly serviceKey: string;
   private readonly fetchImpl: typeof fetch;
-  constructor(projectUrl: string, serviceKey: string, fetchImpl: typeof fetch = fetch) {
+  constructor(projectUrl: string, serviceKey: string, fetchImpl: typeof fetch = callFetch) {
     this.projectUrl = projectUrl;
     this.serviceKey = serviceKey;
     this.fetchImpl = fetchImpl;

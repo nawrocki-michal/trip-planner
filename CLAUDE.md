@@ -8,7 +8,7 @@ Serwer MCP, który w rozmowie z Claude prowadzi podróżnika przez planowanie wy
 
 ## Gdzie czego szukać
 
-- `ROADMAP.md` – fazy, zakres, kryteria ukończenia. **Bieżąca faza: 7 (zamknięta beta)** – kod faz 0–7 jest w repo; co wymaga kont, wdrożenia albo ludzi, opisuje status przy każdej fazie w `ROADMAP.md` (aktualizuj go po każdym kroku).
+- `ROADMAP.md` – fazy, zakres, kryteria ukończenia. **Bieżąca faza: 7 (zamknięta beta)** – kod faz 0–7 jest w repo, demo renderera online (https://trip-planner-web-5xf.pages.dev); co wymaga kont, wdrożenia albo ludzi, opisuje status przy każdej fazie w `ROADMAP.md` (aktualizuj go po każdym kroku).
 - `docs/architecture.md` – komponenty, model danych, narzędzia MCP, ingest inspiracji, renderer, wymagania OAuth.
 - `docs/flow-rozmowy.md` – jak serwer prowadzi rozmowę od wywołania do linku (następny krok, brak pętli).
 - `docs/onboarding.md` – drzewo pytań, brief i statusy pól, wybór kolejnych pytań, mapowanie pól na moduły.
@@ -106,3 +106,6 @@ Dopisuj tu każdą podjętą decyzję z datą i jednym zdaniem uzasadnienia.
 - 2026-10-25 – Budżet na osobę (O3, kwota w zł) pytany w rundzie z dojazdem; nowy moduł `offers` (zakładka Propozycje): noclegi, gdy nie ma rezerwacji, loty i płatne atrakcje w budżecie, ceny orientacyjne ze źródłami.
 - 2026-12-17 – Jedno okno na cały flow: po „Generuj plan” formularz pokazuje postęp, podgląd i publikację (ukryte narzędzie `trip_progress`), a narzędzia planu nie mają własnych widgetów – w claude.ai każdy widget otwierał nowe okno, a wiadomość z przycisku potrafiła zginąć. Każda zmiana flow = test e2e całej ścieżki (`apps/widgets/test/e2e`) przed oddaniem.
 - 2026-12-18 – Publiczny projekt portfolio **Trip Planner** (dawniej Ruszamy): język angielski, licencja MIT, bez własnej domeny – każdy stawia go u siebie (adresy w `.env`, przykłady `*.example`); publikacja jako nowe repozytorium z jednym commitem.
+- 2026-12-18 – Publiczne demo tylko renderera (Cloudflare Pages `trip-planner-web` + Supabase eu-central-1, 6 podróży demo), bez hostowanego serwera MCP; landing prowadzi do demo i repozytorium zamiast obiecywać konektor.
+- 2026-12-18 – Ścisła CSP bez `'unsafe-inline'`: motyw wstrzykiwany jako konstruowany arkusz (`adoptCss`), jedyny zewnętrzny host to OpenFreeMap; ta sama polityka w funkcji `/t/` i w `_headers`.
+- 2026-12-18 – Strony prawne demo bez danych osobowych (kontakt przez GitHub Issues); szablony pełnej usługi w `docs/legal/`.

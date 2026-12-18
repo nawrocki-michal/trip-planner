@@ -6,7 +6,7 @@ Kolejność faz wynika z dwóch zasad:
 2. **Najpierw pełna pętla, potem bogactwo.** Faza 4 kończy się pierwszym przejściem „od rozmowy do linku” w wersji tekstowej. Widgety i TikTok dokładamy do działającej pętli.
 
 > **Status (aktualizowany po każdym kroku).** Legenda: `[x]` zrobione i przetestowane · `[~]` kod gotowy, wymaga kroku poza repo (konto, wdrożenie, ludzie) · `[ ]` nie zaczęte.
-> Ostatnia aktualizacja: 2026-10-24, koniec sesji (92 testy, 27 e2e lokalnie; CI: `check` ✅, `visual` ❌ na Linuksie). Otwarte kwestie i kolejne kroki: `docs/stan-projektu.md`.
+> Ostatnia aktualizacja: 2026-12-18 (109 testów Vitest + 1 z Postgresem, 24 Playwright renderera, 6 e2e widgetów; CI na `main`: `check` ✅, `visual` ✅). Publiczne demo aplikacji podróży: https://trip-planner-web-5xf.pages.dev (serwer MCP nie jest hostowany). Otwarte kwestie i kolejne kroki: `docs/stan-projektu.md`.
 
 Rozmiary: **S** – kilka dni, **M** – ok. tydzień, **L** – 2+ tygodnie (pracując z Claude Code).
 
@@ -18,10 +18,10 @@ Rozmiary: **S** – kilka dni, **M** – ok. tydzień, **L** – 2+ tygodnie (pr
 
 - [x] Nazwa produktu – **Trip Planner**, projekt open source bez własnej domeny (każdy stawia go u siebie). Nazwa w jednym miejscu (`packages/i18n`, `brand.name`).
 - [x] Monorepo (pnpm workspaces): `packages/schema`, `apps/mcp-server`, `apps/widgets`, `apps/renderer`, `fixtures/`, `docs/` (+ `packages/i18n`, `theme`, `dom`, `onboarding`, `publish`).
-- [~] Hosting – decyzja: Fly.io (MCP), Supabase (Postgres + Storage, UE), Cloudflare Pages + Functions (renderer, OG). Konfiguracja w repo; konta do założenia.
+- [~] Hosting – decyzja: Fly.io (MCP), Supabase (Postgres + Storage, UE), Cloudflare Pages + Functions (renderer, OG). Renderer i demo wdrożone (18.12: Supabase `trip-planner` eu-central-1, Pages `trip-planner-web`); serwer MCP na Fly – jeszcze nie.
 - [~] Dostawca OAuth – decyzja: WorkOS AuthKit (DCR + CIMD, PKCE S256, rotacja). Serwer jest resource serverem (JWT/JWKS); konto WorkOS założone (Staging, `.env` uzupełniony, Resource Indicator dodany); do włączenia w panelu: CIMD i DCR.
 - [x] Geokodowanie – Nominatim domyślnie, Google Places (New) za flagą `GEOCODER=google`; cache 30 dni; limit 60 miejsc/podróż.
-- [~] CI (GitHub Actions): lint (Biome), typecheck, testy z Postgresem, build ✅; e2e Playwright – porównanie z PoC nie przechodzi na Linuksie (czcionki, patrz `docs/stan-projektu.md`).
+- [x] CI (GitHub Actions): lint (Biome), typecheck, testy z Postgresem, build ✅; e2e Playwright z porównaniem z PoC ✅ (od 18.12 – PoC dostaje te same pliki czcionek co aplikacja).
 
 **Gotowe, gdy:** `pnpm install && pnpm test` przechodzi na pustym szkielecie, decyzje wpisane do sekcji „Decyzje” w `CLAUDE.md`.
 
@@ -60,7 +60,7 @@ Rozmiary: **S** – kilka dni, **M** – ok. tydzień, **L** – 2+ tygodnie (pr
 
 **Gotowe, gdy:** link do Kronplatz wysłany w WhatsAppie/Messengerze ma podgląd z obrazkiem, instaluje się na ekranie głównym i otwiera bez internetu.
 
-**Status:** ✅ Zrobione lokalnie (e2e: OG 1200×630, manifest, offline po pierwszej wizycie, beacon). Do sprawdzenia po wdrożeniu: podgląd w WhatsAppie/Messengerze na prawdziwym linku.
+**Status:** ✅ Zrobione i wdrożone (18.12): 6 podróży demo na https://trip-planner-web-5xf.pages.dev, OG, manifest i beacon działają na produkcji; strony mają ścisłą Content-Security-Policy. Do sprawdzenia ręcznie na telefonie: podgląd w WhatsAppie/Messengerze, instalacja, tryb samolotowy (checklista w `docs/stan-projektu.md`).
 
 ---
 
@@ -134,15 +134,15 @@ Rozmiary: **S** – kilka dni, **M** – ok. tydzień, **L** – 2+ tygodnie (pr
 
 **Cel:** prawdziwi podróżnicy, prawdziwe wyjazdy, mierzalne wyniki.
 
-- [~] Landing z przykładowymi aplikacjami (Kronplatz + 2–3 inne) i instrukcją dodania konektora w Claude w 30 sekund (wideo + zrzuty, przycisk „kopiuj adres”).
-- [~] Regulamin, polityka prywatności, RODO – projekty w `apps/renderer/*.html`, do weryfikacji prawnej i uzupełnienia danych firmy.
+- [~] Landing z przykładowymi aplikacjami (6 podróży) i przyciskami do demo i repozytorium; zamiast instrukcji konektora sekcja „Run it yourself” (hostowanego konektora jeszcze nie ma). Instrukcja konektora wraca po wdrożeniu serwera MCP.
+- [~] Regulamin i polityka prywatności: demo ma własne krótkie strony bez placeholderów (bez kont, statystyki bez ciasteczek); szablony dla pełnej usługi w `docs/legal/` – do weryfikacji prawnej przed hostowanym serwerem.
 - [x] Kolejne sceny motywów: `sea`, `city`.
 - [ ] 20–30 podróży beta, rozmowy z użytkownikami (ludzie).
 - [x] Metryki (`pnpm metrics`, tabela `trip_events`): % onboardingów kończących się publikacją, czas do pierwszej wartości, czas do publikacji, unikalni odbiorcy na podróż, kliknięcia CTA → nowe podróże.
 
 **Gotowe, gdy:** ≥ 50% rozpoczętych onboardingów kończy się publikacją, a średnio każda podróż ma ≥ 2 odbiorców poza autorem.
 
-**Status:** 🟡 Landing, projekty dokumentów prawnych, sceny `sea`/`city` i metryki gotowe. Wideo/zrzuty do instrukcji, weryfikacja prawna i sama beta – poza repo.
+**Status:** 🟡 Landing (wdrożony), strony prawne demo, sceny `sea`/`city` i metryki gotowe. Hostowany serwer MCP, weryfikacja prawna szablonów i sama beta – poza repo.
 
 ---
 

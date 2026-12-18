@@ -91,9 +91,6 @@ export const en = {
 
   'pwa.install': 'Add to home screen',
 
-  'landing.copied': 'Address copied',
-  'landing.selected': 'Address selected – copy it manually',
-
   'w.loading': 'Waiting for data…',
   'w.dont_know': 'Not sure / suggest something',
   'w.submit': 'Save answers',

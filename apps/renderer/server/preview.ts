@@ -6,7 +6,7 @@
 import { readFile } from 'node:fs/promises';
 import { createServer } from 'node:http';
 import { extname, join, normalize, resolve, sep } from 'node:path';
-import { handleRequest } from '@trip-planner/publish';
+import { handleRequest, SECURITY_HEADERS } from '@trip-planner/publish';
 import { FsBlobStore, JsonlEventSink } from '@trip-planner/publish/node';
 
 const root = resolve(import.meta.dirname, '../../..');
@@ -55,7 +55,11 @@ createServer(async (req, res) => {
     const path = normalize(join(dist, file));
     if (!path.startsWith(dist + sep)) throw Object.assign(new Error('bad path'), { code: 'ENOENT' });
     const body = await readFile(path);
-    res.writeHead(200, { 'content-type': TYPES[extname(path)] ?? 'application/octet-stream' });
+    // Same headers as public/_headers on Cloudflare Pages.
+    res.writeHead(200, {
+      ...SECURITY_HEADERS,
+      'content-type': TYPES[extname(path)] ?? 'application/octet-stream',
+    });
     res.end(body);
   } catch (err) {
     res.writeHead((err as NodeJS.ErrnoException).code === 'ENOENT' ? 404 : 500);

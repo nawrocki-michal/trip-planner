@@ -1,3 +1,9 @@
+/**
+ * Global fetch called as a plain function. Cloudflare Workers throw "Illegal invocation"
+ * when `fetch` is stored on an object and called as `this.fetchImpl(...)`.
+ */
+export const callFetch: typeof fetch = (input, init) => fetch(input, init);
+
 export type Bytes = Uint8Array<ArrayBuffer>;
 
 /** Object storage for published trips. Keys look like "trips/{slug}/trip.json". */
@@ -33,7 +39,7 @@ export class MemoryBlobStore implements BlobStore {
 export class HttpBlobReader implements BlobReader {
   private readonly baseUrl: string;
   private readonly fetchImpl: typeof fetch;
-  constructor(baseUrl: string, fetchImpl: typeof fetch = fetch) {
+  constructor(baseUrl: string, fetchImpl: typeof fetch = callFetch) {
     this.baseUrl = baseUrl;
     this.fetchImpl = fetchImpl;
   }
@@ -58,7 +64,7 @@ export class SupabaseBlobStore implements BlobStore {
   private readonly bucket: string;
   private readonly serviceKey: string;
   private readonly fetchImpl: typeof fetch;
-  constructor(projectUrl: string, bucket: string, serviceKey: string, fetchImpl: typeof fetch = fetch) {
+  constructor(projectUrl: string, bucket: string, serviceKey: string, fetchImpl: typeof fetch = callFetch) {
     this.projectUrl = projectUrl;
     this.bucket = bucket;
     this.serviceKey = serviceKey;

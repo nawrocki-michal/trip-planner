@@ -1,4 +1,4 @@
-import { h, replace, replay, rich } from '@trip-planner/dom';
+import { adoptCss, h, replace, replay, rich } from '@trip-planner/dom';
 import { dayMonth, t, weekdayShort } from '@trip-planner/i18n';
 import type { Day, Tab, TripDocument } from '@trip-planner/schema';
 import { themeCss } from '@trip-planner/theme';
@@ -59,9 +59,7 @@ export function renderApp(root: HTMLElement, doc: TripDocument, opts: AppOptions
   const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const today = opts.today ?? isoToday(doc.meta.timezone);
 
-  const style = document.createElement('style');
-  style.textContent = themeCss(doc.theme.palette, doc.theme.scene);
-  document.head.appendChild(style);
+  adoptCss(themeCss(doc.theme.palette, doc.theme.scene));
   document.title = doc.meta.title;
 
   const toastEl = h('div', { class: 'toast', role: 'status', hidden: true });

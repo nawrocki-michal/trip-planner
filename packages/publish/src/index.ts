@@ -4,4 +4,5 @@ export * from './edge.ts';
 export * from './head.ts';
 export * from './manifest.ts';
 export * from './publish.ts';
+export * from './security.ts';
 export * from './slug.ts';

@@ -10,7 +10,9 @@ export interface Env {
 }
 
 export function edgeEnv(env: Env, request: Request): EdgeEnv {
-  if (!env.ANALYTICS_SECRET) throw new Error('ANALYTICS_SECRET is not set');
+  // Salt for the cookieless visitor hash: without it nothing is served (fail loudly, not silently).
+  if (!env.ANALYTICS_SECRET || env.ANALYTICS_SECRET.length < 16)
+    throw new Error('ANALYTICS_SECRET must be set to at least 16 characters');
   return {
     blobs: new HttpBlobReader(
       `${env.SUPABASE_URL}/storage/v1/object/public/${env.STORAGE_BUCKET ?? 'trips'}`,

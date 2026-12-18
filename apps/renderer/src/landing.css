@@ -69,20 +69,29 @@ body.doc {
 .connect {
   gap: 12px;
 }
-.copy {
+.cta {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
-  align-items: center;
-  margin-top: 6px;
+  gap: 10px;
+  margin-top: 16px;
 }
-.copy code {
+.cta .btn,
+#run .btn {
+  font-size: 1rem;
+  padding: 10px 16px;
+  border-radius: 12px;
+}
+.btn.primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+.connect code {
   background: var(--bg);
   border: 1px solid var(--line);
-  border-radius: 8px;
-  padding: 6px 10px;
+  border-radius: 6px;
+  padding: 1px 6px;
   font-size: 0.9rem;
-  overflow-wrap: anywhere;
 }
 .doc .wrap {
   padding-top: 24px;

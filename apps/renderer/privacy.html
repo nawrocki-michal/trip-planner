@@ -4,46 +4,33 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <meta name="color-scheme" content="light dark" />
-    <title>Privacy policy – Trip Planner</title>
+    <title>Privacy – Trip Planner demo</title>
     <meta name="robots" content="noindex" />
   </head>
   <body class="doc">
     <main class="wrap">
-      <h1>Privacy policy</h1>
-      <p class="draft">Draft for legal review before the beta. Fields in square brackets are to be filled in by the controller.</p>
+      <h1>Privacy</h1>
+      <p>This site is the public demo of Trip Planner, an open-source project by Michał Nawrocki. It shows example trip apps. There are no accounts, no forms and no sign-in here.</p>
 
-      <h2>1. Controller</h2>
-      <p>The data controller is [company name, address, tax ID], contact: <a href="mailto:contact@example.com">contact@example.com</a>.</p>
-
-      <h2>2. What data we process and why</h2>
+      <h2>What we collect</h2>
       <ul class="list">
-        <li><b>Account</b> – your email address and sign-in identifier, so we can link your trips to you (Art. 6(1)(b) GDPR – performance of a contract).</li>
-        <li><b>Trip data</b> – what you tell Claude and what Claude saves through our tools: destination, dates, who's going, preferences, the day plan. Information about diet or health (e.g. coeliac disease) is given voluntarily and only so that the plan takes it into account (Art. 9(2)(a) GDPR – explicit consent, which you can withdraw by removing that information from the brief).</li>
-        <li><b>Inspirations</b> – links to videos, their public description and thumbnail (we copy the thumbnail because the platform's links expire).</li>
-        <li><b>Published trip app</b> – available to anyone who knows its link. The link contains a random, hard-to-guess part and is not indexed by search engines.</li>
-        <li><b>Statistics</b> – the number of app opens and clicks. We don't use cookies or identifiers stored on your device. We count visitors as a hash of the IP address, browser and trip with a salt that changes daily; we don't store the IP address itself (Art. 6(1)(f) GDPR – legitimate interest: improving the service).</li>
+        <li><b>Anonymous statistics only:</b> how many times a trip app or this page was opened and how many links were clicked. No cookies and no identifiers stored on your device.</li>
+        <li>To count unique visitors per day we compute a one-way hash of the IP address, the browser's user agent and the trip, with a key that changes every day and is never stored. The IP address itself is not saved, and visits on different days cannot be linked.</li>
+        <li>Link-preview bots (WhatsApp, Messenger and similar) are not counted.</li>
       </ul>
 
-      <h2>3. What we don't do</h2>
-      <p>We don't sell data, show ads or train models on your trips. Your conversation with Claude is processed by Anthropic under the terms of your Claude account – we only receive what Claude passes to our tools.</p>
+      <h2>On your device</h2>
+      <p>A trip app remembers only the view state in your browser's storage (localStorage): the selected day, options and ticked checklist items. It never leaves your phone. If you install the app, the trip is also cached for offline use.</p>
 
-      <h2>4. Recipients of data (processors)</h2>
+      <h2>Services</h2>
       <ul class="list">
-        <li>Supabase – database and files (EU region, Frankfurt).</li>
-        <li>Fly.io – application server (EU region).</li>
-        <li>Cloudflare – hosting of trip apps and the website.</li>
-        <li>WorkOS – sign-in (USA; standard contractual clauses / Data Privacy Framework).</li>
-        <li>Place search: OpenStreetMap Nominatim or Google Maps Platform – we only send the names of places to look up, with no data about you.</li>
+        <li>Cloudflare – hosting of this site.</li>
+        <li>Supabase (EU, Frankfurt) – storage of the published example trips and the anonymous statistics.</li>
+        <li>OpenFreeMap – map tiles, loaded only when you open a map tab.</li>
       </ul>
 
-      <h2>5. How long</h2>
-      <p>Account and trip data – until the account or trip is deleted. Statistics – aggregated; raw events for up to 13 months. Place search cache – up to 30 days.</p>
-
-      <h2>6. Your rights</h2>
-      <p>You have the right to access your data, have it corrected or erased, restrict processing, data portability, to object and to withdraw consent, and to lodge a complaint with the supervisory authority (in Poland: the President of UODO). Write to <a href="mailto:contact@example.com">contact@example.com</a>.</p>
-
-      <h2>7. On your device</h2>
-      <p>The trip app stores only the view state in browser storage (localStorage): the selected day, options and the ticked checklist. It never leaves your phone.</p>
+      <h2>Contact</h2>
+      <p>Questions or requests: open an issue in the <a href="https://github.com/nawrocki-michal/trip-planner/issues">GitHub repository</a>.</p>
       <p><a href="/">← Trip Planner</a></p>
     </main>
     <script type="module" src="/src/doc.ts"></script>

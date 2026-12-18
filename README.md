@@ -2,6 +2,10 @@
 
 **Plan a trip by chatting with Claude, get a personal trip app you can send to your friends.**
 
+**[Live demo: a ski trip to Kronplatz](https://trip-planner-web-5xf.pages.dev/t/kronplatz-2027-przyklad)** · [Landing page with all six demo trips](https://trip-planner-web-5xf.pages.dev/) · [![CI](https://github.com/nawrocki-michal/trip-planner/actions/workflows/ci.yml/badge.svg)](https://github.com/nawrocki-michal/trip-planner/actions/workflows/ci.yml)
+
+<sub>Open the demo on your phone: it installs to the home screen and works offline.</sub>
+
 Trip Planner is an [MCP](https://modelcontextprotocol.io) server for Claude. You type _“Plan with Trip Planner”_, answer a short form right in the chat, and a few minutes later you have a mobile trip app under a permanent link: a day-by-day plan with A/B/C options for every day, a pre-trip checklist with the traps people forget (vignettes, insurance, bookings), food tips for your diet, phrases, the route, and accommodation, flight and activity ideas within your budget. It works offline on the phone and every fact links to its source.
 
 <p align="center">
@@ -15,6 +19,10 @@ Trip Planner is an [MCP](https://modelcontextprotocol.io) server for Claude. You
   <img src="docs/screenshots/app-plan-dark.png" alt="City trip in dark mode" width="230"><br>
   <em>The published trip app: a day with options, ideas within the budget, dark mode.</em>
 </p>
+
+<!-- Video walkthrough: put a GIF or a Loom link here, e.g.
+<p align="center"><a href="https://www.loom.com/share/…"><img src="docs/screenshots/walkthrough.gif" alt="From “Plan with Trip Planner” to a published trip app" width="520"></a></p>
+-->
 
 ## The problem
 
@@ -40,6 +48,16 @@ You: "Plan with Trip Planner"
 ```
 
 The server leads the conversation (every tool result ends with exactly one _NEXT STEP_ for the model), validates everything Claude writes against a schema and renders the app itself – the model never writes HTML or code.
+
+## Designing the agent's harness
+
+The interesting part is not the model, it's everything around it:
+
+- **The server leads, the model follows.** Every tool result ends with exactly one NEXT STEP, so the agent never has to guess what to do next.
+- **Model output is untrusted.** Everything Claude writes is validated against a Zod schema, and validation errors are written for the model so it can fix them itself. The model never writes HTML or code; the server renders the app.
+- **Facts need sources.** Every fact in the trip app links to where it came from.
+- **The user decides as little as possible.** "Not sure" is always an answer: the planner assumes a sensible default and never asks the same question twice. Questions and trap rules live in YAML, not code.
+- **Tested as a whole.** An end-to-end test walks the full path against the real server, from the interview to the published link, in one window with exactly one chat message. Over 100 tests in total, plus pixel-level visual tests against the original prototype.
 
 ## Architecture
 
@@ -131,13 +149,13 @@ The end-to-end test walks the full path against the real server: the interview w
 This is a working prototype built as a personal project, not a hosted service.
 
 - **One manual step in claude.ai:** after _Generate plan_ claude.ai places the message in the chat box and waits for Enter (a host safety rule for messages coming from widgets). The form says so and shows a fallback.
-- **No hosted instance:** everyone runs their own (local, tunnel or deploy). Deployment files exist but were not used in production.
-- **Hardening before a public deployment:** rate limiting per user, a Content-Security-Policy for the trip app, generic auth error messages, a data-deletion flow (GDPR).
+- **The demo of the trip app is online, a hosted MCP server is not yet:** the [demo](https://trip-planner-web-5xf.pages.dev/) serves six published example trips (Cloudflare Pages + Supabase). To plan your own trip in Claude you run the MCP server yourself (local, tunnel or deploy).
+- **Hardening before a public MCP deployment:** rate limiting per user, generic auth error messages, a data-deletion flow (GDPR). The trip apps and landing already ship a strict Content-Security-Policy (no inline scripts or styles).
 - **Inspiration import is basic:** TikTok links use oEmbed plus the text you paste; no video analysis.
 - **Prices and opening hours are researched by the model:** they carry sources, but they are estimates – check before booking.
 - **Built around travellers from Poland:** budgets are in PLN and “abroad” is judged from Poland; making the home country configurable is the next step.
 - **Internal notes are in Polish:** `CLAUDE.md`, `ROADMAP.md` and `docs/` are the original working documents; the product itself is in English.
-- **Legal pages** (`terms.html`, `privacy.html`) are drafts with placeholders.
+- **Legal pages:** the demo has short terms and privacy pages of its own (no accounts, cookieless statistics). Templates for running the full service are in `docs/legal/` and need legal review.
 
 ## License
 

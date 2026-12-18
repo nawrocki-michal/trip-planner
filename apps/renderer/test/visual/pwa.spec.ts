@@ -56,21 +56,60 @@ test('opens are counted, the author is flagged', async ({ page }) => {
   expect(page.url()).toBe(BASE);
 });
 
-test('landing: examples, connector address copy, legal pages', async ({ page, context }, info) => {
-  await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+test('landing: demo and GitHub links, six examples, legal pages', async ({ page }, info) => {
   await page.goto('http://localhost:4180/');
   await expect(page.locator('h1')).toHaveText('Trip Planner');
   await page.screenshot({ path: info.outputPath('landing.png'), fullPage: true });
-  await page.getByRole('button', { name: 'Copy address' }).click();
-  expect(await page.evaluate(() => navigator.clipboard.readText())).toBe('https://YOUR-MCP-SERVER/mcp');
-  for (const href of await page
-    .locator('a.example')
-    .evaluateAll((as) => as.map((a) => a.getAttribute('href')))) {
+  await expect(page.getByRole('link', { name: 'See a live demo trip' })).toHaveAttribute(
+    'href',
+    '/t/kronplatz-2027-przyklad',
+  );
+  await expect(page.getByRole('link', { name: 'View on GitHub' })).toHaveAttribute(
+    'href',
+    'https://github.com/nawrocki-michal/trip-planner',
+  );
+  const examples = await page.locator('a.example').evaluateAll((as) => as.map((a) => a.getAttribute('href')));
+  expect(examples).toHaveLength(6);
+  for (const href of examples) {
     const res = await page.request.get(`http://localhost:4180${href}`);
     expect(res.status(), href!).toBe(200);
   }
   for (const p of ['/terms', '/privacy']) {
     await page.goto(`http://localhost:4180${p}`);
     await expect(page.locator('h1')).toBeVisible();
+    // No draft placeholders on public pages.
+    expect(await page.locator('main').textContent()).not.toMatch(/\[[^\]]*\]|example\.com|draft/i);
+  }
+});
+
+test('Content-Security-Policy: no violations on the landing, legal pages and every trip tab', async ({
+  page,
+}) => {
+  await page.addInitScript(() => {
+    (window as unknown as { cspViolations: string[] }).cspViolations = [];
+    document.addEventListener('securitypolicyviolation', (e) =>
+      (window as unknown as { cspViolations: string[] }).cspViolations.push(
+        `${e.violatedDirective} ${e.blockedURI}`,
+      ),
+    );
+  });
+  const violations = () =>
+    page.evaluate(() => (window as unknown as { cspViolations: string[] }).cspViolations);
+  for (const p of ['/', '/terms', '/privacy']) {
+    const res = await page.goto(`http://localhost:4180${p}`);
+    expect(res?.headers()['content-security-policy']).toContain("default-src 'self'");
+    await expect(page.locator('h1')).toBeVisible();
+    expect(await violations(), p).toEqual([]);
+  }
+  const res = await page.goto(BASE);
+  expect(res?.headers()['content-security-policy']).toContain("style-src 'self'");
+  await expect(page.locator('h1')).toHaveText('Kronplatz 2027');
+  // The theme is applied although inline styles are not allowed.
+  expect(
+    await page.evaluate(() => getComputedStyle(document.body).getPropertyValue('--accent').trim()),
+  ).not.toBe('');
+  for (const tab of await page.locator('.tab').all()) {
+    await tab.click();
+    expect(await violations()).toEqual([]);
   }
 });

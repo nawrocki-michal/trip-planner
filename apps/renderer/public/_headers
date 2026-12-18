@@ -1,0 +1,7 @@
+# Cloudflare Pages headers for static files (landing, legal pages, assets).
+# Trip apps (/t/*) are served by a function that sets the same headers itself.
+# Keep the policy in sync with packages/publish/src/security.ts (checked by a test).
+/*
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://tiles.openfreemap.org; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin

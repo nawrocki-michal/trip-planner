@@ -2,6 +2,7 @@ import { type EventSink, parseBeacon } from './analytics.ts';
 import { type BlobReader, keys } from './blob.ts';
 import { injectShell, notFoundHead, type PublishedMeta, tripHead } from './head.ts';
 import { tripManifest } from './manifest.ts';
+import { SECURITY_HEADERS } from './security.ts';
 import { isSlug } from './slug.ts';
 
 /** Runtime-agnostic request handler (Cloudflare Pages Functions in prod, Vite/Node locally). */
@@ -78,7 +79,10 @@ export async function handleRequest(req: Request, env: EdgeEnv): Promise<Respons
   if (!metaBlob) {
     if (file) return new Response('not found', { status: 404 });
     const html = injectShell(await env.shell(), { head: notFoundHead() });
-    return new Response(html, { status: 404, headers: { 'content-type': 'text/html; charset=utf-8' } });
+    return new Response(html, {
+      status: 404,
+      headers: { ...SECURITY_HEADERS, 'content-type': 'text/html; charset=utf-8' },
+    });
   }
   const meta = JSON.parse(new TextDecoder().decode(metaBlob.body)) as PublishedMeta;
 
@@ -106,10 +110,10 @@ export async function handleRequest(req: Request, env: EdgeEnv): Promise<Respons
   });
   return new Response(html, {
     headers: {
+      ...SECURITY_HEADERS,
       'content-type': 'text/html; charset=utf-8',
       'cache-control': SHORT,
       'x-robots-tag': 'noindex',
-      'referrer-policy': 'strict-origin-when-cross-origin',
     },
   });
 }

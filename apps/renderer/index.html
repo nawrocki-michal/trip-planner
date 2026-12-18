@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
     <meta name="color-scheme" content="light dark" />
     <title>Trip Planner – your trip as an app, planned in a chat with Claude</title>
-    <meta name="description" content="Tell Claude where you're going, paste the TikToks you've saved – and get a trip app with a plan for every day, A/B/C options and a before-you-go checklist. Send the link to your crew." />
+    <meta name="description" content="Tell Claude where you're going and get a trip app with a plan for every day, A/B/C options and a before-you-go checklist. Send the link to your crew." />
     <meta property="og:title" content="Trip Planner – your trip as an app" />
     <meta property="og:description" content="A plan with options for every day, a before-you-go checklist, a map of places from TikTok. Planned in a chat with Claude." />
     <meta property="og:type" content="website" />
@@ -22,6 +22,11 @@
         </div>
       </header>
 
+      <nav class="cta" aria-label="Get started">
+        <a class="btn primary" href="/t/kronplatz-2027-przyklad">See a live demo trip</a>
+        <a class="btn" href="https://github.com/nawrocki-michal/trip-planner">View on GitHub</a>
+      </nav>
+
       <section class="panel">
         <div class="dayhead">
           <span class="area">How it works</span>
@@ -29,7 +34,7 @@
           <p>Say where and when you're going. Claude asks about what matters – diet, ski level, kids – and keeps an eye on the traps people forget: road tolls, insurance, bookings.</p>
         </div>
         <ol class="steps">
-          <li><b>Add the connector</b><span>Once, 30 seconds – instructions below.</span></li>
+          <li><b>Run your own Trip Planner server</b><span>It is open source: start it locally or deploy it, then add it to Claude as a custom connector – instructions on GitHub.</span></li>
           <li><b>Type “Plan with Trip Planner”</b><span>A form appears: where, when, who. The next questions show up in it on their own; at the end you click “Generate plan”.</span></li>
           <li><b>Send the link</b><span>The app with the plan and A/B/C options works on your phone, even offline.</span></li>
         </ol>
@@ -45,37 +50,32 @@
           <a class="card example" href="/t/neapol-2027-przyklad"><b>Naples 2027</b><span>Food and places from TikTok</span></a>
           <a class="card example" href="/t/makarska-2027-przyklad"><b>Makarska 2027</b><span>Seaside with kids, by car</span></a>
           <a class="card example" href="/t/lizbona-2027-przyklad"><b>Lisbon 2027</b><span>City break, tickets, phrases</span></a>
+          <a class="card example" href="/t/tatry-2027-przyklad"><b>Tatra Mountains 2027</b><span>Hiking, 2 people, by night train</span></a>
+          <a class="card example" href="/t/malediwy-2027-przyklad"><b>Maldives 2027</b><span>Beach, budget ideas: stays, flights, trips</span></a>
         </div>
       </section>
 
-      <section class="panel" id="konektor">
+      <section class="panel" id="run">
         <div class="dayhead">
-          <span class="area">In 30 seconds</span>
-          <h2>Add Trip Planner to Claude</h2>
-          <p>Works in Claude on the web, in the desktop app and on your phone (you add the connector once).</p>
+          <span class="area">Open source</span>
+          <h2>Run it yourself</h2>
+          <p>This site shows published trip apps. There is no hosted Trip Planner connector yet: the MCP server runs on your machine or your own deployment, and claude.ai connects to it as a custom connector.</p>
         </div>
         <div class="card">
           <ol class="list connect">
-            <li>Copy the address:
-              <div class="copy">
-                <code id="mcp-url">https://YOUR-MCP-SERVER/mcp</code>
-                <button class="btn" id="copy" type="button">Copy address</button>
-              </div>
-            </li>
-            <li>In Claude, open <b>Settings → Connectors</b> and choose <b>Add custom connector</b>.</li>
-            <li>Name: <b>Trip Planner</b>, URL: paste the copied address. Save and click <b>Connect</b>.</li>
-            <li>Sign in (email or Google). In a new chat, type <i>“Plan with Trip Planner”</i> and fill in the form.</li>
+            <li>Clone the repository and run <code>pnpm install</code>.</li>
+            <li>Start the trip apps and the MCP server (two commands, no accounts needed to try it locally).</li>
+            <li>Connect it to Claude Code, or to claude.ai through a tunnel with sign-in – step by step in the README.</li>
           </ol>
-          <p class="note">On Claude's free plan you can have one custom connector.</p>
+          <p><a class="btn" href="https://github.com/nawrocki-michal/trip-planner#run-it-yourself">Instructions on GitHub</a></p>
         </div>
       </section>
 
       <footer class="foot">
-        <span>Trip Planner · <a href="/terms">Terms</a> · <a href="/privacy">Privacy</a></span>
+        <span>Trip Planner · <a href="https://github.com/nawrocki-michal/trip-planner">GitHub</a> · <a href="/terms">Terms</a> · <a href="/privacy">Privacy</a></span>
         <span>No cookies. Statistics are anonymous.</span>
       </footer>
     </div>
-    <div class="toast" id="toast" hidden></div>
     <script type="module" src="/src/landing.ts"></script>
   </body>
 </html>

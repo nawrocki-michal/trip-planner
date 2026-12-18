@@ -39,6 +39,18 @@ WAF/rate limiting na Fly lub Cloudflare: przepuszczaj ruch Anthropic z `160.79.1
 
 Po wdrożeniu: `pnpm publish:demos` z `SUPABASE_URL` i kluczem (przykłady z landingu), test podglądu linku w WhatsAppie i Messengerze, instalacja na ekranie głównym, tryb samolotowy.
 
+## Publiczne demo (renderer + przykłady, bez serwera MCP)
+
+Działa na https://trip-planner-web-5xf.pages.dev (Supabase `trip-planner`, eu-central-1; Pages `trip-planner-web`).
+
+1. Supabase: projekt w eu-central-1, schemat z `apps/mcp-server/migrations` (plus wpisy w `schema_migrations`), publiczny bucket `trips`.
+2. `.env` (w `.gitignore`): `SUPABASE_URL` i `SUPABASE_SERVICE_ROLE_KEY`; potem `node --env-file=.env packages/publish/bin/publish-demos.ts`.
+3. `pnpm --filter @trip-planner/renderer exec wrangler login`, `wrangler pages project create trip-planner-web --production-branch main`.
+4. Sekrety Pages (raz): `openssl rand -hex 32 | wrangler pages secret put ANALYTICS_SECRET --project-name trip-planner-web` i to samo dla `SUPABASE_SERVICE_ROLE_KEY`. Bez `ANALYTICS_SECRET` (min. 16 znaków) funkcje `/t/` nie startują.
+5. W `apps/renderer`: `VITE_SITE_URL=https://trip-planner-web-5xf.pages.dev pnpm exec vite build`, w `wrangler.toml` na czas wdrożenia wpisz prawdziwy `SUPABASE_URL` (repo trzyma placeholder), `wrangler pages deploy --branch main`, potem `git checkout wrangler.toml`.
+
+Nagłówki bezpieczeństwa: funkcja `/t/` dodaje CSP sama (`packages/publish/src/security.ts`), strony statyczne biorą ją z `apps/renderer/public/_headers` (test pilnuje zgodności).
+
 ## Metryki bety
 
 ```bash

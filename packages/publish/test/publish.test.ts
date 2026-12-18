@@ -1,6 +1,8 @@
+import { readFileSync } from 'node:fs';
 import { describe, expect, test } from 'vitest';
 import kronplatz from '../../../fixtures/kronplatz-2027.trip.json' with { type: 'json' };
 import {
+  CONTENT_SECURITY_POLICY,
   createSlug,
   type EdgeEnv,
   escapeHtml,
@@ -79,6 +81,24 @@ describe('edge', () => {
     expect(html.match(/<title>/g)).toHaveLength(1);
     const data = /<script type="application\/json" id="trip-data">(.*?)<\/script>/s.exec(html)![1]!;
     expect(JSON.parse(data).meta.subtitle).toBe('</script><script>alert(1)</script>');
+  });
+
+  test('trip pages and 404s carry a strict Content-Security-Policy', async () => {
+    const e = env();
+    const res = await publishTrip({ doc: kronplatz, store: e.blobs as MemoryBlobStore });
+    if (!res.ok) throw new Error(res.text);
+    for (const path of [`/t/${res.slug}`, '/t/no-such-trip-here']) {
+      const r = (await handleRequest(new Request(`https://x.dev${path}`), e))!;
+      expect(r.headers.get('content-security-policy')).toBe(CONTENT_SECURITY_POLICY);
+      expect(r.headers.get('x-content-type-options')).toBe('nosniff');
+    }
+    expect(CONTENT_SECURITY_POLICY).not.toContain('unsafe-inline');
+    expect(CONTENT_SECURITY_POLICY).not.toContain('unsafe-eval');
+  });
+
+  test('static pages on Cloudflare Pages get the same policy (_headers)', () => {
+    const headers = readFileSync(new URL('../../../apps/renderer/public/_headers', import.meta.url), 'utf8');
+    expect(headers).toContain(`Content-Security-Policy: ${CONTENT_SECURITY_POLICY}\n`);
   });
 
   test('replacement patterns in trip text are kept literally', async () => {

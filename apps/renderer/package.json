@@ -15,21 +15,22 @@
     "serve": "node server/preview.ts"
   },
   "dependencies": {
-    "@trip-planner/schema": "workspace:*",
-    "@trip-planner/i18n": "workspace:*",
     "@fontsource/barlow": "5.3.0",
     "@fontsource/barlow-condensed": "5.3.0",
-    "@trip-planner/theme": "workspace:*",
-    "maplibre-gl": "6.15.0",
+    "@trip-planner/dom": "workspace:*",
+    "@trip-planner/i18n": "workspace:*",
     "@trip-planner/publish": "workspace:*",
-    "@trip-planner/dom": "workspace:*"
+    "@trip-planner/schema": "workspace:*",
+    "@trip-planner/theme": "workspace:*",
+    "maplibre-gl": "6.15.0"
   },
   "devDependencies": {
-    "vite": "8.4.4",
-    "happy-dom": "21.0.4",
     "@playwright/test": "1.64.1",
-    "pngjs": "7.0.0",
+    "@types/pngjs": "6.0.5",
+    "happy-dom": "21.0.4",
     "pixelmatch": "8.0.0",
-    "@types/pngjs": "6.0.5"
+    "pngjs": "7.0.0",
+    "vite": "8.4.4",
+    "wrangler": "^4.175.0"
   }
 }

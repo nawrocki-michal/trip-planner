@@ -1,13 +1,33 @@
 # Stan projektu, otwarte kwestie i kolejne kroki
 
-Aktualizacja: 2026-10-24, koniec sesji. Statusy faz i punktów: [`ROADMAP.md`](../ROADMAP.md). Dokumentacja techniczna: [`docs/tech/`](tech/README.md).
+Aktualizacja: 2026-12-18. Statusy faz i punktów: [`ROADMAP.md`](../ROADMAP.md). Dokumentacja techniczna: [`docs/tech/`](tech/README.md).
 
 ## Gdzie jesteśmy
 
-- Kod faz 0–7 jest w repozytorium repozytorium GitHub (gałąź `main`).
-- Pierwsze CI na GitHubie: job `check` (lint, typecheck, testy z Postgresem, build) ✅; job `visual` ❌ – porównanie z PoC na Linuksie (szczegóły niżej).
-- Przegląd kodu (17 zgłoszeń) zamknięty i zweryfikowany; 92 testy Vitest i 27 Playwright przechodzą lokalnie.
-- **Nic nie jest wdrożone** i nic nie zostało przetestowane w prawdziwym Claude.
+- Kod faz 0–7 jest w publicznym repozytorium `nawrocki-michal/trip-planner` (gałąź `main`, licencja MIT).
+- **CI na `main` zielone:** `check` (lint, typecheck, testy z Postgresem, build) ✅ i `visual` (porównanie z PoC, PWA, e2e widgetów) ✅ – naprawione podmianą czcionek PoC na pliki `@fontsource` w teście.
+- Testy: 109 Vitest + 1 z Postgresem, 24 Playwright renderera, 6 e2e widgetów.
+- **Publiczne demo aplikacji podróży działa:** https://trip-planner-web-5xf.pages.dev (landing + 6 podróży demo). Serwer MCP i OAuth **nie są** hostowane – każdy stawia własny.
+
+## Publiczne demo (18.12)
+
+- **Supabase:** projekt `trip-planner` (`upuuqteevecqbzwkujtx`, eu-central-1). Schemat z migracji serwera (z wpisami w `schema_migrations`, więc przyszły serwer MCP nie powtórzy migracji), publiczny bucket `trips`, tabela `events` dla statystyk.
+- **Cloudflare Pages:** projekt `trip-planner-web` → `https://trip-planner-web-5xf.pages.dev`. Sekrety `ANALYTICS_SECRET` (losowy, 64 znaki) i `SUPABASE_SERVICE_ROLE_KEY` ustawione przez `wrangler pages secret put`. Wdrożenie: patrz [`deploy.md`](deploy.md) → „Publiczne demo”.
+- **Podróże demo:** `/t/{kronplatz,lizbona,makarska,malediwy,neapol,tatry}-2027-przyklad`, opublikowane `pnpm publish:demos` z kluczem z `.env` (plik w `.gitignore`).
+- Sprawdzone po wdrożeniu: 6 podróży, OG 1200×630, manifest, ikony, 404 dla nieistniejącej podróży, nagłówek CSP na wszystkich stronach, beacon zapisuje zdarzenie (hash 24 znaki, bez IP), mapa OpenFreeMap ładuje się bez naruszeń CSP.
+- **Błąd znaleziony przy wdrożeniu i naprawiony:** na Cloudflare Workers `fetch` zapisany w polu klasy i wołany jako `this.fetchImpl()` rzuca „Illegal invocation” – wszystkie strony `/t/` zwracały 500, a statystyki ginęły po cichu (beacon i tak odpowiada 204). Teraz domyślny `fetch` w `packages/publish` to zwykłe wywołanie (`callFetch`), test `workers-fetch.test.ts` odtwarza regułę Workers.
+- W zdarzeniach jest jedno testowe otwarcie Kronplatz z flagą autora (nie liczy się do odbiorców).
+
+### Checklista na telefonie (do zrobienia ręcznie)
+
+1. **6 podróży:** otwórz landing, każdy przykład; przewiń dni, przełącz warianty A/B/C, odhacz coś na liście i odśwież (stan zostaje).
+2. **Tryb ciemny:** przełącz telefon na ciemny – landing i podróż zmieniają kolory, tekst czytelny, nagłówek z animacją.
+3. **Mapa:** Neapol → zakładka Map – czy mapa sama przybliża się do miejsc w Neapolu (w ukrytym panelu przeglądarki na Macu została na widoku świata – to samo bez CSP, więc nie wina CSP; sprawdzić na telefonie).
+4. **Instalacja:** iOS Safari → Udostępnij → „Do ekranu początkowego”; Android Chrome → „Zainstaluj aplikację”. Ikona i nazwa podróży, otwiera się bez paska przeglądarki.
+5. **Tryb samolotowy:** po pierwszym otwarciu włącz samolot, uruchom aplikację z ekranu głównego – plan, lista i zakładki działają (mapa pokazuje komunikat offline).
+6. **Podgląd linku:** wyślij sobie link Kronplatz w WhatsAppie i Messengerze – obrazek z motywem, tytuł „Kronplatz 2027”, opis z datami. (Messenger cache'uje podglądy; przy problemie: Facebook Sharing Debugger.)
+7. **Stopka podróży:** „Made with Trip Planner” prowadzi na landing demo.
+8. **Strony prawne:** Terms i Privacy z landingu – bez nawiasów kwadratowych i przykładowych maili.
 
 ## W trakcie: test w prawdziwym Claude
 
@@ -66,17 +86,17 @@ Kolejność:
 ## Otwarte kwestie
 
 **Wymagają Ciebie (konta, decyzje, ludzie)**
-- Konta: WorkOS, Fly.io, Supabase, Cloudflare. Opcjonalnie Google Cloud (Places API), jeśli Nominatim okaże się za słaby dla miejsc z TikToka.
-- Weryfikacja prawna regulaminu i polityki prywatności oraz dane firmy w miejscach `[…]`.
+- Konta: WorkOS (jest), Supabase i Cloudflare (są, demo wdrożone), Fly.io (do założenia przy hostowanym serwerze MCP). Opcjonalnie Google Cloud (Places API), jeśli Nominatim okaże się za słaby dla miejsc z TikToka.
+- Weryfikacja prawna szablonów regulaminu i polityki prywatności (`docs/legal/`) przed hostowanym serwerem MCP; demo ma własne krótkie strony bez placeholderów.
 - Instrukcja konektora na landingu: nazwy menu Claude po polsku („Ustawienia → Konektory → Dodaj własny konektor”) do sprawdzenia na żywo; brakuje wideo i zrzutów ekranu.
 - Beta: 20–30 podróży, rozmowy z użytkownikami, test z osobą spoza projektu.
 
 **Techniczne, do sprawdzenia lub decyzji**
-- **CI `visual` nie przechodzi na Linuksie** (run 40110843278): porównanie z PoC zgłasza inny rozmiar strony i 2–3% różnych pikseli; lokalnie na macOS 14/14 przechodzi. Prawdopodobna przyczyna: PoC ładuje Barlow z Google Fonts, aplikacja z `@fontsource` – na Linuksie renderują się inaczej. Plan: w teście podmienić żądania `fonts.googleapis.com` (`page.route`) na te same pliki `@fontsource`, żeby obie strony miały identyczne czcionki; ewentualnie uruchamiać porównanie z PoC na `macos-latest`.
+- ~~**CI `visual` nie przechodzi na Linuksie**~~ – naprawione (PoC w teście dostaje te same pliki czcionek). Pierwotny opis: (run 40110843278): porównanie z PoC zgłasza inny rozmiar strony i 2–3% różnych pikseli; lokalnie na macOS 14/14 przechodzi. Prawdopodobna przyczyna: PoC ładuje Barlow z Google Fonts, aplikacja z `@fontsource` – na Linuksie renderują się inaczej. Plan: w teście podmienić żądania `fonts.googleapis.com` (`page.route`) na te same pliki `@fontsource`, żeby obie strony miały identyczne czcionki; ewentualnie uruchamiać porównanie z PoC na `macos-latest`.
 - Widgety w hoście Claude: czy mapa działa (worker z blob URL) i czy ramka z `APP_ORIGIN` jest dozwolona.
 - Zgodność `aud` tokenów WorkOS z `MCP_URL` (jeśli nie – `AUTH_AUDIENCE`).
 - Dockerfile nie był budowany (brak Dockera lokalnie).
-- Limit zapytań beaconu analityki – reguła w Cloudflare przy wdrożeniu.
+- Limit zapytań beaconu analityki – reguła rate limiting w Cloudflare (na `*.pages.dev` niedostępna; wymaga własnej domeny).
 - Usuwanie konta i podróży (RODO) – dziś ręcznie; warto dodać narzędzie lub stronę.
 - Fixture Kronplatz: cena wyciągu za koniem „3 €” pochodzi z PoC; według aktualnej strony Alta Badia to 4–5 €. Złoty test musi zgadzać się z PoC – przy prawdziwej podróży zaktualizować.
 - Pytania wymagane bez wartości domyślnej (np. środek transportu) wracają przy każdej rundzie, dopóki użytkownik nie odpowie – model dostaje podpowiedź, żeby wyjaśnić, po co są potrzebne.
@@ -84,9 +104,9 @@ Kolejność:
 
 ## Kolejne kroki (proponowana kolejność)
 
-1. Dokończyć test w Claude (WorkOS + tunele) i przejść 5 podróży testowych według checklisty jakości.
-2. Poprawić to, co wyjdzie w rozmowach (opisy narzędzi, kolejność pytań, treść planów).
-3. Kupić domenę, założyć Fly/Supabase/Cloudflare, wdrożyć (`docs/deploy.md`), opublikować przykłady (`pnpm publish:demos`).
-4. Sprawdzić podgląd linku w komunikatorach i instalację PWA na iOS/Android.
+1. Przejść checklistę na telefonie (wyżej) i nagrać przejście flow do README (miejsce na GIF/Loom jest w komentarzu HTML).
+2. Dokończyć test w Claude (WorkOS + tunele) i przejść 5 podróży testowych według checklisty jakości.
+3. Poprawić to, co wyjdzie w rozmowach (opisy narzędzi, kolejność pytań, treść planów).
+4. Hostowany serwer MCP: Fly.io + WorkOS produkcyjny, własna domena (rate limiting beaconu), instrukcja konektora z powrotem na landingu.
 5. Zmierzyć rozpoznawanie miejsc na 10 TikTokach; w razie potrzeby włączyć Google Places.
-6. Weryfikacja prawna, wideo do instrukcji konektora, start zamkniętej bety i metryk (`pnpm metrics`).
+6. Weryfikacja prawna szablonów, start zamkniętej bety i metryk (`pnpm metrics`).
