@@ -16,6 +16,7 @@ Aktualizacja: 2026-12-18. Statusy faz i punktów: [`ROADMAP.md`](../ROADMAP.md).
 - **Podróże demo:** `/t/{kronplatz,lizbona,makarska,malediwy,neapol,tatry}-2027-przyklad`, opublikowane `pnpm publish:demos` z kluczem z `.env` (plik w `.gitignore`).
 - Sprawdzone po wdrożeniu: 6 podróży, OG 1200×630, manifest, ikony, 404 dla nieistniejącej podróży, nagłówek CSP na wszystkich stronach, beacon zapisuje zdarzenie (hash 24 znaki, bez IP), mapa OpenFreeMap ładuje się bez naruszeń CSP.
 - **Błąd znaleziony przy wdrożeniu i naprawiony:** na Cloudflare Workers `fetch` zapisany w polu klasy i wołany jako `this.fetchImpl()` rzuca „Illegal invocation” – wszystkie strony `/t/` zwracały 500, a statystyki ginęły po cichu (beacon i tak odpowiada 204). Teraz domyślny `fetch` w `packages/publish` to zwykłe wywołanie (`callFetch`), test `workers-fetch.test.ts` odtwarza regułę Workers.
+- **Linki do TikToka w demo (18.12):** w fixture'ach Neapolu i Lizbony były zmyślone adresy (`/video/73000000000000000xx`), które otwierały „Video currently unavailable”. Podmienione na prawdziwe, sprawdzone ręcznie filmy (@ginosorbillo – Sorbillo, @yosoyviajera – Pompeje, @ritzarodrigues – Senhora do Monte); test w `packages/schema` odrzuca odtąd linki-placeholdery w fixture'ach.
 - W zdarzeniach jest jedno testowe otwarcie Kronplatz z flagą autora (nie liczy się do odbiorców).
 
 ### Checklista na telefonie (do zrobienia ręcznie)
@@ -92,6 +93,7 @@ Kolejność:
 - Beta: 20–30 podróży, rozmowy z użytkownikami, test z osobą spoza projektu.
 
 **Techniczne, do sprawdzenia lub decyzji**
+- **oEmbed TikToka zwraca dziś tylko odtwarzacz** (18.12): brak `title`, `author_name`, `author_unique_id` i `thumbnail_url`, także dla prawdziwych filmów, a zmyślone ID dostają tę samą odpowiedź. `add_inspiration` dostaje więc pusty opis, bez autora i miniatury – działa tylko tekst wklejony przez użytkownika. Do decyzji: autor z adresu (`/@autor/video/…`), opis od użytkownika, ewentualnie inne źródło metadanych.
 - ~~**CI `visual` nie przechodzi na Linuksie**~~ – naprawione (PoC w teście dostaje te same pliki czcionek). Pierwotny opis: (run 40110843278): porównanie z PoC zgłasza inny rozmiar strony i 2–3% różnych pikseli; lokalnie na macOS 14/14 przechodzi. Prawdopodobna przyczyna: PoC ładuje Barlow z Google Fonts, aplikacja z `@fontsource` – na Linuksie renderują się inaczej. Plan: w teście podmienić żądania `fonts.googleapis.com` (`page.route`) na te same pliki `@fontsource`, żeby obie strony miały identyczne czcionki; ewentualnie uruchamiać porównanie z PoC na `macos-latest`.
 - Widgety w hoście Claude: czy mapa działa (worker z blob URL) i czy ramka z `APP_ORIGIN` jest dozwolona.
 - Zgodność `aud` tokenów WorkOS z `MCP_URL` (jeśli nie – `AUTH_AUDIENCE`).

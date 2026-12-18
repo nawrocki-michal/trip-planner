@@ -14,6 +14,14 @@ test.each(ALL)('fixture %s validates', (name) => {
   if (!r.ok) throw new Error(r.text);
 });
 
+// Fixtures are published as public demos: links must point to real pages, not made-up ids.
+test.each(ALL)('fixture %s has no placeholder links', (name) => {
+  const urls = JSON.stringify(fixture(name)).match(/https:\/\/[^"\s)]+/g) ?? [];
+  for (const u of urls) {
+    expect(u, name).not.toMatch(/example\.(com|org)|placeholder|\/video\/\d*0{6,}\d*$/);
+  }
+});
+
 test('there are fixtures for every module type and implemented scene', () => {
   const docs = ALL.map((n) => TripDocument.parse(fixture(n)));
   const types = new Set(docs.flatMap((d) => d.modules.map((m) => m.type)));
