@@ -689,7 +689,10 @@ questions:
     fields: [inspirations]
     kind: boolean
     ease: 2
-    text: { en: "Saved TikToks or Instagram posts? Paste the links." }
+    text:
+      {
+        en: "Saved TikToks or Instagram posts? Paste the links with their descriptions (or the places they show).",
+      }
 
   - id: M3
     group: have

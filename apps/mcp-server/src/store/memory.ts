@@ -74,6 +74,13 @@ export class MemoryRepo implements Repo {
     return structuredClone(row);
   }
 
+  async updateInspirationCaption(tripId: string, id: string, caption: string) {
+    const row = this.inspirations.find((i) => i.trip_id === tripId && i.id === id);
+    if (!row) return null;
+    row.caption = caption;
+    return structuredClone(row);
+  }
+
   async listInspirations(tripId: string) {
     return this.inspirations.filter((i) => i.trip_id === tripId).map((i) => structuredClone(i));
   }

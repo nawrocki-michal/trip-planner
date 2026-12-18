@@ -22,12 +22,12 @@ Każde zwraca tekst; większość także `structuredContent`. „W” = widget (
 
 ### Inspiracje i miejsca (`tools/places.ts`)
 
-| Narzędzie         | Wejście                                                     | Wynik                                                                                | W               |
-| ----------------- | ----------------------------------------------------------- | ------------------------------------------------------------------------------------ | --------------- |
-| `add_inspiration` | `trip_id`, `url?` (normalizowany do https), `text?`         | opis i autor z oEmbed TikToka, kopia miniatury (`/m/{id}.jpg`), wnioski z inspiracji | –               |
-| `propose_places`  | `trip_id`, `inspiration_id?`, `candidates[{ name, hint? }]` | miejsca z geokodowaniem i pewnością, nieznalezione, kierunki (gdy cel nieznany)      | `places_review` |
-| `confirm_places`  | `trip_id`, `place_ids[]`, `rejected[]`                      | potwierdzone miejsca (trafiają też do `must_see`)                                    | –               |
-| `list_places`     | `trip_id`                                                   | potwierdzone i oczekujące                                                            | `places_map`    |
+| Narzędzie         | Wejście                                                                                                      | Wynik                                                                                                                                            | W               |
+| ----------------- | ------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------ | --------------- |
+| `add_inspiration` | `trip_id`, `url?` (normalizowany do https), `text?`, `inspiration_id?` (dopisuje `text` do zapisanego filmu) | autor z adresu (skrócone linki rozwijane), opis wklejony przez użytkownika, z oEmbed to, co zwróci (dziś tylko odtwarzacz); wnioski z inspiracji | –               |
+| `propose_places`  | `trip_id`, `inspiration_id?`, `candidates[{ name, hint? }]`                                                  | miejsca z geokodowaniem i pewnością, nieznalezione, kierunki (gdy cel nieznany)                                                                  | `places_review` |
+| `confirm_places`  | `trip_id`, `place_ids[]`, `rejected[]`                                                                       | potwierdzone miejsca (trafiają też do `must_see`)                                                                                                | –               |
+| `list_places`     | `trip_id`                                                                                                    | potwierdzone i oczekujące                                                                                                                        | `places_map`    |
 
 Nazwy miejsc wyciąga **model** z opisu; serwer tylko geokoduje (limit `GEOCODE_LIMIT_PER_TRIP`, cache 30 dni). Id miejsca = `kebab(nazwa)` albo `miejsce` (nazwy bez liter łacińskich) z numerem przy powtórce.
 

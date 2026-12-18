@@ -151,7 +151,7 @@ This is a working prototype built as a personal project, not a hosted service.
 - **One manual step in claude.ai:** after _Generate plan_ claude.ai places the message in the chat box and waits for Enter (a host safety rule for messages coming from widgets). The form says so and shows a fallback.
 - **The demo of the trip app is online, a hosted MCP server is not yet:** the [demo](https://trip-planner-web-5xf.pages.dev/) serves six published example trips (Cloudflare Pages + Supabase). To plan your own trip in Claude you run the MCP server yourself (local, tunnel or deploy).
 - **Hardening before a public MCP deployment:** rate limiting per user, generic auth error messages, a data-deletion flow (GDPR). The trip apps and landing already ship a strict Content-Security-Policy (no inline scripts or styles).
-- **Inspiration import is basic:** TikTok links use oEmbed plus the text you paste; no video analysis.
+- **Inspiration import is basic:** TikTok's oEmbed no longer returns the description, author or thumbnail, so the author comes from the link (share links are resolved) and the description is pasted by the user and attached to the same video; no video analysis.
 - **Prices and opening hours are researched by the model:** they carry sources, but they are estimates – check before booking.
 - **Built around travellers from Poland:** budgets are in PLN and “abroad” is judged from Poland; making the home country configurable is the next step.
 - **Internal notes are in Polish:** `CLAUDE.md`, `ROADMAP.md` and `docs/` are the original working documents; the product itself is in English.

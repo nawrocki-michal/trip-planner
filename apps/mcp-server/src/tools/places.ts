@@ -4,10 +4,17 @@ import { kebab } from '@trip-planner/publish';
 import { COUNTRIES, fieldValue } from '@trip-planner/schema';
 import { z } from 'zod';
 import { confidence, type GeoResult } from '../geo/geocoder.ts';
-import { fetchThumbnail, normalizeLink, platformOf, tiktokOEmbed } from '../ingest/tiktok.ts';
-import type { StoredPlace, Trip } from '../store/types.ts';
+import {
+  fetchThumbnail,
+  normalizeLink,
+  platformOf,
+  resolveTiktokShortLink,
+  tiktokAuthor,
+  tiktokOEmbed,
+} from '../ingest/tiktok.ts';
+import type { Inspiration, StoredPlace, Trip } from '../store/types.ts';
 import { ui } from '../widgets.ts';
-import { fail, isResult, loadTrip, ok, type ToolEnv, TripId, withTrip } from './common.ts';
+import { fail, isResult, loadTrip, ok, type ToolEnv, TripId, withNextStep, withTrip } from './common.ts';
 
 /** Public URL of a copied thumbnail (served by the edge from storage `media/`). */
 export const mediaUrl = (origin: string, id: string, type: string) =>
@@ -29,9 +36,10 @@ export function registerPlaceTools(server: McpServer, env: ToolEnv): void {
     {
       title: 'Add an inspiration',
       description: [
-        'Adds a saved TikTok (or a pasted description / list of places) to the trip. Returns the caption and author.',
-        'Then YOU extract place names from the caption (and from what the user wrote) and call propose_places.',
-        'For Instagram or when the caption has no places, ask the user to paste the description or the list of places as `text`.',
+        'Adds a saved TikTok (or another link, or a pasted description / list of places) to the trip.',
+        'TikTok does not share video descriptions with apps: ask the user for the link AND the description (or the places from the video) and pass both, `url` and `text`, in one call.',
+        'If you already saved the link without a description, call again with `inspiration_id` and `text` – the description is added to the same video, so places keep their link to it.',
+        'Then YOU extract place names from the description and call propose_places with inspiration_id. Do not guess places that are not in the description.',
       ].join(' '),
       inputSchema: z.object({
         trip_id: TripId,
@@ -42,48 +50,67 @@ export function registerPlaceTools(server: McpServer, env: ToolEnv): void {
           .max(4000)
           .optional()
           .describe('Description or list of places pasted by the user.'),
+        inspiration_id: z
+          .string()
+          .uuid()
+          .optional()
+          .describe('Add `text` to an inspiration saved earlier (from a previous add_inspiration).'),
       }),
       annotations: { readOnlyHint: false, openWorldHint: true },
     },
-    async ({ trip_id, url, text }) => {
+    async ({ trip_id, url, text, inspiration_id }) => {
       if (!url && !text) return fail('Provide url or text.');
       return withTrip(env, trip_id, async (trip) => {
-        const link = url ? normalizeLink(url) : null;
-        if (url && !link)
-          return fail(
-            `This does not look like a public link (https, with a domain name): ${url}. Ask for a link or paste the description as text.`,
-          );
-        const platform = link ? platformOf(link) : 'manual';
-        if (!platform) return fail(`This does not look like a link: ${url}`);
+        let insp: Inspiration;
+        if (inspiration_id) {
+          if (!text) return fail('With inspiration_id, pass the description the user pasted as `text`.');
+          const existing = (await env.repo.listInspirations(trip_id)).find((i) => i.id === inspiration_id);
+          if (!existing)
+            return fail(
+              `Inspiration ${inspiration_id} is not in this trip. Call add_inspiration with url and text instead.`,
+            );
+          const caption = [existing.caption, text].filter(Boolean).join('\n').slice(0, 6000);
+          insp = (await env.repo.updateInspirationCaption(trip_id, inspiration_id, caption))!;
+        } else {
+          let link = url ? normalizeLink(url) : null;
+          if (url && !link)
+            return fail(
+              `This does not look like a public link (https, with a domain name): ${url}. Ask for a link or paste the description as text.`,
+            );
+          const platform = link ? platformOf(link) : 'manual';
+          if (!platform) return fail(`This does not look like a link: ${url}`);
 
-        let caption = text ?? '';
-        let author: string | null = null;
-        let thumbnail: string | null = null;
-        const id = env.newId();
-        if (link && platform === 'tiktok') {
-          const oe = await tiktokOEmbed(link, env.fetch).catch(() => null);
-          if (oe) {
-            caption = [oe.caption, text].filter(Boolean).join('\n');
-            author = oe.author;
-            if (oe.thumbnail_url) {
-              const img = await fetchThumbnail(oe.thumbnail_url, env.fetch).catch(() => null);
-              if (img) {
-                const ext = mediaUrl('', id, img.type).split('.').pop();
-                await env.blobs.put(`media/${id}.${ext}`, img.body, img.type);
-                thumbnail = mediaUrl(env.config.APP_ORIGIN, id, img.type);
+          let caption = text ?? '';
+          let author: string | null = null;
+          let thumbnail: string | null = null;
+          const id = env.newId();
+          if (link && platform === 'tiktok') {
+            link = (await resolveTiktokShortLink(link, env.fetch).catch(() => null)) ?? link;
+            author = tiktokAuthor(link);
+            const oe = await tiktokOEmbed(link, env.fetch).catch(() => null);
+            if (oe) {
+              caption = [oe.caption, text].filter(Boolean).join('\n');
+              author = oe.author ?? author;
+              if (oe.thumbnail_url) {
+                const img = await fetchThumbnail(oe.thumbnail_url, env.fetch).catch(() => null);
+                if (img) {
+                  const ext = mediaUrl('', id, img.type).split('.').pop();
+                  await env.blobs.put(`media/${id}.${ext}`, img.body, img.type);
+                  thumbnail = mediaUrl(env.config.APP_ORIGIN, id, img.type);
+                }
               }
             }
           }
+          insp = await env.repo.addInspiration({
+            id,
+            trip_id,
+            url: link,
+            platform,
+            author,
+            caption,
+            thumbnail_url: thumbnail,
+          });
         }
-        const insp = await env.repo.addInspiration({
-          id,
-          trip_id,
-          url: link,
-          platform,
-          author,
-          caption,
-          thumbnail_url: thumbnail,
-        });
 
         const all = await env.repo.listInspirations(trip_id);
         const r = applyAnswers(trip.brief, [{ field: 'inspirations', value: true }], {
@@ -97,19 +124,26 @@ export function registerPlaceTools(server: McpServer, env: ToolEnv): void {
         );
 
         const lines = [
-          `Inspiration saved (inspiration_id: ${insp.id}, no. ${all.length} in this trip).`,
-          caption
-            ? `Caption: ${caption}`
-            : 'No caption. Ask the user to paste the description or a list of places and call add_inspiration with `text`.',
-          author ? `Author: @${author}` : null,
-          caption
-            ? 'Extract the names of specific places from the caption (restaurants, viewpoints, beaches, attractions) and call propose_places with inspiration_id. Do not guess places that are not in the caption.'
-            : null,
+          inspiration_id
+            ? `Description added to inspiration ${insp.id}.`
+            : `Inspiration saved (inspiration_id: ${insp.id}, no. ${all.length} in this trip).`,
+          insp.caption
+            ? `Description: ${insp.caption}`
+            : 'No description: TikTok does not share it with apps.',
+          insp.author ? `Author: @${insp.author}` : null,
           signals.length
             ? `Signals from the inspirations – ask the user to confirm and save the answer with update_brief:\n${signals.map((s) => `- ${s.question} (${s.field} = ${JSON.stringify(s.value)})`).join('\n')}`
             : null,
         ];
-        return ok(lines.filter(Boolean).join('\n\n'), { trip_id, inspiration: insp, signals });
+        const next = insp.caption
+          ? `Extract the names of specific places from the description (restaurants, viewpoints, beaches, attractions) and call propose_places with inspiration_id: ${insp.id}. Do not guess places that are not in the description.`
+          : `Ask the user to paste the video's description or the places shown in it, then call add_inspiration with inspiration_id: ${insp.id} and text (the same video, not a new one). Do not guess places.`;
+        const [t, data] = withNextStep(
+          lines.filter(Boolean).join('\n\n'),
+          { trip_id, inspiration: insp, signals },
+          next,
+        );
+        return ok(t, data);
       });
     },
   );

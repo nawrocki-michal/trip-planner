@@ -64,6 +64,8 @@ export interface Repo {
 
   addInspiration(i: Omit<Inspiration, 'created_at'>): Promise<Inspiration>;
   listInspirations(tripId: string): Promise<Inspiration[]>;
+  /** Replaces the caption of an inspiration of this trip; null when there is no such inspiration. */
+  updateInspirationCaption(tripId: string, id: string, caption: string): Promise<Inspiration | null>;
   upsertPlaces(tripId: string, places: Omit<StoredPlace, 'trip_id'>[]): Promise<void>;
   setPlaceStatus(tripId: string, ids: string[], status: PlaceStatus): Promise<number>;
   listPlaces(tripId: string, status?: PlaceStatus): Promise<StoredPlace[]>;

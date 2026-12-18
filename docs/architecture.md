@@ -135,11 +135,12 @@ Klastry i czasy przejazdów liczy serwer deterministycznie. Model układa z nich
 
 ## Ingest inspiracji
 
-1. **oEmbed** (`https://www.tiktok.com/oembed?url=…`, bez klucza API): opis z hashtagami (`title`), autor, miniatura. Starcza na sporo filmików z nazwami miejsc w opisie.
-2. **Ręczny fallback:** użytkownik wkleja opis lub listę miejsc, gdy oEmbed nie wystarcza.
-3. **Głęboka ekstrakcja (później, za flagą, po analizie prawnej regulaminów platform):** transkrypcja audio, OCR z klatek (napisy na ekranie). Uruchamiana w workerze, wynik dopisywany do inspiracji.
-4. Model hosta wyciąga kandydatów → `propose_places` → geokodowanie (Google Places dla jakości, Nominatim/OSM jako tańsza alternatywa; cache wyników) → widget z akceptacją.
-5. Każde miejsce pamięta, z którego filmiku pochodzi; aplikacja pokazuje miniaturę i link „zobacz, skąd to masz”.
+1. **oEmbed** (`https://www.tiktok.com/oembed?url=…`, bez klucza API): od grudnia 2026 zwraca tylko odtwarzacz (bez `title`, autora i miniatury), a dla skróconych linków błąd 400. Serwer nadal bierze z niego to, co przyjdzie.
+2. **Z adresu:** skrócony link (`vm.`/`vt.tiktok.com`, `tiktok.com/t/…`) rozwijany jednym zapytaniem bez podążania za przekierowaniem (cel tylko na `tiktok.com`); autor z `/@autor/video/…`.
+3. **Opis od użytkownika:** model prosi o link i opis (lub miejsca z filmu) w jednym kroku; opis wklejony później trafia do tej samej inspiracji (`add_inspiration` z `inspiration_id` + `text`), więc miejsca zachowują link do filmu. Miniatur nie ma – aplikacja pokazuje zaślepkę z literą.
+4. **Głęboka ekstrakcja (później, za flagą, po analizie prawnej regulaminów platform):** transkrypcja audio, OCR z klatek (napisy na ekranie). Uruchamiana w workerze, wynik dopisywany do inspiracji.
+5. Model hosta wyciąga kandydatów → `propose_places` → geokodowanie (Google Places dla jakości, Nominatim/OSM jako tańsza alternatywa; cache wyników) → widget z akceptacją.
+6. Każde miejsce pamięta, z którego filmiku pochodzi; aplikacja pokazuje miniaturę i link „zobacz, skąd to masz”.
 
 Instagram: ten sam przepływ, osobny adapter (Faza „Później”).
 

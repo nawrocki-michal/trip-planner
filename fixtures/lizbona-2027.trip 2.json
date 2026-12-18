@@ -1,0 +1,491 @@
+{
+  "version": 1,
+  "meta": {
+    "title": "Lisbon 2027",
+    "subtitle": "6–9 May · 2 people · flying from Warsaw",
+    "dates": {
+      "start": "2027-05-06",
+      "end": "2027-05-09"
+    },
+    "locale": "en",
+    "timezone": "Europe/Lisbon",
+    "origin": "Warsaw",
+    "party_label": "2 people"
+  },
+  "theme": {
+    "scene": "city",
+    "palette": "ocean",
+    "params": {
+      "skyline": "hills",
+      "peak_label": "Alfama"
+    }
+  },
+  "places": [
+    {
+      "id": "senhora-do-monte",
+      "name": "Miradouro da Senhora do Monte",
+      "lat": 38.7192,
+      "lng": -9.1323,
+      "category": "viewpoint",
+      "address": "Largo Monte, Lisbon",
+      "inspirations": [
+        {
+          "url": "https://www.tiktok.com/@lisbonguide/video/7300000000000000001",
+          "platform": "tiktok",
+          "author": "lisbonguide"
+        }
+      ]
+    },
+    {
+      "id": "pasteis-belem",
+      "name": "Pastéis de Belém",
+      "lat": 38.6975,
+      "lng": -9.2032,
+      "category": "cafe",
+      "address": "R. de Belém 84–92"
+    },
+    {
+      "id": "oceanario",
+      "name": "Oceanário de Lisboa",
+      "lat": 38.7635,
+      "lng": -9.0937,
+      "category": "sight",
+      "address": "Esplanada Dom Carlos I"
+    }
+  ],
+  "days": [
+    {
+      "date": "2027-05-06",
+      "kind": "travel",
+      "area": "Arrival · Baixa",
+      "title": "First evening",
+      "lead": "You land in the afternoon, so the day is short: check in and a walk around the centre.",
+      "fixed": {
+        "title": "Flight",
+        "items": [
+          {
+            "time": "13:40",
+            "text": "**Flight WAW → LIS**, landing 16:35 local time (−1 h vs Poland)."
+          }
+        ]
+      },
+      "variants": [
+        {
+          "key": "A",
+          "name": "Baixa and Chiado",
+          "sub": "a walk",
+          "lead": "The flat centre, good for the first evening.",
+          "items": [
+            {
+              "time": "18:00",
+              "text": "**Praça do Comércio** and the Rua Augusta arch."
+            },
+            {
+              "time": "19:00",
+              "text": "**Chiado**: coffee in a café and the Bertrand bookshop."
+            },
+            {
+              "time": "20:30",
+              "text": "**Dinner in Bairro Alto**, then the view from Miradouro de São Pedro de Alcântara."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2027-05-07",
+      "area": "Alfama · Graça",
+      "title": "Hills and the tram",
+      "lead": "Best in the morning, before tram 28 fills up with tourists.",
+      "variants": [
+        {
+          "key": "A",
+          "name": "Tram 28",
+          "sub": "the classic",
+          "lead": "The first tram from Martim Moniz, then on foot down through Alfama.",
+          "items": [
+            {
+              "time": "8:00",
+              "text": "**Tram 28** from Martim Moniz – no queue in the morning.",
+              "chips": [
+                {
+                  "label": "Viva Viagem",
+                  "kind": "info"
+                }
+              ],
+              "source_ids": ["carris"]
+            },
+            {
+              "time": "9:00",
+              "text": "**Miradouro da Senhora do Monte** – the highest viewpoint.",
+              "place_id": "senhora-do-monte"
+            },
+            {
+              "time": "11:00",
+              "text": "**Alfama**: the Sé, back alleys and Miradouro de Santa Luzia."
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "name": "On foot",
+          "sub": "no crowds",
+          "lead": "The same hills without the tram, with coffee breaks.",
+          "items": [
+            {
+              "time": "9:00",
+              "text": "**Castelo de São Jorge** from opening time.",
+              "source_ids": ["castelo"]
+            },
+            {
+              "time": "11:30",
+              "text": "**Graça** and the Senhora do Monte viewpoint.",
+              "place_id": "senhora-do-monte"
+            },
+            {
+              "time": "13:00",
+              "text": "**Lunch in Alfama**: grilled sardines or bacalhau."
+            }
+          ]
+        }
+      ],
+      "warn": "The cobbles in Alfama can be slippery – wear comfortable shoes with a good grip."
+    },
+    {
+      "date": "2027-05-08",
+      "area": "Belém or Sintra",
+      "title": "A day outside the centre",
+      "lead": "Choose in the morning: Belém for good weather by the river, Sintra if you want greenery and palaces.",
+      "variants": [
+        {
+          "key": "A",
+          "name": "Belém",
+          "sub": "on the Tagus",
+          "lead": "A monastery, a tower and pastéis straight from the oven.",
+          "items": [
+            {
+              "time": "9:30",
+              "text": "**Mosteiro dos Jerónimos** – ticket bought online.",
+              "chips": [
+                {
+                  "label": "Booking",
+                  "kind": "info"
+                }
+              ],
+              "source_ids": ["mm"]
+            },
+            {
+              "time": "11:30",
+              "text": "**Pastéis de Belém** – the queue to eat in moves faster.",
+              "place_id": "pasteis-belem"
+            },
+            {
+              "time": "13:00",
+              "text": "**Torre de Belém** and a riverside walk to MAAT."
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "name": "Sintra",
+          "sub": "full day",
+          "lead": "Train from Rossio, about 40 min. Pena Palace has timed entry.",
+          "items": [
+            {
+              "time": "8:30",
+              "text": "**Train from Rossio** to Sintra.",
+              "source_ids": ["cp"]
+            },
+            {
+              "time": "10:00",
+              "text": "**Palácio da Pena** – entry at your booked time.",
+              "chips": [
+                {
+                  "label": "Booking",
+                  "kind": "info"
+                }
+              ],
+              "source_ids": ["parques"]
+            },
+            {
+              "time": "14:00",
+              "text": "**Quinta da Regaleira** and the Initiation Well."
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "name": "Oceanarium",
+          "sub": "rain",
+          "lead": "A plan for bad weather: everything indoors.",
+          "items": [
+            {
+              "time": "10:00",
+              "text": "**Oceanário de Lisboa** in Parque das Nações.",
+              "place_id": "oceanario",
+              "source_ids": ["oceanario"]
+            },
+            {
+              "time": "13:00",
+              "text": "**Lunch at Time Out Market**."
+            },
+            {
+              "time": "15:00",
+              "text": "**Azulejo Museum** – the history of tiles."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2027-05-09",
+      "kind": "travel",
+      "area": "Going home",
+      "title": "Last hours",
+      "lead": "The flight is in the evening, so there is time for breakfast and shopping.",
+      "fixed": {
+        "items": [
+          {
+            "time": "18:20",
+            "text": "**Flight LIS → WAW**. Take the metro to the airport (red line), about 25 min."
+          }
+        ]
+      },
+      "variants": [
+        {
+          "key": "A",
+          "name": "LX Factory",
+          "sub": "shopping",
+          "lead": "A former factory with bookshops and cafés.",
+          "items": [
+            {
+              "time": "10:00",
+              "text": "**LX Factory** and the Ler Devagar bookshop."
+            },
+            {
+              "time": "14:00",
+              "text": "**Pick up your luggage** from the hotel and take the metro to the airport."
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "name": "Market",
+          "sub": "food",
+          "lead": "Edible gifts: tinned fish, ginjinha, cheese.",
+          "items": [
+            {
+              "time": "10:00",
+              "text": "**Mercado de Campo de Ourique** – breakfast at the counter."
+            },
+            {
+              "time": "14:00",
+              "text": "**Pick up your luggage** and take the metro to the airport."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "modules": [
+    {
+      "id": "lista",
+      "type": "checklist",
+      "items": [
+        {
+          "id": "ehic",
+          "title": "EHIC card",
+          "note": "Free from the NFZ (Polish health fund), valid in public healthcare across the EU.",
+          "rule_id": "eu-ehic",
+          "source_ids": ["ekuz"]
+        },
+        {
+          "id": "pena",
+          "title": "Ticket for Palácio da Pena",
+          "note": "For a specific time, only if you choose Sintra."
+        },
+        {
+          "id": "jeronimos",
+          "title": "Ticket for Mosteiro dos Jerónimos"
+        },
+        {
+          "id": "shoes",
+          "title": "Comfortable shoes for the cobbles"
+        }
+      ]
+    },
+    {
+      "id": "bilety",
+      "type": "tickets",
+      "items": [
+        {
+          "id": "jeronimos",
+          "title": "Mosteiro dos Jerónimos",
+          "status": "to_book",
+          "date": "2027-05-08",
+          "time": "9:30",
+          "book_by": "2027-04-30",
+          "url": "https://www.museusemonumentos.pt/en",
+          "source_ids": ["mm"]
+        },
+        {
+          "id": "pena",
+          "title": "Palácio da Pena (Sintra option)",
+          "status": "to_book",
+          "date": "2027-05-08",
+          "time": "10:00",
+          "url": "https://www.parquesdesintra.pt/en/",
+          "note": "Entry at the time you choose.",
+          "source_ids": ["parques"]
+        },
+        {
+          "id": "flight",
+          "title": "Flight WAW ⇄ LIS",
+          "status": "booked",
+          "date": "2027-05-06",
+          "time": "13:40"
+        }
+      ]
+    },
+    {
+      "id": "zwroty",
+      "type": "phrases",
+      "items": [
+        {
+          "text": "Bom dia!",
+          "translation": "Good morning!",
+          "lang": "pt"
+        },
+        {
+          "text": "Obrigado / Obrigada.",
+          "translation": "Thank you (said by a man / a woman)",
+          "lang": "pt"
+        },
+        {
+          "text": "A conta, por favor.",
+          "translation": "The bill, please",
+          "lang": "pt"
+        },
+        {
+          "text": "Um café, por favor.",
+          "translation": "An espresso, please",
+          "lang": "pt"
+        }
+      ]
+    },
+    {
+      "id": "na-miejscu",
+      "type": "info_cards",
+      "cards": [
+        {
+          "stats": [
+            {
+              "value": "−1 h",
+              "label": "vs Poland"
+            },
+            {
+              "value": "EUR",
+              "label": "currency"
+            },
+            {
+              "value": "C/F",
+              "label": "plugs as in Poland"
+            },
+            {
+              "value": "28",
+              "label": "tram up the hills"
+            }
+          ]
+        },
+        {
+          "title": "Getting around",
+          "bullets": [
+            "**Viva Viagem**: a card for the metro, trams and buses, topped up at ticket machines.",
+            "Tram 28 is best before 9:00 or after 18:00."
+          ],
+          "source_ids": ["carris", "metro"]
+        }
+      ]
+    },
+    {
+      "id": "zrodla",
+      "type": "sources"
+    }
+  ],
+  "tabs": [
+    {
+      "id": "lista",
+      "label": "Checklist",
+      "icon": "list",
+      "eyebrow": "Before you go",
+      "title": "To do",
+      "modules": ["lista"]
+    },
+    {
+      "id": "bilety",
+      "label": "Tickets",
+      "icon": "ticket",
+      "eyebrow": "Bookings",
+      "title": "Tickets and times",
+      "modules": ["bilety"]
+    },
+    {
+      "id": "zwroty",
+      "label": "Phrases",
+      "icon": "chat",
+      "eyebrow": "In Portuguese",
+      "title": "A few words to start",
+      "modules": ["zwroty"]
+    },
+    {
+      "id": "info",
+      "label": "Info",
+      "icon": "info",
+      "eyebrow": "On the ground",
+      "title": "Practical info",
+      "modules": ["na-miejscu", "zrodla"]
+    }
+  ],
+  "sources": [
+    {
+      "id": "carris",
+      "title": "Carris – trams and buses in Lisbon",
+      "url": "https://www.carris.pt/en/"
+    },
+    {
+      "id": "metro",
+      "title": "Metro Lisboa – tickets and the Viva Viagem card",
+      "url": "https://www.metrolisboa.pt/en/"
+    },
+    {
+      "id": "castelo",
+      "title": "Castelo de São Jorge – opening hours and tickets",
+      "url": "https://castelodesaojorge.pt/en/"
+    },
+    {
+      "id": "mm",
+      "title": "Museus e Monumentos de Portugal – Jerónimos",
+      "url": "https://www.museusemonumentos.pt/en"
+    },
+    {
+      "id": "parques",
+      "title": "Parques de Sintra – Palácio da Pena",
+      "url": "https://www.parquesdesintra.pt/en/"
+    },
+    {
+      "id": "cp",
+      "title": "CP – Lisbon–Sintra trains",
+      "url": "https://www.cp.pt/passageiros/en"
+    },
+    {
+      "id": "oceanario",
+      "title": "Oceanário de Lisboa",
+      "url": "https://www.oceanario.pt/en"
+    },
+    {
+      "id": "ekuz",
+      "title": "NFZ – European Health Insurance Card",
+      "url": "https://www.nfz.gov.pl/dla-pacjenta/zalatw-sprawe-krok-po-kroku/"
+    }
+  ]
+}

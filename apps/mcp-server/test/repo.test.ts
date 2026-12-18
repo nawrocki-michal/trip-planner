@@ -85,6 +85,11 @@ describe.each(repos)('%s repo', (_name, repo) => {
       thumbnail_url: null,
     });
     expect((await repo.listInspirations(id)).map((i) => i.id)).toEqual([insp.id]);
+    expect((await repo.updateInspirationCaption(id, insp.id, 'Miradouro da Graça'))?.caption).toBe(
+      'Miradouro da Graça',
+    );
+    expect((await repo.listInspirations(id))[0]!.caption).toBe('Miradouro da Graça');
+    expect(await repo.updateInspirationCaption(randomUUID(), insp.id, 'x')).toBeNull();
     const place = {
       id: 'miradouro',
       status: 'proposed' as const,

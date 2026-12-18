@@ -109,3 +109,4 @@ Dopisuj tu każdą podjętą decyzję z datą i jednym zdaniem uzasadnienia.
 - 2026-12-18 – Publiczne demo tylko renderera (Cloudflare Pages `trip-planner-web` + Supabase eu-central-1, 6 podróży demo), bez hostowanego serwera MCP; landing prowadzi do demo i repozytorium zamiast obiecywać konektor.
 - 2026-12-18 – Ścisła CSP bez `'unsafe-inline'`: motyw wstrzykiwany jako konstruowany arkusz (`adoptCss`), jedyny zewnętrzny host to OpenFreeMap; ta sama polityka w funkcji `/t/` i w `_headers`.
 - 2026-12-18 – Strony prawne demo bez danych osobowych (kontakt przez GitHub Issues); szablony pełnej usługi w `docs/legal/`.
+- 2026-12-18 – TikTok oEmbed nie zwraca już opisu, autora ani miniatury: autor z adresu (skrócone linki rozwijane w obrębie `tiktok.com`), opis wkleja użytkownik i dopina się go do tej samej inspiracji (`inspiration_id`); bez scrapowania strony filmu (regulamin, decyzja z 24.10).

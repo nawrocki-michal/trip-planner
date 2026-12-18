@@ -119,6 +119,12 @@ export class PostgresRepo implements Repo {
     return { ...(r as unknown as Inspiration), created_at: iso(r!.created_at)! };
   }
 
+  async updateInspirationCaption(tripId: string, id: string, caption: string) {
+    const [r] = await this.sql`update inspirations set caption = ${caption}
+      where trip_id = ${tripId} and id = ${id} returning *`;
+    return r ? { ...(r as unknown as Inspiration), created_at: iso(r.created_at)! } : null;
+  }
+
   async listInspirations(tripId: string) {
     const rows = await this.sql`select * from inspirations where trip_id = ${tripId} order by created_at`;
     return rows.map((r) => ({ ...(r as unknown as Inspiration), created_at: iso(r.created_at)! }));

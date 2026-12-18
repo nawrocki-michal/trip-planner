@@ -4,6 +4,11 @@ import { HttpsUrl } from '@trip-planner/schema';
  * Inspiration ingest, step 1 (docs/architecture.md): TikTok oEmbed, no API key.
  * We only call the fixed oEmbed endpoint with the user's URL as a parameter (no fetching
  * of arbitrary user-supplied hosts), and copy the thumbnail because TikTok CDN links expire.
+ *
+ * Since December 2026 oEmbed returns only the player (no title, author or thumbnail) and
+ * fails for short links, so the author comes from the URL, short links are resolved with
+ * one redirect lookup, and the description is pasted by the user (add_inspiration `text`).
+ * Fields oEmbed still returns are used.
  */
 const TIKTOK_HOSTS = /^(www\.|m\.|vm\.|vt\.)?tiktok\.com$/;
 
@@ -25,6 +30,42 @@ export function platformOf(raw: string): 'tiktok' | 'instagram' | 'youtube' | 'w
 export function normalizeLink(raw: string): string | null {
   const r = HttpsUrl.safeParse(raw.trim().replace(/^http:\/\//i, 'https://'));
   return r.success ? r.data : null;
+}
+
+/** "@handle" from https://www.tiktok.com/@handle/video/123 (or /photo/123). */
+export function tiktokAuthor(url: string): string | null {
+  try {
+    return /^\/@([A-Za-z0-9._]{1,40})\/(?:video|photo)\/\d+/.exec(new URL(url).pathname)?.[1] ?? null;
+  } catch {
+    return null;
+  }
+}
+
+const SHORT_HOSTS = /^(vm|vt)\.tiktok\.com$/;
+const CANONICAL_HOSTS = /^(www\.|m\.)?tiktok\.com$/;
+
+/**
+ * Resolves a share link (vm.tiktok.com/…, vt.tiktok.com/…, tiktok.com/t/…) to the canonical
+ * video URL with one request that does not follow redirects. Only TikTok hosts are fetched
+ * and only a tiktok.com target is accepted; anything else returns null (keep the short link).
+ */
+export async function resolveTiktokShortLink(url: string, fetchImpl: typeof fetch): Promise<string | null> {
+  const u = new URL(url);
+  const short =
+    SHORT_HOSTS.test(u.hostname) || (CANONICAL_HOSTS.test(u.hostname) && u.pathname.startsWith('/t/'));
+  if (!short) return null;
+  const res = await fetchImpl(u, { redirect: 'manual', signal: AbortSignal.timeout(8000) });
+  const location = res.status >= 300 && res.status < 400 ? res.headers.get('location') : null;
+  if (!location) return null;
+  let target: URL;
+  try {
+    target = new URL(location, u);
+  } catch {
+    return null;
+  }
+  if (target.protocol !== 'https:' || !CANONICAL_HOSTS.test(target.hostname)) return null;
+  if (!tiktokAuthor(target.toString())) return null;
+  return `https://www.tiktok.com${target.pathname}`;
 }
 
 export interface OEmbed {

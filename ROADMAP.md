@@ -117,7 +117,7 @@ Rozmiary: **S** – kilka dni, **M** – ok. tydzień, **L** – 2+ tygodnie (pr
 
 **Cel:** wklejone TikToki zamieniają się w miejsca na mapie w aplikacji.
 
-- [x] `add_inspiration` z oEmbed TikToka (opis, autor, miniatura) + ręczny fallback (wklejony tekst).
+- [x] `add_inspiration` z oEmbed TikToka + ręczny fallback (wklejony tekst). Od 18.12: oEmbed nie zwraca już opisu, autora ani miniatury – autor z adresu (skrócone linki rozwijane), opis wklejony przez użytkownika dopinany do tego samego filmu (`inspiration_id`).
 - [x] `propose_places` + geokodowanie z cache, `confirm_places`, `list_places`.
 - [x] Widgety: `places_review` (karta z mapą i ✓/✗), `places_map`.
 - [x] Wnioskowanie z inspiracji (onboarding §10): kierunek, typy wyjazdu, priorytet jedzenia.
