@@ -1,5 +1,6 @@
-import { mkdir, writeFile } from 'node:fs/promises';
-import { dirname } from 'node:path';
+import { mkdir, readFile, writeFile } from 'node:fs/promises';
+import { createRequire } from 'node:module';
+import { basename, dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { expect, type Page, test } from '@playwright/test';
 import pixelmatch from 'pixelmatch';
@@ -19,7 +20,43 @@ async function writePng(path: string, png: PNG): Promise<string> {
   return path;
 }
 
+// The PoC loads Barlow from Google Fonts, the app ships @fontsource copies. Their versions
+// differ (glyph metrics change line breaks on Linux CI), so the PoC gets the app's files.
+const require = createRequire(import.meta.url);
+const FONT_CSS = [
+  '@fontsource/barlow/400.css',
+  '@fontsource/barlow/500.css',
+  '@fontsource/barlow/600.css',
+  '@fontsource/barlow-condensed/600.css',
+  '@fontsource/barlow-condensed/700.css',
+].map((id) => require.resolve(id));
+const FONT_HOST = 'https://fonts.gstatic.com/fontsource/';
+
+async function localFonts(page: Page) {
+  const css = (await Promise.all(FONT_CSS.map((f) => readFile(f, 'utf8'))))
+    .join('\n')
+    .replace(/url\(\.\/files\//g, `url(${FONT_HOST}`);
+  const dirs = [...new Set(FONT_CSS.map((f) => join(dirname(f), 'files')))];
+  await page.route('https://fonts.googleapis.com/**', (r) =>
+    r.fulfill({ contentType: 'text/css', body: css, headers: { 'access-control-allow-origin': '*' } }),
+  );
+  await page.route(`${FONT_HOST}**`, async (r) => {
+    const name = basename(new URL(r.request().url()).pathname);
+    for (const dir of dirs) {
+      const body = await readFile(join(dir, name)).catch(() => undefined);
+      if (body)
+        return r.fulfill({
+          body,
+          contentType: name.endsWith('.woff2') ? 'font/woff2' : 'font/woff',
+          headers: { 'access-control-allow-origin': '*' },
+        });
+    }
+    return r.fulfill({ status: 404 });
+  });
+}
+
 async function prepare(page: Page, scheme: 'light' | 'dark') {
+  await localFonts(page);
   await page.emulateMedia({ colorScheme: scheme, reducedMotion: 'reduce' });
   await page.clock.setFixedTime(new Date('2026-10-24T10:00:00'));
   // Same pseudo-random sequence in both pages (snow flakes).
