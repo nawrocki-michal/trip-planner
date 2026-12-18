@@ -1,0 +1,84 @@
+# 04 · Serwer MCP (`apps/mcp-server`)
+
+## Budowa
+
+- **SDK:** `@modelcontextprotocol/server` 2.x (spec 2026-07-28) z `createMcpHandler` – bezstanowy, nowy `McpServer` na każde żądanie; obsługuje też klientów 2025-* (Claude dziś negocjuje 2025-06-18). Adaptery `@modelcontextprotocol/express` (aplikacja, `requireBearerAuth`) i `/node` (`toNodeHandler`).
+- **Endpointy:** `ALL /mcp` (za OAuth), `GET /.well-known/oauth-protected-resource[/mcp]`, `GET /health`.
+- **Fabryka (`app.ts`):** z `authInfo` powstaje użytkownik (`sub`, e-mail), `buildServer()` rejestruje widgety i narzędzia z `ToolEnv` (zależności + użytkownik). `instructions` serwera opisują modelowi cały przepływ.
+- **Zależności (`deps.ts`):** repozytorium (Postgres albo pamięć), magazyn plików (Supabase Storage albo `.data/blobs`), geokoder (Nominatim/Google za cache), `fetch`, zegar, generator id.
+
+## Narzędzia
+
+Każde zwraca tekst; większość także `structuredContent`. „W” = widget (MCP Apps). Duże dane tylko dla widgetu (cały dokument podróży z `save_itinerary`, `update_day`, `save_module`, `preview_app`) idą w `_meta.doc` wyniku, nie w `structuredContent` – niektóre hosty podają modelowi `structuredContent`, a dokument ma 15–20 tys. znaków.
+
+### Onboarding (`tools/onboarding.ts`)
+
+| Narzędzie            | Wejście                                                        | Wynik                                                                                           | W            |
+| -------------------- | -------------------------------------------------------------- | ----------------------------------------------------------------------------------------------- | ------------ |
+| `start_trip`         | `description`, `known[]` (odpowiedzi wyciągnięte z wypowiedzi) | `trip_id`, pierwsze pytania z formatami pól, wskazówka „pierwszej wartości”                     | `questions`  |
+| `get_next_questions` | `trip_id`                                                      | etap, kompletność, ≤4 pytania, instrukcja                                                       | `questions`  |
+| `update_brief`       | `trip_id`, `answers[{ field, value?, status?, dont_know? }]`   | zapisane / błędy ze ścieżką i przykładem / kolejne pytania; szkic dni po podaniu dokładnych dat | `questions`  |
+| `show_brief`         | `trip_id`                                                      | pola ze statusami, wiersze do wyświetlenia, kompletność, moduły, zakładki, pułapki              | `brief_card` |
+
+### Inspiracje i miejsca (`tools/places.ts`)
+
+| Narzędzie         | Wejście                                                     | Wynik                                                                                | W               |
+| ----------------- | ----------------------------------------------------------- | ------------------------------------------------------------------------------------ | --------------- |
+| `add_inspiration` | `trip_id`, `url?` (normalizowany do https), `text?`         | opis i autor z oEmbed TikToka, kopia miniatury (`/m/{id}.jpg`), wnioski z inspiracji | –               |
+| `propose_places`  | `trip_id`, `inspiration_id?`, `candidates[{ name, hint? }]` | miejsca z geokodowaniem i pewnością, nieznalezione, kierunki (gdy cel nieznany)      | `places_review` |
+| `confirm_places`  | `trip_id`, `place_ids[]`, `rejected[]`                      | potwierdzone miejsca (trafiają też do `must_see`)                                    | –               |
+| `list_places`     | `trip_id`                                                   | potwierdzone i oczekujące                                                            | `places_map`    |
+
+Nazwy miejsc wyciąga **model** z opisu; serwer tylko geokoduje (limit `GEOCODE_LIMIT_PER_TRIP`, cache 30 dni). Id miejsca = `kebab(nazwa)` albo `miejsce` (nazwy bez liter łacińskich) z numerem przy powtórce.
+
+### Planowanie (`tools/planning.ts`)
+
+| Narzędzie              | Wejście                                                                        | Wynik                                                                                                                                                                          | W              |
+| ---------------------- | ------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | -------------- |
+| `get_planning_context` | `trip_id`                                                                      | brief, dni z bazami i dniami dojazdu, klastry miejsc i czasy przejazdów, pułapki, aktywne moduły z instrukcją i schematem JSON, schemat `Day`, zasady pisania; akceptuje brief | –              |
+| `save_itinerary`       | `trip_id`, `days[]`, `meta?` (title, subtitle, timezone), `theme?`, `sources?` | zapisane albo błędy (nic nie zapisuje przy błędach w swojej części) + złożony dokument                                                                                         | `plan_preview` |
+| `update_day`           | `trip_id`, `date`, `day`, `sources?`                                           | jak wyżej dla jednego dnia                                                                                                                                                     | `plan_preview` |
+| `save_module`          | `trip_id`, `module`, `tab?`, `sources?`                                        | zapisany moduł, brakujące moduły                                                                                                                                               | –              |
+
+Zapis planu wymaga etapu `ready` lub `generated`; pierwszy zapis akceptuje brief i ustawia `generated`.
+
+### Publikacja (`tools/publish.ts`)
+
+| Narzędzie     | Wejście   | Wynik                                                                  | W             |
+| ------------- | --------- | ---------------------------------------------------------------------- | ------------- |
+| `preview_app` | `trip_id` | prywatny link podglądu (`/t/podglad-…`), raport jakości, dokument      | `app_preview` |
+| `publish_app` | `trip_id` | stały link, link autora `?a=1`, wersja, propozycja wiadomości do ekipy | –             |
+| `list_trips`  | –         | podróże użytkownika z etapem i linkiem                                 | –             |
+
+## Składanie podróży (`assemble.ts`)
+
+`assemble(trip, places, inspirations)` buduje kandydat `TripDocument` z briefu i szkicu:
+
+- **meta** – domyślne z briefu (tytuł „Kierunek RRRR”, podtytuł z dat i liczby osób, strefa czasowa kraju), nadpisywane przez `draft.meta`.
+- **theme** – `draft.theme` albo propozycja z typu wyjazdu (`suggestTheme`).
+- **places** – potwierdzone miejsca, inspiracje tylko z poprawnym linkiem https.
+- **modules** – zapisane przez model + lista z pułapkami (`trapChecklist`; punkty z `rule_id` nie dublują się), automatyczny moduł `sources` (gdy są źródła) i `places` (gdy są potwierdzone miejsca i brief włącza mapę).
+- **sources** – źródła modelu + źródła reguł (ten sam URL nie pojawia się dwa razy; odwołania są przemapowywane).
+- **tabs** – `defaultTabLayout` + nadpisania tekstów + `fitTabs` (≤4).
+
+`checkTrip()` waliduje całość (`TripDocument`). Zapis zmian odrzuca tylko problemy w części, którą narzędzie zapisuje; pozostałe wraca jako „do poprawy przed publikacją”.
+
+## Kontrola jakości (`quality.ts`)
+
+Błędy (blokują publikację): plan bez dni. Ostrzeżenia: brak dni w terminie (poza jednym), dni z jednym wariantem przy stylu A/B/C, aktywny moduł bez treści, brak źródeł, karty z faktami (godziny, ceny, przepisy) bez `source_ids`, ceny w planie bez źródła.
+
+## Współbieżność
+
+Claude często wywołuje narzędzia równolegle (np. kilka `save_module`). Każde narzędzie zapisujące podróż działa w `withTrip(env, tripId, fn)`: blokada podróży (`repo.withTripLock`) + świeży odczyt. W Postgresie to `pg_try_advisory_lock` na osobnej puli połączeń (czekający nie trzymają połączeń z głównej puli), w pamięci – kolejka obietnic. Wersję publikacji przydziela baza (`published_version + 1` pod blokadą).
+
+## Repozytorium (`store/`)
+
+Interfejs `Repo` z dwiema implementacjami: `MemoryRepo` (testy, szybki start) i `PostgresRepo` (migracje przy starcie). Każdy odczyt i zapis podróży jest filtrowany po właścicielu (`user_id`); metody bez użytkownika (miejsca, inspiracje) są wywoływane dopiero po `loadTrip`, który sprawdza właściciela.
+
+## Geokodowanie (`geo/`)
+
+`NominatimGeocoder` (kolejka 1 zapytanie/s, nagłówek z kontaktem), `GooglePlacesGeocoder` (Text Search New, minimalna maska pól), `CachedGeocoder` (tabela `geocode_cache`, 30 dni). `confidence()` porównuje słowa nazwy i odległość od punktu odniesienia. `distance.ts`: haversine, przybliżony czas (pieszo, komunikacją, autem) i deterministyczne klastrowanie wokół baz.
+
+## Widgety po stronie serwera (`widgets.ts`)
+
+Zasoby `ui://trip-planner/{nazwa}.html` z `apps/widgets/dist` (`WIDGETS_DIR`), MIME `text/html;profile=mcp-app`, CSP: obrazki z `APP_ORIGIN`, kafelki mapy z `tiles.openfreemap.org` (widgety miejsc), ramka z `APP_ORIGIN` (podgląd). Narzędzia wskazują widget przez `_meta.ui.resourceUri` (oraz klucz zgodności `ui/resourceUri`).

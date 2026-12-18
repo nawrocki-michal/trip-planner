@@ -1,0 +1,1012 @@
+{
+  "version": 1,
+  "meta": {
+    "title": "Kronplatz 2027",
+    "subtitle": "13–20 February · 4 people · by car from Poznań",
+    "dates": {
+      "start": "2027-02-13",
+      "end": "2027-02-20"
+    },
+    "locale": "en",
+    "timezone": "Europe/Rome",
+    "origin": "Poznań",
+    "party_label": "4 people"
+  },
+  "theme": {
+    "scene": "mountains",
+    "palette": "rose",
+    "params": {
+      "peak_label": "2275 m",
+      "gondola": true,
+      "snow": true
+    }
+  },
+  "days": [
+    {
+      "date": "2027-02-13",
+      "kind": "travel",
+      "area": "Getting there",
+      "title": "Drive from Poznań",
+      "lead": "About 1050–1100 km and 12–13 h of driving. Leave overnight from 12 to 13 February, two drivers taking turns.",
+      "variants": [
+        {
+          "key": "A",
+          "name": "Straight to the slopes",
+          "sub": "1–2 h of skiing",
+          "lead": "For those who slept in the car.",
+          "items": [
+            {
+              "time": "morning",
+              "text": "**Arrival and check-in.** Dolomiti Superski passes and gear rental."
+            },
+            {
+              "time": "13:00",
+              "text": "**Gondola from Olang** and 1–2 h on blue runs to warm up.",
+              "chips": [
+                {
+                  "label": "Blue",
+                  "kind": "blue"
+                }
+              ]
+            },
+            {
+              "time": "16:00",
+              "text": "**End of the day**, early dinner."
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "name": "Bruneck",
+          "sub": "no skiing",
+          "lead": "A quiet afternoon with everything ready for Sunday.",
+          "items": [
+            {
+              "time": "morning",
+              "text": "**Arrival and check-in.**"
+            },
+            {
+              "time": "13:00",
+              "text": "**Passes and gear rental**, so you skip the queue on Sunday morning."
+            },
+            {
+              "time": "15:00",
+              "text": "**Walk around Bruneck**: old town, supermarket shopping (glutenfrei aisle)."
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "name": "Rest",
+          "sub": "recovery",
+          "lead": "After 12–13 h on the road, the best choice for the drivers.",
+          "items": [
+            {
+              "time": "morning",
+              "text": "**Arrival, check-in**, a few hours of sleep."
+            },
+            {
+              "time": "15:00",
+              "text": "**Sauna or spa** at the hotel."
+            },
+            {
+              "time": "18:00",
+              "text": "**Get the gear ready** and buy passes online or at the gondola ticket office."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2027-02-14",
+      "area": "Kronplatz",
+      "title": "First day",
+      "lead": "Sunday is the day local Italians ski. Start at opening (8:30) and reach the summit before 10:00.",
+      "elevation": {
+        "drop_m": 1302,
+        "title": "Kronplatz",
+        "from": "summit 2275 m",
+        "to": "valley 973 m",
+        "up_to": true
+      },
+      "variants": [
+        {
+          "key": "A",
+          "name": "Olang side",
+          "sub": "easy",
+          "lead": "A gentle warm-up on wide runs.",
+          "items": [
+            {
+              "time": "8:30",
+              "text": "**First gondola**, straight to the summit."
+            },
+            {
+              "time": "9:00",
+              "text": "**Blue runs** from the summit towards Olang.",
+              "chips": [
+                {
+                  "label": "Blue",
+                  "kind": "blue"
+                }
+              ]
+            },
+            {
+              "time": "10–12",
+              "text": "**Runs down to the valley** instead of circling the summit, which is busiest at that time."
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "name": "Around the mountain",
+          "sub": "all of Kronplatz",
+          "lead": "Every run in a different direction, to get to know the whole mountain.",
+          "items": [
+            {
+              "time": "8:30",
+              "text": "**Olang:** first runs on the blues.",
+              "chips": [
+                {
+                  "label": "Blue",
+                  "kind": "blue"
+                }
+              ]
+            },
+            {
+              "time": "10:30",
+              "text": "**St. Vigil:** red runs on the other side of the mountain.",
+              "chips": [
+                {
+                  "label": "Red",
+                  "kind": "red"
+                }
+              ]
+            },
+            {
+              "time": "12:30",
+              "text": "**Lunch: Grazianihütte** (gluten-free), then runs towards Ried."
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "name": "Gitschberg",
+          "sub": "no crowds",
+          "lead": "A weekend at a smaller, quieter resort. Train through the Pustertal valley, no car.",
+          "items": [
+            {
+              "time": "8:00",
+              "text": "**Regional train** through the Pustertal valley towards Franzensfeste (free with the Guest Pass).",
+              "source_ids": ["train-ski"]
+            },
+            {
+              "time": "9:30",
+              "text": "**Gitschberg-Jochtal:** a smaller resort, fewer people than Kronplatz on a Sunday."
+            },
+            {
+              "text": "**A free ski bus** links the top station of the Mühlbach-Meransen lift with the Gitschberg valley station."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2027-02-15",
+      "area": "Kronplatz · Reischach and Ried",
+      "title": "Long runs",
+      "lead": "Up with the new 10-seat Kronplatz 1+2 gondola from Reischach (975 m) to the summit (2271 m).",
+      "elevation": {
+        "drop_m": 1302,
+        "title": "Kronplatz",
+        "from": "summit 2275 m",
+        "to": "valley 973 m",
+        "up_to": true
+      },
+      "variants": [
+        {
+          "key": "A",
+          "name": "Ried run",
+          "sub": "7 km",
+          "lead": "The longest run on Kronplatz, several times.",
+          "items": [
+            {
+              "time": "8:30",
+              "text": "**Kronplatz 1+2 gondola** from Reischach to the summit.",
+              "source_ids": ["kp-2627"]
+            },
+            {
+              "time": "9:00",
+              "text": "**Ried run**, about 7 km, the longest on Kronplatz.",
+              "chips": [
+                {
+                  "label": "Ried · 7 km",
+                  "kind": "info"
+                }
+              ],
+              "source_ids": ["kp-ried"]
+            },
+            {
+              "text": "From the Ried station, ride back up to the summit for another lap."
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "name": "Snowpark",
+          "sub": "freestyle",
+          "lead": "A fun day on the board.",
+          "items": [
+            {
+              "time": "9:00",
+              "text": "**Warm-up** on the blues near the summit.",
+              "chips": [
+                {
+                  "label": "Blue",
+                  "kind": "blue"
+                }
+              ]
+            },
+            {
+              "time": "10:00",
+              "text": "**Snowpark Belvedere**, 2230 m, Belvedere gondola: an easy line, a medium line and two family lines.",
+              "source_ids": ["kp-park"]
+            },
+            {
+              "time": "14:00",
+              "text": "**A long run to finish** towards Ried.",
+              "chips": [
+                {
+                  "label": "Ried · 7 km",
+                  "kind": "info"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "name": "Museums on the summit",
+          "sub": "shorter day",
+          "lead": "Skiing in the morning, culture in the afternoon without leaving the mountain.",
+          "items": [
+            {
+              "time": "8:30",
+              "text": "**Ski until about 12:00**, before it gets crowded.",
+              "chips": [
+                {
+                  "label": "Blue",
+                  "kind": "blue"
+                },
+                {
+                  "label": "Red",
+                  "kind": "red"
+                }
+              ]
+            },
+            {
+              "time": "12:30",
+              "text": "**Messner Mountain Museum Corones** on the Kronplatz summit."
+            },
+            {
+              "time": "14:00",
+              "text": "**Lumen**, the museum of mountain photography, also on the summit; then down by gondola."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2027-02-16",
+      "area": "Kronplatz or nearby",
+      "title": "The other side of the valley",
+      "lead": "Midweek, fewest people. A good day to see something new.",
+      "variants": [
+        {
+          "key": "A",
+          "name": "St. Vigil side",
+          "sub": "red runs",
+          "lead": "Red runs and a gluten-free lunch.",
+          "items": [
+            {
+              "time": "8:30",
+              "text": "**Red runs** towards St. Vigil.",
+              "chips": [
+                {
+                  "label": "Red",
+                  "kind": "red"
+                }
+              ]
+            },
+            {
+              "time": "12:30",
+              "text": "**Lunch: Grazianihütte**, 2080 m, near the summit on the St. Vigil side."
+            },
+            {
+              "time": "14:00",
+              "text": "**Afternoon** on the blues near the summit or a repeat of your favourite reds.",
+              "chips": [
+                {
+                  "label": "Blue",
+                  "kind": "blue"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "name": "Plose",
+          "sub": "above Brixen",
+          "lead": "A smaller, quiet resort with a view of the Dolomites. Get there by train.",
+          "items": [
+            {
+              "time": "8:00",
+              "text": "**Train** through the Pustertal valley to Brixen (free with the Guest Pass), then a bus to the lift."
+            },
+            {
+              "time": "9:30",
+              "text": "**Plose:** wide runs, few people midweek."
+            },
+            {
+              "time": "15:30",
+              "text": "**Back by train**; you can stop for coffee in Brixen on the way."
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "name": "Ahrntal",
+          "sub": "Speikboden",
+          "lead": "A quiet, little-known resort north of Bruneck.",
+          "items": [
+            {
+              "time": "8:00",
+              "text": "**Ski bus** from Bruneck into the Tauferer Ahrntal valley.",
+              "source_ids": ["skibus"]
+            },
+            {
+              "time": "9:00",
+              "text": "**Speikboden or Klausberg:** high-altitude runs, few people."
+            },
+            {
+              "time": "15:30",
+              "text": "**Back by ski bus** to Bruneck."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2027-02-17",
+      "area": "Alta Badia",
+      "title": "Alta Badia",
+      "lead": "About 130 km of runs, mostly easy and intermediate. Pick a variant in the morning, depending on the weather and how you feel.",
+      "variants": [
+        {
+          "key": "A",
+          "name": "Sellaronda",
+          "sub": "full day",
+          "lead": "A loop of about 40 km, including 26 km of runs, about 6 h with breaks.",
+          "items": [
+            {
+              "time": "7:45",
+              "text": "**Drive to Corvara**, about 40–60 min."
+            },
+            {
+              "time": "<10:00",
+              "text": "**Start the loop.** Orange signs = clockwise, green = anticlockwise.",
+              "chips": [
+                {
+                  "label": "Sellaronda · 40 km",
+                  "kind": "info"
+                }
+              ],
+              "source_ids": ["sellaronda"]
+            },
+            {
+              "time": "15:30",
+              "text": "**Last pass** by this time at the latest, or the lifts will close.",
+              "source_ids": ["sellaronda"]
+            },
+            {
+              "text": "**On a board:** flat stretches near Corvara and Colfosco. Keep your speed up and stay close together."
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "name": "Take it easy",
+          "sub": "no car",
+          "lead": "Wide runs above San Cassiano, lunch on the gourmet route.",
+          "items": [
+            {
+              "time": "8:30",
+              "text": "**Down with the Piculin gondola** to Pikolein and a free ski bus to Sompunt, every 20 min.",
+              "source_ids": ["kp-lifts"]
+            },
+            {
+              "time": "morning",
+              "text": "**Pralongià and Piz Sorega** above San Cassiano: wide, well-groomed runs.",
+              "chips": [
+                {
+                  "label": "Blue",
+                  "kind": "blue"
+                },
+                {
+                  "label": "Red",
+                  "kind": "red"
+                }
+              ],
+              "source_ids": ["altabadia"]
+            },
+            {
+              "time": "12:30",
+              "text": "**Lunch on the gourmet route** to Santa Croce (Heilig Kreuz)."
+            },
+            {
+              "time": "15:00",
+              "text": "**Back by ski bus** from Sompunt. Check the time of the last bus in the morning."
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "name": "Lagazuoi",
+          "sub": "half day + B",
+          "lead": "A cable car to 2778 m and a 7.5 km run down the Armentarola valley. Best in the morning, then the afternoon as in variant B.",
+          "elevation": {
+            "drop_m": 1130,
+            "title": "Armentarola run, 7.5 km",
+            "from": "Lagazuoi 2778 m",
+            "to": "Armentarola valley"
+          },
+          "items": [
+            {
+              "time": "8:30",
+              "text": "**Taxi** from San Cassiano/Armentarola to Passo Falzarego: €8 per person, min. €35 per ride, not included in the pass.",
+              "source_ids": ["lagazuoi"]
+            },
+            {
+              "time": "9:15",
+              "text": "**Lagazuoi cable car** to 2778 m, warm-up on a red run: 3.5 km, 600 m down.",
+              "chips": [
+                {
+                  "label": "Lagazuoi",
+                  "kind": "red"
+                }
+              ]
+            },
+            {
+              "time": "10:00",
+              "text": "**Armentarola run:** 7.5 km and 1130 m down, between rock walls and frozen waterfalls.",
+              "chips": [
+                {
+                  "label": "7.5 km",
+                  "kind": "info"
+                }
+              ],
+              "source_ids": ["lagazuoi"]
+            },
+            {
+              "time": "10:45",
+              "text": "**Horse-drawn tow** to the Armentarola lift: €3 per person, 9:30–16:00.",
+              "source_ids": ["lagazuoi"]
+            },
+            {
+              "text": "**On a board:** it can be flat at the bottom and on the tow; holding the rope on a board takes practice."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2027-02-18",
+      "area": "3Zinnen · by train",
+      "title": "Three Peaks",
+      "lead": "No car: Ski Pustertal Express from the station by the Ried gondola (Percha) to Vierschach, about 30–40 min, every half hour.",
+      "warn": "Check the time of the last train before your last run.",
+      "variants": [
+        {
+          "key": "A",
+          "name": "Helm and Rotwand",
+          "sub": "the classic",
+          "lead": "Wide red runs through the forest with a view of the Three Peaks.",
+          "elevation": {
+            "drop_m": 1070,
+            "title": "Helm–Vierschach run, 4.8 km",
+            "from": "Helm",
+            "to": "Vierschach"
+          },
+          "items": [
+            {
+              "time": "8:00",
+              "text": "**Train** from Percha to Vierschach; you get off right by the Helm lifts.",
+              "source_ids": ["train-ski"]
+            },
+            {
+              "time": "all day",
+              "text": "**Helm, Stiergarten, Rotwand**, linked by lifts.",
+              "chips": [
+                {
+                  "label": "Red",
+                  "kind": "red"
+                },
+                {
+                  "label": "Blue",
+                  "kind": "blue"
+                }
+              ]
+            },
+            {
+              "time": "15:00",
+              "text": "**Helm–Vierschach run**: 4.8 km and 1070 m down, straight to the station.",
+              "chips": [
+                {
+                  "label": "4.8 km",
+                  "kind": "info"
+                }
+              ],
+              "source_ids": ["3zinnen"]
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "name": "Giro delle Cime",
+          "sub": "full day",
+          "lead": "A tour of five mountains: Helm, Stiergarten, Rotwand, Kreuzbergpass and Val Comelico. About 30–35 km of runs.",
+          "items": [
+            {
+              "time": "8:00",
+              "text": "**First train**, start the tour in Vierschach before 9:00."
+            },
+            {
+              "time": "9:00",
+              "text": "**Helm → Stiergarten → Rotwand**, then over the Kreuzbergpass to Val Comelico; the route is signposted on the slopes.",
+              "chips": [
+                {
+                  "label": "Giro · 5 mountains",
+                  "kind": "info"
+                }
+              ],
+              "source_ids": ["3zinnen"]
+            },
+            {
+              "time": "14:30",
+              "text": "**The way back** to Helm, finishing with a run down to Vierschach.",
+              "chips": [
+                {
+                  "label": "4.8 km",
+                  "kind": "info"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "name": "Haunold and Innichen",
+          "sub": "relaxed",
+          "lead": "A small family resort by Innichen and an afternoon in town.",
+          "items": [
+            {
+              "time": "9:00",
+              "text": "**Train to Innichen**, a few minutes past Vierschach."
+            },
+            {
+              "time": "9:30",
+              "text": "**Haunold:** about 8–13 km of runs, a skicross course for fun.",
+              "chips": [
+                {
+                  "label": "Blue",
+                  "kind": "blue"
+                }
+              ],
+              "source_ids": ["it-oc"]
+            },
+            {
+              "time": "13:00",
+              "text": "**Lunch and a walk around Innichen**, then the train back."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2027-02-19",
+      "area": "Kronplatz · finale and the way home",
+      "title": "Last day",
+      "lead": "Ski until about 13:30, leave about 16:00–17:00. In Poznań on Saturday about 5:00–6:00.",
+      "elevation": {
+        "drop_m": 1302,
+        "title": "Kronplatz",
+        "from": "summit 2275 m",
+        "to": "valley 973 m",
+        "up_to": true
+      },
+      "variants": [
+        {
+          "key": "A",
+          "name": "Favourite runs",
+          "sub": "one more time",
+          "lead": "The best runs of the whole week once more.",
+          "items": [
+            {
+              "time": "8:30",
+              "text": "**First gondola** and fresh corduroy."
+            },
+            {
+              "time": "9:00",
+              "text": "**Ried run** or the reds towards St. Vigil.",
+              "chips": [
+                {
+                  "label": "Ried · 7 km",
+                  "kind": "info"
+                },
+                {
+                  "label": "Red",
+                  "kind": "red"
+                }
+              ]
+            },
+            {
+              "time": "13:30",
+              "text": "**Last run**, then you are done."
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "name": "Snowpark",
+          "sub": "to finish",
+          "lead": "One last day of fun.",
+          "items": [
+            {
+              "time": "8:30",
+              "text": "**Warm-up** on the blues.",
+              "chips": [
+                {
+                  "label": "Blue",
+                  "kind": "blue"
+                }
+              ]
+            },
+            {
+              "time": "10:00",
+              "text": "**Snowpark Belvedere**, 2230 m: easy and medium lines, small jumps and boxes."
+            },
+            {
+              "time": "13:30",
+              "text": "**Last run** down to the car."
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "name": "Short day",
+          "sub": "until 11:30",
+          "lead": "More time to pack calmly before the night drive.",
+          "items": [
+            {
+              "time": "8:30",
+              "text": "**Two or three hours** on the blues towards Olang.",
+              "chips": [
+                {
+                  "label": "Blue",
+                  "kind": "blue"
+                }
+              ]
+            },
+            {
+              "time": "11:30",
+              "text": "**Done skiing**, return the gear with no queue."
+            },
+            {
+              "time": "13:00",
+              "text": "**Lunch in Bruneck** and a nap before the drive."
+            }
+          ]
+        }
+      ],
+      "after": {
+        "title": "The way home (every variant)",
+        "items": [
+          {
+            "time": "14:00",
+            "text": "**Return the gear**, shower, pack the car, lunch."
+          },
+          {
+            "time": "16:30",
+            "text": "**Departure.** The drivers stop skiing earlier and rest."
+          },
+          {
+            "text": "On Friday evening the road north over the Brenner is usually quieter than on Saturday."
+          }
+        ]
+      }
+    }
+  ],
+  "modules": [
+    {
+      "id": "przed-wyjazdem",
+      "type": "checklist",
+      "items": [
+        {
+          "id": "oc",
+          "title": "Ski liability insurance",
+          "note": "Mandatory in Italy; check your policy or buy it with the pass.",
+          "rule_id": "it-ski-liability",
+          "source_ids": ["it-oc"]
+        },
+        {
+          "id": "pass",
+          "title": "Dolomiti Superski pass",
+          "note": "Not just Kronplatz – otherwise Alta Badia and 3Zinnen are out."
+        },
+        {
+          "id": "vign",
+          "title": "Austrian digital vignette",
+          "note": "Bought online, it is only valid after 18 days. Bought at a petrol station, it is valid at once.",
+          "rule_id": "at-vignette"
+        },
+        {
+          "id": "tires",
+          "title": "Winter or all-season 3PMSF tyres",
+          "note": "Tread at least 4 mm (required in Austria).",
+          "rule_id": "at-winter-tyres"
+        },
+        {
+          "id": "chains",
+          "title": "Snow chains in the boot",
+          "note": "The right size, and practised before the trip.",
+          "rule_id": "alps-snow-chains"
+        },
+        {
+          "id": "box",
+          "title": "Roof box for 4 pairs of boards/skis"
+        },
+        {
+          "id": "hotel",
+          "title": "Hotel: gluten-free diet confirmed",
+          "note": "Also ask about cross-contamination in the kitchen.",
+          "rule_id": "diet-confirm-stay"
+        },
+        {
+          "id": "late",
+          "title": "Hotel: luggage and shower on Friday",
+          "note": "Check-out in the morning, departure about 16:30."
+        },
+        {
+          "id": "drivers",
+          "title": "Driver rotation plan",
+          "note": "Swap every 2–3 h, both ways.",
+          "rule_id": "long-drive-drivers"
+        }
+      ]
+    },
+    {
+      "id": "jedzenie",
+      "type": "food",
+      "venues": {
+        "title": "Where to eat",
+        "items": [
+          {
+            "name": "Grazianihütte",
+            "url": "https://suedtirol.live/en/accommodation/berggasthof-graziani-san-vigilio-di-marebbe-p6114",
+            "meta": "2080 m",
+            "note": "About 300 m from the summit towards St. Vigil. Gluten-free kitchen."
+          },
+          {
+            "name": "Kron Restaurant Bar",
+            "url": "https://www.bruneck.com/en/info/kron-restaurant-bar_202374",
+            "meta": "2275 m",
+            "note": "On the summit. A big salad buffet, dishes made fresh; ask the staff."
+          }
+        ]
+      },
+      "safe": "Polenta, grilled meats, speck, cheese, fried eggs, salads, risotto.",
+      "avoid": "Dumplings (Knödel, canederli), strudel, Kaiserschmarrn, pasta, breaded schnitzels, soups and sauces thickened with flour."
+    },
+    {
+      "id": "zwroty",
+      "type": "phrases",
+      "items": [
+        {
+          "text": "Sono celiaco / celiaca.",
+          "translation": "I have coeliac disease (Italian)",
+          "lang": "it"
+        },
+        {
+          "text": "Ich habe Zöliakie.",
+          "translation": "I have coeliac disease (German)",
+          "lang": "de"
+        },
+        {
+          "text": "Senza glutine, per favore.",
+          "translation": "Gluten-free, please",
+          "lang": "it"
+        },
+        {
+          "text": "C'è contaminazione?",
+          "translation": "Is there a risk of cross-contamination?",
+          "lang": "it"
+        }
+      ]
+    },
+    {
+      "id": "zakupy",
+      "type": "info_cards",
+      "cards": [
+        {
+          "title": "Shopping",
+          "body": [
+            "“Senza glutine / glutenfrei” aisles in Despar, Eurospar, MPreis and Coop. Pharmacies (farmacia) also have a wide choice."
+          ],
+          "warn": "On day trips (Alta Badia, 3Zinnen) take a snack in your jacket pocket."
+        }
+      ]
+    },
+    {
+      "id": "na-miejscu",
+      "type": "info_cards",
+      "cards": [
+        {
+          "stats": [
+            {
+              "value": "8:30",
+              "label": "lifts open"
+            },
+            {
+              "value": "16:30",
+              "label": "close, approx."
+            },
+            {
+              "value": "10–12",
+              "label": "crowds at the summit"
+            },
+            {
+              "value": "6 nights",
+              "label": "13–18 February"
+            }
+          ],
+          "source_ids": ["kp-lifts"]
+        },
+        {
+          "title": "Pass and insurance",
+          "bullets": [
+            "**Dolomiti Superski** covers Kronplatz, Alta Badia, the Sellaronda and 3Zinnen. A Kronplatz-only pass is not enough for Wednesday and Thursday.",
+            "**Ski liability insurance is mandatory in Italy.** Check your policy or buy it with the pass.",
+            "**Guest Pass** from the hotel: free regional trains and ski buses in South Tyrol."
+          ],
+          "source_ids": ["it-oc", "kp-2627"]
+        },
+        {
+          "title": "How to avoid the crowds",
+          "bullets": [
+            "Up the mountain from opening time, summit before 10:00.",
+            "Around 10–12, runs down to the valleys (Olang, Ried, St. Vigil) instead of circling the summit.",
+            "Lunch at about 11:30 or 13:30.",
+            "In strong wind the high lifts on the Sellaronda may close. Then swap Wednesday with another day."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "droga",
+      "type": "route",
+      "title": "The drive",
+      "legs": [
+        {
+          "waypoints": [
+            "Poznań",
+            "Świecko",
+            "Berlin",
+            "Leipzig",
+            "Nuremberg",
+            "Munich",
+            "Kufstein",
+            "Innsbruck",
+            "Brenner",
+            "Brixen",
+            "Bruneck"
+          ],
+          "summary": "About 1050–1100 km, 12–13 h.",
+          "notes": [
+            "Germany: no tolls. Austria: digital vignette plus a separate toll for the Brenner motorway. Italy: a short stretch of the A22.",
+            "In winter, Saturday traffic jams on the Brenner and around Munich.",
+            "At least two drivers, swapping every 2–3 h."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "zrodla",
+      "type": "sources",
+      "title": "Sources"
+    }
+  ],
+  "tabs": [
+    {
+      "id": "lista",
+      "label": "Checklist",
+      "icon": "list",
+      "eyebrow": "Before you go",
+      "title": "Checklist to tick off",
+      "modules": ["przed-wyjazdem"]
+    },
+    {
+      "id": "jedzenie",
+      "label": "Food",
+      "icon": "utensils",
+      "eyebrow": "Gluten-free",
+      "title": "Food on the slopes",
+      "lead": "Grazianihütte is the safest bet. In other huts, choose dishes that are naturally gluten-free.",
+      "modules": ["jedzenie", "zwroty", "zakupy"]
+    },
+    {
+      "id": "info",
+      "label": "Info",
+      "icon": "info",
+      "eyebrow": "On the ground",
+      "title": "Rules and info",
+      "modules": ["na-miejscu", "droga", "zrodla"]
+    }
+  ],
+  "sources": [
+    {
+      "id": "kp-lifts",
+      "title": "Kronplatz – lifts, Piculin ski bus, train to 3Zinnen",
+      "url": "https://www.kronplatz.com/en/the-kronplatz/skilifts-slopes/ski-lifts-winter"
+    },
+    {
+      "id": "kp-ried",
+      "title": "Kronplatz – Ried run, summit",
+      "url": "https://homeoftravel.de/kronplatz-skigebiet-sudtirol-lohnt-es-sich/"
+    },
+    {
+      "id": "kp-park",
+      "title": "Kronplatz – Belvedere snowpark",
+      "url": "https://www.schneehoehen.de/artikel/highlights-skigebiet-kronplatz"
+    },
+    {
+      "id": "kp-2627",
+      "title": "Kronplatz – what's new in 2026/27, Guest Pass",
+      "url": "https://www.schneehoehen.de/artikel/kronplatz-winter-26-27-neue-bahnen"
+    },
+    {
+      "id": "sellaronda",
+      "title": "Sellaronda – directions and times",
+      "url": "https://www.dolomitisuperski.com/en/experiences/winteractivities/ski-circuits/sellaronda"
+    },
+    {
+      "id": "altabadia",
+      "title": "Alta Badia – runs",
+      "url": "https://www.skiresort.com/en/ski-resort/alta-badia/slope-offering/"
+    },
+    {
+      "id": "lagazuoi",
+      "title": "Lagazuoi – taxi, Armentarola run",
+      "url": "https://www.altabadia.org/en/poi/what-to-do-in-alta-badia/detail/poi/lagazuoi-skitour"
+    },
+    {
+      "id": "3zinnen",
+      "title": "3Zinnen – runs, Giro delle Cime, Helm–Vierschach run",
+      "url": "https://www.skiresort.info/ski-resort/3-zinnen-dolomites-helm-stiergarten-rotwand-kreuzbergpass/slope-offering/"
+    },
+    {
+      "id": "it-oc",
+      "title": "Italy – mandatory ski liability insurance; Haunold",
+      "url": "https://www.snowtrex.co.uk/italy/innichen/ski-area.html"
+    },
+    {
+      "id": "train-ski",
+      "title": "Skiing by train: Gitschberg, 3Zinnen, Alta Badia",
+      "url": "https://www.suedtirol.info/de/de/jahreszeiten/winter/winter-in-den-dolomiten/mit-dem-zug-auf-die-pisten-der-dolomiten"
+    },
+    {
+      "id": "skibus",
+      "title": "Ski buses and trains in Pustertal, Ahrntal",
+      "url": "https://www.suedtirol.com/nuetzliche-informationen/skibus-skizug-pustertal"
+    }
+  ]
+}

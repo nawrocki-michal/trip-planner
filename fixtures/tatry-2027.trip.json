@@ -1,0 +1,239 @@
+{
+  "version": 1,
+  "meta": {
+    "title": "Tatra Mountains 2027",
+    "subtitle": "19–22 August · 2 people · by train from Gdańsk",
+    "dates": {
+      "start": "2027-08-19",
+      "end": "2027-08-22"
+    },
+    "locale": "en",
+    "timezone": "Europe/Warsaw",
+    "origin": "Gdańsk",
+    "party_label": "2 people"
+  },
+  "theme": {
+    "scene": "mountains",
+    "palette": "forest",
+    "params": {
+      "gondola": false,
+      "snow": false,
+      "peak_label": "Rysy 2499 m"
+    }
+  },
+  "days": [
+    {
+      "date": "2027-08-19",
+      "kind": "travel",
+      "area": "Getting there",
+      "title": "Night train to Zakopane",
+      "lead": "Night train from Gdańsk, in Zakopane by the morning.",
+      "variants": [
+        {
+          "key": "A",
+          "name": "Warm-up",
+          "sub": "easy",
+          "lead": "After a night on the train – a short hike.",
+          "elevation": {
+            "drop_m": 390,
+            "title": "Strążyska Valley",
+            "from": "Strążyska 1000 m",
+            "to": "Sarnia Skała 1377 m",
+            "direction": "up"
+          },
+          "items": [
+            {
+              "time": "9:00",
+              "text": "**Breakfast and check-in** in Zakopane."
+            },
+            {
+              "time": "11:00",
+              "text": "**Strążyska Valley** and Sarnia Skała.",
+              "source_ids": ["tpn"]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2027-08-20",
+      "area": "High Tatras",
+      "title": "Summit day",
+      "lead": "Check the forecast in the evening and in the morning. Storms in the Tatras usually come after 13:00.",
+      "warn": "If storms are forecast, choose option C. Get off the ridge before 13:00.",
+      "variants": [
+        {
+          "key": "A",
+          "name": "Rysy",
+          "sub": "demanding",
+          "lead": "Poland's highest peak, from Morskie Oko. Chains on the last section.",
+          "elevation": {
+            "drop_m": 1100,
+            "title": "Rysy",
+            "from": "Morskie Oko 1395 m",
+            "to": "Rysy 2499 m",
+            "direction": "up",
+            "up_to": true
+          },
+          "items": [
+            {
+              "time": "5:30",
+              "text": "**Bus to Palenica Białczańska** and 2 h on the paved road to Morskie Oko.",
+              "source_ids": ["tpn"]
+            },
+            {
+              "time": "8:30",
+              "text": "**Czarny Staw and the climb up Rysy**.",
+              "chips": [
+                {
+                  "label": "Red trail",
+                  "kind": "red"
+                }
+              ]
+            },
+            {
+              "time": "12:30",
+              "text": "**Descend** the same way."
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "name": "Kozi Wierch",
+          "sub": "Orla Perć",
+          "lead": "Only for those used to exposure.",
+          "items": [
+            {
+              "time": "6:00",
+              "text": "**Valley of Five Ponds** and the climb up Kozi Wierch.",
+              "chips": [
+                {
+                  "label": "Black trail",
+                  "kind": "black"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "name": "Valleys",
+          "sub": "bad weather",
+          "lead": "Staying below the treeline.",
+          "items": [
+            {
+              "time": "9:00",
+              "text": "**Kościeliska Valley** and the Mroźna Cave.",
+              "chips": [
+                {
+                  "label": "Green trail",
+                  "kind": "ok"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2027-08-22",
+      "kind": "travel",
+      "area": "Going home",
+      "title": "Back to Gdańsk",
+      "lead": "Afternoon train.",
+      "variants": [
+        {
+          "key": "A",
+          "name": "Gubałówka",
+          "sub": "to finish",
+          "lead": "A Tatra panorama without the effort.",
+          "items": [
+            {
+              "time": "10:00",
+              "text": "**Funicular up Gubałówka** and an oscypek cheese for the road."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "modules": [
+    {
+      "id": "lista",
+      "type": "checklist",
+      "items": [
+        {
+          "id": "tpn",
+          "title": "Tatra National Park entry ticket online",
+          "source_ids": ["tpn"]
+        },
+        {
+          "id": "topr",
+          "title": "TOPR rescue number in your phone: 985 / 601 100 300",
+          "source_ids": ["topr"]
+        },
+        {
+          "id": "app",
+          "title": "Ratunek rescue app with location sharing"
+        },
+        {
+          "id": "headlamp",
+          "title": "Head torch and rain jacket"
+        }
+      ]
+    },
+    {
+      "id": "na-miejscu",
+      "type": "info_cards",
+      "cards": [
+        {
+          "title": "Safety",
+          "bullets": [
+            "**IMGW mountain forecast** – check it in the evening and in the morning.",
+            "**TOPR**: 985 or 601 100 300."
+          ],
+          "source_ids": ["imgw", "topr"]
+        }
+      ]
+    },
+    {
+      "id": "zrodla",
+      "type": "sources"
+    }
+  ],
+  "tabs": [
+    {
+      "id": "lista",
+      "label": "Checklist",
+      "icon": "list",
+      "eyebrow": "Before you set off",
+      "title": "To pack",
+      "modules": ["lista"]
+    },
+    {
+      "id": "info",
+      "label": "Info",
+      "icon": "info",
+      "eyebrow": "In the mountains",
+      "title": "Safety",
+      "modules": ["na-miejscu", "zrodla"]
+    }
+  ],
+  "sources": [
+    {
+      "id": "tpn",
+      "title": "Tatra National Park – trails and tickets",
+      "url": "https://tpn.pl/"
+    },
+    {
+      "id": "topr",
+      "title": "TOPR – emergency numbers",
+      "url": "https://www.topr.pl/"
+    },
+    {
+      "id": "imgw",
+      "title": "IMGW – mountain forecast",
+      "url": "https://meteo.imgw.pl/"
+    }
+  ]
+}

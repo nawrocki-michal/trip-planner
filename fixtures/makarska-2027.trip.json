@@ -1,0 +1,345 @@
+{
+  "version": 1,
+  "meta": {
+    "title": "Makarska 2027",
+    "subtitle": "10–17 July · 2 + 2 kids · by car from Kraków",
+    "dates": {
+      "start": "2027-07-10",
+      "end": "2027-07-17"
+    },
+    "locale": "en",
+    "timezone": "Europe/Zagreb",
+    "origin": "Kraków",
+    "party_label": "4 people"
+  },
+  "theme": {
+    "scene": "sea",
+    "palette": "ocean",
+    "params": {
+      "boats": true,
+      "peak_label": "26°C"
+    }
+  },
+  "days": [
+    {
+      "date": "2027-07-10",
+      "kind": "travel",
+      "area": "Getting there",
+      "title": "Off to the sea",
+      "lead": "About 1150 km. With kids, a break every 2 h; leave at 4:00 to cover most of the drive before the heat.",
+      "variants": [
+        {
+          "key": "A",
+          "name": "In one go",
+          "sub": "about 13 h",
+          "lead": "You arrive in the evening.",
+          "items": [
+            {
+              "time": "4:00",
+              "text": "**Leave Kraków** through Czechia, Austria and Slovenia."
+            },
+            {
+              "time": "12:00",
+              "text": "**Lunch and a playground** by the motorway in Slovenia."
+            },
+            {
+              "time": "18:00",
+              "text": "**Check in** and a swim in the sea before dinner."
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "name": "With a night stop",
+          "sub": "2 days",
+          "lead": "A night on the way, easier for the kids.",
+          "items": [
+            {
+              "time": "7:00",
+              "text": "**Departure**, 7–8 h to Zagreb."
+            },
+            {
+              "time": "16:00",
+              "text": "**Night in Zagreb**, an evening walk around the Upper Town."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2027-07-11",
+      "area": "Makarska",
+      "title": "The beach by the house",
+      "lead": "First day without the car. Hot from 11:00 – beach in the morning and after 16:00.",
+      "variants": [
+        {
+          "key": "A",
+          "name": "Town beach",
+          "sub": "fine pebbles",
+          "lead": "Shallow near the shore, shade under the pines.",
+          "items": [
+            {
+              "time": "8:30",
+              "text": "**Donja Luka beach** – in the morning there is still room in the shade."
+            },
+            {
+              "time": "12:00",
+              "text": "**Nap and lunch** at the apartment."
+            },
+            {
+              "time": "17:00",
+              "text": "**Playground on the promenade** and ice cream."
+            }
+          ],
+          "elevation": null
+        },
+        {
+          "key": "B",
+          "name": "Osejava peninsula",
+          "sub": "a walk",
+          "lead": "A forest path by the sea, fine with a pushchair.",
+          "items": [
+            {
+              "time": "9:00",
+              "text": "**Osejava path** to the Sv. Petar rock."
+            },
+            {
+              "time": "11:00",
+              "text": "**Swim** at the small beach past the lighthouse."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2027-07-12",
+      "area": "Biokovo",
+      "title": "Mountains above the sea",
+      "lead": "Drive up Biokovo in the morning only – after 10:00 there is a queue on the narrow road.",
+      "warn": "The road is single-lane with no barriers. Take water and jackets – it is cooler at the top.",
+      "variants": [
+        {
+          "key": "A",
+          "name": "Skywalk",
+          "sub": "half day",
+          "lead": "A glass platform over the drop – the kids will love it.",
+          "elevation": {
+            "drop_m": 1228,
+            "title": "The road up Biokovo",
+            "from": "park gate 300 m",
+            "to": "Skywalk 1228 m",
+            "direction": "up"
+          },
+          "items": [
+            {
+              "time": "7:30",
+              "text": "**Enter the park** – ticket at the gate.",
+              "source_ids": ["biokovo"]
+            },
+            {
+              "time": "8:30",
+              "text": "**Skywalk Biokovo** and the viewpoint over the islands."
+            },
+            {
+              "time": "12:00",
+              "text": "**Drive down and lunch** in Makarska."
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "name": "Beach",
+          "sub": "if it's windy",
+          "lead": "If the bura wind is strong, stay by the sea.",
+          "items": [
+            {
+              "time": "9:00",
+              "text": "**Nugal beach** – for older kids, about 20 min down a path."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2027-07-13",
+      "area": "Brač",
+      "title": "Brač island",
+      "lead": "Ferry from Makarska to Sumartin, about 1 h. With a car, book a day ahead.",
+      "variants": [
+        {
+          "key": "A",
+          "name": "Zlatni Rat",
+          "sub": "full day",
+          "lead": "Croatia's best-known beach, with a shallow bay on the west side.",
+          "items": [
+            {
+              "time": "8:00",
+              "text": "**Ferry to Sumartin**.",
+              "source_ids": ["jadrolinija"]
+            },
+            {
+              "time": "10:00",
+              "text": "**Bol and Zlatni Rat beach**."
+            },
+            {
+              "time": "17:30",
+              "text": "**Ferry back** – check the time in the morning."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2027-07-17",
+      "kind": "travel",
+      "area": "Going home",
+      "title": "Home",
+      "lead": "Leave in the morning, in Kraków by the evening.",
+      "variants": [
+        {
+          "key": "A",
+          "name": "Going home",
+          "sub": "13 h",
+          "lead": "The same breaks as on the way down.",
+          "items": [
+            {
+              "time": "5:00",
+              "text": "**Departure** – before the heat and the traffic near Split."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "modules": [
+    {
+      "id": "lista",
+      "type": "checklist",
+      "items": [
+        {
+          "id": "kids-docs",
+          "title": "Kids' ID cards",
+          "rule_id": "kids-documents"
+        },
+        {
+          "id": "ferry",
+          "title": "Ferry to Brač booked",
+          "source_ids": ["jadrolinija"]
+        },
+        {
+          "id": "shoes",
+          "title": "Water shoes for everyone",
+          "note": "Pebble beaches and sea urchins by the rocks."
+        }
+      ]
+    },
+    {
+      "id": "droga",
+      "type": "route",
+      "legs": [
+        {
+          "waypoints": ["Kraków", "Ostrava", "Vienna", "Graz", "Maribor", "Zagreb", "Split", "Makarska"],
+          "summary": "About 1150 km, 12–13 h with breaks.",
+          "notes": [
+            "Vignettes: Czechia, Austria, Slovenia. Croatia – toll gates.",
+            "On Saturdays, queues at the Slovenian–Croatian border and near Split."
+          ],
+          "source_ids": ["hak"]
+        }
+      ]
+    },
+    {
+      "id": "zwroty",
+      "type": "phrases",
+      "items": [
+        {
+          "text": "Dobar dan!",
+          "translation": "Good morning!",
+          "lang": "hr"
+        },
+        {
+          "text": "Hvala.",
+          "translation": "Thank you.",
+          "lang": "hr"
+        },
+        {
+          "text": "Račun, molim.",
+          "translation": "The bill, please.",
+          "lang": "hr"
+        }
+      ]
+    },
+    {
+      "id": "na-miejscu",
+      "type": "info_cards",
+      "cards": [
+        {
+          "stats": [
+            {
+              "value": "26°C",
+              "label": "sea in July, approx."
+            },
+            {
+              "value": "11–16",
+              "label": "strongest sun"
+            }
+          ]
+        },
+        {
+          "title": "With kids",
+          "bullets": [
+            "Swim in the morning and after 16:00, shade at midday.",
+            "SPF 50 sunscreen and UV T-shirts."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "zrodla",
+      "type": "sources"
+    }
+  ],
+  "tabs": [
+    {
+      "id": "lista",
+      "label": "Checklist",
+      "icon": "list",
+      "eyebrow": "Before you go",
+      "title": "To do",
+      "modules": ["lista"]
+    },
+    {
+      "id": "zwroty",
+      "label": "Phrases",
+      "icon": "chat",
+      "eyebrow": "In Croatian",
+      "title": "A few words",
+      "modules": ["zwroty"]
+    },
+    {
+      "id": "info",
+      "label": "Info",
+      "icon": "info",
+      "eyebrow": "On the ground",
+      "title": "The drive and practical info",
+      "modules": ["droga", "na-miejscu", "zrodla"]
+    }
+  ],
+  "sources": [
+    {
+      "id": "biokovo",
+      "title": "Biokovo Nature Park – entry and opening hours",
+      "url": "https://pp-biokovo.hr/"
+    },
+    {
+      "id": "jadrolinija",
+      "title": "Jadrolinija – Makarska–Sumartin ferries",
+      "url": "https://www.jadrolinija.hr/"
+    },
+    {
+      "id": "hak",
+      "title": "HAK – road conditions in Croatia",
+      "url": "https://www.hak.hr/"
+    }
+  ]
+}

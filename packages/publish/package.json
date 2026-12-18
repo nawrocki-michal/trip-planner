@@ -1,0 +1,26 @@
+{
+  "name": "@trip-planner/publish",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./og": "./src/og.ts",
+    "./node": "./src/node.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "@trip-planner/schema": "workspace:*",
+    "@trip-planner/i18n": "workspace:*",
+    "@trip-planner/theme": "workspace:*",
+    "satori": "0.63.2",
+    "@resvg/resvg-js": "2.6.2",
+    "@fontsource/barlow": "5.3.0",
+    "@fontsource/barlow-condensed": "5.3.0"
+  },
+  "bin": {
+    "trip-planner-publish": "./bin/publish-fixture.ts"
+  }
+}

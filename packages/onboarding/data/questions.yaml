@@ -1,0 +1,716 @@
+# Onboarding questions (docs/onboarding.md). The server picks what to ask; the model
+# only phrases it. IDs follow the doc: R* core, T-* trip-type branches, O* constraints,
+# S* style, M* what the user already has.
+#
+# kind: text | date_range | party | single | multi | per_person | boolean | number | list | stays | route
+# required: true = always required while `when` holds; ★ in the doc.
+# default + assume: true = filled as `assumed` without asking (style); default alone = used
+#   when the user says "not sure / suggest something".
+# ease: 0–3, how quick it is to answer (higher = easier).
+
+fields:
+  destination: { en: "Destination" }
+  dates: { en: "Dates" }
+  party: { en: "Who's going" }
+  party.special_needs: { en: "Special needs" }
+  party.languages: { en: "Languages" }
+  travel.origin: { en: "From" }
+  travel.mode: { en: "Getting there" }
+  travel.transit_countries: { en: "Countries on the way" }
+  stays: { en: "Accommodation" }
+  trip_types: { en: "Trip type" }
+  ski.equipment: { en: "Skis / snowboard" }
+  ski.level: { en: "Skiing level" }
+  ski.pass: { en: "Ski pass" }
+  ski.gear: { en: "Gear" }
+  ski.school: { en: "Ski school" }
+  ski.rhythm: { en: "Day on the slopes" }
+  ski.favorites: { en: "Favourites on the slopes" }
+  city.interests: { en: "Interests" }
+  city.transport: { en: "Getting around" }
+  city.advance_tickets: { en: "Tickets in advance" }
+  city.hours: { en: "Sightseeing per day" }
+  beach.split: { en: "Beach / excursions" }
+  beach.kind: { en: "Beach type" }
+  beach.water: { en: "Water" }
+  road.route: { en: "Route" }
+  road.max_drive_hours: { en: "Max. driving per day" }
+  road.car: { en: "Car" }
+  road.drivers: { en: "Drivers" }
+  road.stays: { en: "Stays on the way" }
+  nature.fitness: { en: "Fitness" }
+  nature.experience: { en: "Mountain experience" }
+  nature.gear: { en: "Gear" }
+  nature.huts: { en: "Mountain huts" }
+  food.experiences: { en: "Cuisines and experiences" }
+  food.budget: { en: "Food budget" }
+  food.reservations: { en: "Table reservations" }
+  event.details: { en: "Event" }
+  event.tickets: { en: "Event tickets" }
+  kids.sleep: { en: "Kids' sleep" }
+  kids.carry: { en: "Stroller / carrier" }
+  kids.max_drive_hours: { en: "Driving without a break" }
+  kids.attractions: { en: "Kids' attractions" }
+  constraints.diet: { en: "Diet" }
+  constraints.mobility: { en: "Mobility limits" }
+  constraints.pets: { en: "Pets" }
+  budget: { en: "Budget" }
+  style.pace: { en: "Pace" }
+  style.day_start: { en: "Day start" }
+  style.crowds: { en: "Crowds bother us" }
+  style.food_priority: { en: "Food priority" }
+  style.variants: { en: "Day variants" }
+  bookings: { en: "Bookings" }
+  inspirations: { en: "Inspirations (TikTok, Instagram)" }
+  must_see: { en: "Must see" }
+  must_avoid: { en: "Avoid" }
+
+# weight: added to every question score in the group (onboarding §12 tie-breaking:
+# branch details before the catch-all needs question, as in the §14 example).
+groups:
+  core: { order: 1, weight: 3, label: { en: Basics } }
+  logistics: { order: 2, weight: 2, label: { en: Travel and stay } }
+  branch: { order: 3, weight: 2, label: { en: Trip details } }
+  needs: { order: 4, weight: -3, label: { en: Group needs } }
+  have: { order: 5, weight: 0, label: { en: What you have } }
+  style: { order: 6, weight: 0, label: { en: Style } }
+
+questions:
+  # ── Core ──────────────────────────────────────────────────────────────
+  - id: R1
+    group: core
+    fields: [destination]
+    required: true
+    kind: text
+    ease: 3
+    text: { en: "Where are you going?" }
+    hint: { en: "A city, region or country. You can also say “not sure yet”." }
+
+  - id: R2
+    group: core
+    fields: [dates]
+    required: true
+    kind: date_range
+    ease: 3
+    text: { en: "When are you going? Are the dates fixed?" }
+    hint: { en: "Exact dates, or just the month and how long." }
+
+  - id: R3
+    group: core
+    fields: [party]
+    required: true
+    kind: party
+    ease: 3
+    text: { en: "Who's going?" }
+    hint: { en: "Number of adults and ages of kids." }
+    default: { "adults": 2 }
+
+  - id: R6
+    group: core
+    fields: [trip_types]
+    required: true
+    kind: multi
+    ease: 3
+    text: { en: "What kind of trip is it?" }
+    options:
+      - { value: ski, label: { en: "skiing" } }
+      - { value: city, label: { en: "city break" } }
+      - { value: beach, label: { en: "beach" } }
+      - { value: road, label: { en: "road trip" } }
+      - { value: nature, label: { en: "nature and hiking" } }
+      - { value: food, label: { en: "food" } }
+      - { value: event, label: { en: "event (concert, match)" } }
+    default: ["city"]
+
+  # ── Logistics ─────────────────────────────────────────────────────────
+  - id: R4
+    group: logistics
+    fields: [travel.origin, travel.mode]
+    required: true
+    kind: single
+    ease: 3
+    text: { en: "Where from and how are you travelling?" }
+    hint: { en: "Starting city and how you get there." }
+    options:
+      - { value: plane, label: { en: "plane" } }
+      - { value: car, label: { en: "car" } }
+      - { value: train, label: { en: "train" } }
+      - { value: bus, label: { en: "bus" } }
+      - { value: local, label: { en: "we're already there" } }
+    default: { "travel.origin": "Poland", "travel.mode": "plane" }
+
+  - id: R4a
+    group: logistics
+    fields: [travel.transit_countries]
+    required: true
+    when: { all: [{ field: travel.mode, eq: car }, { fact: abroad, eq: true }] }
+    kind: list
+    ease: 2
+    text: { en: "Which way are you driving? Through which countries?" }
+    hint: { en: "Vignettes and tolls depend on it, e.g. “through Germany and Austria”." }
+    default: []
+
+  - id: R4b
+    group: logistics
+    fields: [road.drivers]
+    required: true
+    when: { any: [{ field: travel.mode, eq: car }, { field: trip_types, includes: road }] }
+    kind: number
+    ease: 3
+    text: { en: "How many drivers will take turns at the wheel?" }
+    default: 1
+
+  - id: R5
+    group: logistics
+    fields: [stays]
+    required: true
+    kind: stays
+    ease: 2
+    text: { en: "Do you have a place to stay? Where?" }
+    options:
+      - { value: booked, label: { en: "booked" } }
+      - { value: searching, label: { en: "still looking" } }
+      - { value: multiple, label: { en: "several bases" } }
+    default: { status: searching, bases: [] }
+
+  # ── Branch: ski ───────────────────────────────────────────────────────
+  - id: T-SKI-1
+    group: branch
+    fields: [ski.equipment]
+    required: true
+    when: { field: trip_types, includes: ski }
+    kind: per_person
+    ease: 2
+    text: { en: "Skis or snowboard? (for each person)" }
+    options:
+      - { value: ski, label: { en: "skiing" } }
+      - { value: snowboard, label: { en: "snowboard" } }
+    default: [{ "value": "ski" }]
+
+  - id: T-SKI-2
+    group: branch
+    fields: [ski.level]
+    required: true
+    when: { field: trip_types, includes: ski }
+    kind: per_person
+    ease: 2
+    text: { en: "What level? (for each person)" }
+    options:
+      - { value: blue, label: { en: "blue" } }
+      - { value: red, label: { en: "red" } }
+      - { value: black, label: { en: "black" } }
+      - { value: offpiste, label: { en: "off-piste" } }
+    default: [{ "value": "red" }]
+
+  - id: T-SKI-3
+    group: branch
+    fields: [ski.pass]
+    required: true
+    when: { field: trip_types, includes: ski }
+    kind: text
+    ease: 2
+    default: help me choose
+    text: { en: "Ski pass for which area?" }
+    hint: { en: "If you're not sure, say “help me choose”." }
+
+  - id: T-SKI-4
+    group: branch
+    fields: [ski.gear]
+    when: { field: trip_types, includes: ski }
+    kind: single
+    ease: 3
+    text: { en: "Own gear or rented?" }
+    options:
+      - { value: own, label: { en: "own" } }
+      - { value: rent, label: { en: "renting" } }
+      - { value: mixed, label: { en: "mixed" } }
+
+  - id: T-SKI-5
+    group: branch
+    fields: [ski.school]
+    when: { field: trip_types, includes: ski }
+    kind: boolean
+    ease: 3
+    text: { en: "Ski school or instructor?" }
+
+  - id: T-SKI-6
+    group: branch
+    fields: [ski.rhythm]
+    when: { field: trip_types, includes: ski }
+    kind: single
+    ease: 3
+    text: { en: "Ski all day, or with breaks for spa, museums, après-ski?" }
+    options:
+      - { value: full_day, label: { en: "all day" } }
+      - { value: with_breaks, label: { en: "with breaks" } }
+
+  - id: T-SKI-7
+    group: branch
+    fields: [ski.favorites]
+    when: { field: trip_types, includes: ski }
+    kind: multi
+    ease: 3
+    text: { en: "What do you enjoy most?" }
+    options:
+      - { value: snowpark, label: { en: "snowpark" } }
+      - { value: freeride, label: { en: "freeride" } }
+      - { value: long_runs, label: { en: "long runs" } }
+      - { value: groomed, label: { en: "groomed runs" } }
+      - { value: views, label: { en: "views" } }
+
+  # ── Branch: city ──────────────────────────────────────────────────────
+  - id: T-CITY-1
+    group: branch
+    fields: [city.interests]
+    required: true
+    when: { field: trip_types, includes: city }
+    kind: multi
+    ease: 3
+    text: { en: "What interests you in the city?" }
+    options:
+      - { value: museums, label: { en: "museums" } }
+      - { value: architecture, label: { en: "architecture" } }
+      - { value: food, label: { en: "food" } }
+      - { value: nightlife, label: { en: "nightlife" } }
+      - { value: shopping, label: { en: "shopping" } }
+      - { value: viewpoints, label: { en: "viewpoints" } }
+    default: ["viewpoints", "food", "architecture"]
+
+  - id: T-CITY-2
+    group: branch
+    fields: [city.transport]
+    required: true
+    when: { field: trip_types, includes: city }
+    kind: single
+    ease: 3
+    text: { en: "How will you get around the city?" }
+    options:
+      - { value: walk, label: { en: "on foot" } }
+      - { value: public, label: { en: "public transport" } }
+      - { value: car, label: { en: "car" } }
+    default: "public"
+
+  - id: T-CITY-3
+    group: branch
+    fields: [city.advance_tickets]
+    when: { field: trip_types, includes: city }
+    kind: list
+    ease: 2
+    text: { en: "Any attractions that need tickets in advance?" }
+
+  - id: T-CITY-4
+    group: branch
+    fields: [city.hours]
+    when: { field: trip_types, includes: city }
+    kind: single
+    ease: 3
+    text: { en: "How much sightseeing per day?" }
+    options:
+      - { value: light, label: { en: "a little, lots of downtime" } }
+      - { value: balanced, label: { en: "half and half" } }
+      - { value: full, label: { en: "from morning till night" } }
+
+  # ── Branch: beach ─────────────────────────────────────────────────────
+  - id: T-BEACH-1
+    group: branch
+    fields: [beach.split]
+    required: true
+    when: { field: trip_types, includes: beach }
+    kind: text
+    ease: 2
+    text: { en: "How many beach days, and how many for excursions?" }
+    default: { "beach_days": 5, "trip_days": 2 }
+
+  - id: T-BEACH-2
+    group: branch
+    fields: [beach.kind]
+    when: { field: trip_types, includes: beach }
+    kind: multi
+    ease: 3
+    text: { en: "What kind of beach?" }
+    options:
+      - { value: sand, label: { en: "sand" } }
+      - { value: calm_water, label: { en: "calm water" } }
+      - { value: kids, label: { en: "kid-friendly" } }
+      - { value: wild, label: { en: "wild" } }
+
+  - id: T-BEACH-3
+    group: branch
+    fields: [beach.water]
+    when: { field: trip_types, includes: beach }
+    kind: multi
+    ease: 3
+    text: { en: "Water sports, diving, boat trips?" }
+    options:
+      - { value: snorkeling, label: { en: "snorkelling" } }
+      - { value: diving, label: { en: "diving" } }
+      - { value: boat_trips, label: { en: "boat trips" } }
+      - { value: sup, label: { en: "SUP" } }
+      - { value: kitesurf, label: { en: "kitesurfing" } }
+
+  # ── Branch: road trip ─────────────────────────────────────────────────
+  - id: T-ROAD-1
+    group: branch
+    fields: [road.route]
+    required: true
+    when: { field: trip_types, includes: road }
+    kind: route
+    ease: 1
+    text: { en: "A to B or a loop? Which stops are a must?" }
+    default: { "shape": "a_to_b", "must_stops": [] }
+
+  - id: T-ROAD-2
+    group: branch
+    fields: [road.max_drive_hours]
+    required: true
+    when: { field: trip_types, includes: road }
+    kind: number
+    ease: 3
+    text: { en: "Max hours of driving per day?" }
+    default: 5
+
+  - id: T-ROAD-3
+    group: branch
+    fields: [road.car]
+    required: true
+    when: { field: trip_types, includes: road }
+    kind: single
+    ease: 3
+    text: { en: "Your own car or a rental?" }
+    options:
+      - { value: own, label: { en: "own" } }
+      - { value: rental, label: { en: "rental" } }
+    default: "own"
+
+  - id: T-ROAD-5
+    group: branch
+    fields: [road.stays]
+    when: { field: trip_types, includes: road }
+    kind: single
+    ease: 3
+    text: { en: "Stays on the way booked, or as you go?" }
+    options:
+      - { value: booked, label: { en: "booked" } }
+      - { value: on_the_go, label: { en: "as we go" } }
+
+  # ── Branch: nature ────────────────────────────────────────────────────
+  - id: T-NATURE-1
+    group: branch
+    fields: [nature.fitness]
+    required: true
+    when: { field: trip_types, includes: nature }
+    kind: text
+    ease: 2
+    text: { en: "Max distance (km) and ascent (m) per day?" }
+    default: { "km": 12, "ascent_m": 700 }
+
+  - id: T-NATURE-2
+    group: branch
+    fields: [nature.experience]
+    required: true
+    when: { field: trip_types, includes: nature }
+    kind: single
+    ease: 3
+    text: { en: "How much mountain experience?" }
+    options:
+      - { value: marked, label: { en: "marked trails" } }
+      - { value: demanding, label: { en: "demanding trails" } }
+      - { value: via_ferrata, label: { en: "via ferrata" } }
+    default: "marked"
+
+  - id: T-NATURE-3
+    group: branch
+    fields: [nature.gear]
+    when: { field: trip_types, includes: nature }
+    kind: single
+    ease: 3
+    text: { en: "Do you have your own gear?" }
+    options:
+      - { value: own, label: { en: "own" } }
+      - { value: rent, label: { en: "we'll rent" } }
+      - { value: none, label: { en: "not needed" } }
+
+  - id: T-NATURE-4
+    group: branch
+    fields: [nature.huts]
+    when: { field: trip_types, includes: nature }
+    kind: boolean
+    ease: 3
+    text: { en: "Stay in mountain huts?" }
+
+  # ── Branch: food ──────────────────────────────────────────────────────
+  - id: T-FOOD-1
+    group: branch
+    fields: [food.experiences]
+    required: true
+    when: { field: trip_types, includes: food }
+    kind: multi
+    ease: 3
+    text: { en: "Which cuisines and experiences?" }
+    options:
+      - { value: street_food, label: { en: "street food" } }
+      - { value: fine_dining, label: { en: "fine dining" } }
+      - { value: markets, label: { en: "markets" } }
+      - { value: cooking_class, label: { en: "cooking classes" } }
+      - { value: wineries, label: { en: "wineries" } }
+      - { value: local_classics, label: { en: "local classics" } }
+    default: ["local_classics", "markets"]
+
+  - id: T-FOOD-2
+    group: branch
+    fields: [food.budget]
+    when: { field: trip_types, includes: food }
+    kind: single
+    ease: 3
+    text: { en: "Food budget?" }
+    options:
+      - { value: low, label: { en: "budget" } }
+      - { value: medium, label: { en: "mid-range" } }
+      - { value: high, label: { en: "no limit" } }
+
+  - id: T-FOOD-3
+    group: branch
+    fields: [food.reservations]
+    when: { field: trip_types, includes: food }
+    kind: boolean
+    ease: 3
+    text: { en: "Book tables in advance?" }
+
+  # ── Branch: event ─────────────────────────────────────────────────────
+  - id: T-EVENT-1
+    group: branch
+    fields: [event.details]
+    required: true
+    when: { field: trip_types, includes: event }
+    kind: text
+    ease: 2
+    text: { en: "Which event, when and where?" }
+
+  - id: T-EVENT-2
+    group: branch
+    fields: [event.tickets]
+    required: true
+    when: { field: trip_types, includes: event }
+    kind: boolean
+    ease: 3
+    text: { en: "Tickets already bought?" }
+    default: false
+
+  # ── Branch: kids (from R3) ────────────────────────────────────────────
+  - id: T-KIDS-1
+    group: branch
+    fields: [kids.sleep]
+    required: true
+    when: { fact: has_kids, eq: true }
+    kind: text
+    ease: 2
+    text: { en: "Kids' naps and bedtimes?" }
+    default: "usual bedtimes, no naps to plan around"
+
+  - id: T-KIDS-2
+    group: branch
+    fields: [kids.carry]
+    required: true
+    when: { fact: has_kids, eq: true }
+    kind: single
+    ease: 3
+    text: { en: "Stroller or carrier?" }
+    options:
+      - { value: stroller, label: { en: "stroller" } }
+      - { value: carrier, label: { en: "carrier" } }
+      - { value: none, label: { en: "not needed" } }
+    default: "stroller"
+
+  - id: T-KIDS-3
+    group: branch
+    fields: [kids.max_drive_hours]
+    when: { fact: has_kids, eq: true }
+    kind: number
+    ease: 3
+    text: { en: "Max driving without a break? (hours)" }
+
+  - id: T-KIDS-4
+    group: branch
+    fields: [kids.attractions]
+    when: { fact: has_kids, eq: true }
+    kind: multi
+    ease: 3
+    text: { en: "Which attractions for kids?" }
+    options:
+      - { value: playgrounds, label: { en: "playgrounds" } }
+      - { value: zoo, label: { en: "zoo" } }
+      - { value: aquapark, label: { en: "water park" } }
+      - { value: museums, label: { en: "museums" } }
+      - { value: nature, label: { en: "nature" } }
+
+  # ── Needs and constraints ─────────────────────────────────────────────
+  - id: R3a
+    group: needs
+    fields: [party.special_needs]
+    required: true
+    kind: boolean
+    ease: 3
+    text: { en: "Does anyone have a diet, allergies or other needs I should keep in mind?" }
+    default: false
+
+  - id: O1
+    group: needs
+    fields: [constraints.diet]
+    when: { not: { field: party.special_needs, eq: false } }
+    kind: per_person
+    ease: 2
+    text: { en: "Diet, allergies, intolerances? (for each person)" }
+    options:
+      - { value: celiac, label: { en: "coeliac disease" } }
+      - { value: gluten_free, label: { en: "gluten-free" } }
+      - { value: vegetarian, label: { en: "vegetarian" } }
+      - { value: vegan, label: { en: "vegan" } }
+      - { value: lactose_free, label: { en: "lactose-free" } }
+      - { value: nut_allergy, label: { en: "nut allergy" } }
+      - { value: seafood_allergy, label: { en: "seafood allergy" } }
+      - { value: halal, label: { en: "halal" } }
+      - { value: kosher, label: { en: "kosher" } }
+      - { value: other, label: { en: "other" } }
+    default: []
+
+  - id: O2
+    group: needs
+    fields: [constraints.mobility]
+    when: { field: party.special_needs, eq: true }
+    kind: text
+    ease: 2
+    text: { en: "Any mobility or health limits?" }
+    default: ""
+
+  - id: O3
+    group: logistics
+    fields: [budget]
+    required: true
+    kind: budget
+    ease: 2
+    text: { en: "What's the budget per person, including travel and accommodation?" }
+    hint: { en: "An amount in PLN or a level. I'll match accommodation, flights and attractions to it." }
+    options:
+      - { value: low, label: { en: "budget" } }
+      - { value: medium, label: { en: "mid-range" } }
+      - { value: high, label: { en: "no limit" } }
+    default: { level: medium }
+
+  - id: O4
+    group: needs
+    fields: [constraints.pets]
+    when: { field: party.special_needs, eq: true }
+    kind: list
+    ease: 3
+    text: { en: "Is a pet coming along?" }
+    default: []
+
+  - id: O5
+    group: needs
+    fields: [party.languages]
+    kind: multi
+    ease: 3
+    text: { en: "Which languages do you speak?" }
+    default: [en]
+    assume: true
+
+  # ── Style (defaults, never block `ready`) ─────────────────────────────
+  - id: S1
+    group: style
+    fields: [style.pace]
+    kind: single
+    ease: 3
+    text: { en: "Pace?" }
+    options:
+      - { value: calm, label: { en: "relaxed" } }
+      - { value: balanced, label: { en: "balanced" } }
+      - { value: intense, label: { en: "intense" } }
+    default: balanced
+    assume: true
+
+  - id: S2
+    group: style
+    fields: [style.day_start]
+    kind: text
+    ease: 3
+    text: { en: "What time do you start the day?" }
+    default: "9:00"
+    assume: true
+
+  - id: S3
+    group: style
+    fields: [style.crowds]
+    kind: single
+    ease: 3
+    text: { en: "How much do crowds bother you?" }
+    options:
+      - { value: low, label: { en: "a little" } }
+      - { value: medium, label: { en: "somewhat" } }
+      - { value: high, label: { en: "a lot" } }
+    default: medium
+    assume: true
+
+  - id: S4
+    group: style
+    fields: [style.food_priority]
+    kind: single
+    ease: 3
+    text: { en: "How important is food?" }
+    options:
+      - { value: low, label: { en: "not much" } }
+      - { value: medium, label: { en: "somewhat" } }
+      - { value: high, label: { en: "very" } }
+    default: medium
+    assume: true
+
+  - id: S5
+    group: style
+    fields: [style.variants]
+    kind: single
+    ease: 3
+    text: { en: "A fixed plan, or variants to pick from each day?" }
+    options:
+      - { value: 1, label: { en: "one plan" } }
+      - { value: 3, label: { en: "3 variants a day (A/B/C)" } }
+    default: 3
+    assume: true
+
+  # ── What the user already has ─────────────────────────────────────────
+  - id: M1
+    group: have
+    fields: [bookings]
+    kind: list
+    ease: 1
+    text: { en: "Got booking confirmations? Paste them." }
+    default: []
+
+  - id: M2
+    group: have
+    fields: [inspirations]
+    kind: boolean
+    ease: 2
+    text: { en: "Saved TikToks or Instagram posts? Paste the links." }
+
+  - id: M3
+    group: have
+    fields: [must_see]
+    kind: list
+    ease: 2
+    text: { en: "Places you really want to see?" }
+    default: []
+
+  - id: M4
+    group: have
+    fields: [must_avoid]
+    kind: list
+    ease: 2
+    text: { en: "Anything you want to avoid?" }
+    default: []
+
+# Deterministic follow-ups of answers (onboarding §10). `set` uses the same status as the
+# answer that triggered it unless `status` is given.
+derivations:
+  - when: { field: party.special_needs, eq: false }
+    set: { constraints.diet: [], constraints.mobility: "", constraints.pets: [] }
+  - when: { field: constraints.diet, non_empty: true }
+    set: { party.special_needs: true }

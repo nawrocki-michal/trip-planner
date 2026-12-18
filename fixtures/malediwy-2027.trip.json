@@ -1,0 +1,1007 @@
+{
+  "version": 1,
+  "meta": {
+    "title": "Maldives 2027",
+    "subtitle": "3–12 July · 2 people · flying from Warsaw",
+    "dates": {
+      "start": "2027-07-03",
+      "end": "2027-07-12"
+    },
+    "locale": "en",
+    "timezone": "Indian/Maldives",
+    "origin": "Warsaw",
+    "party_label": "2 people"
+  },
+  "theme": {
+    "scene": "sea",
+    "palette": "ocean",
+    "params": {}
+  },
+  "places": [],
+  "days": [
+    {
+      "date": "2027-07-03",
+      "kind": "travel",
+      "area": "Warsaw → Malé",
+      "title": "Flying to the Maldives",
+      "lead": "There are no direct scheduled flights from Warsaw – you usually fly **with one connection** (the Persian Gulf or Istanbul) and land in Malé the next morning. Aim to land **before 15:00** if your stay needs a seaplane.",
+      "fixed": {
+        "title": "Fixed points",
+        "items": [
+          {
+            "text": "**IMUGA declaration** for each of you – within 96 h before arrival, so no earlier than 3 days before landing. Free, only at [imuga.immigration.gov.mv](https://imuga.immigration.gov.mv/traveller).",
+            "chips": [
+              {
+                "label": "96 h before",
+                "kind": "info"
+              },
+              {
+                "label": "free",
+                "kind": "ok"
+              }
+            ],
+            "source_ids": ["imuga", "gov-uk-entry"]
+          },
+          {
+            "text": "Passport, accommodation confirmation and return ticket on your phone and on paper – checked for the visa at the airport.",
+            "source_ids": ["mv-visa", "rpl-wjazd"]
+          }
+        ]
+      },
+      "variants": [
+        {
+          "key": "A",
+          "name": "Night flight",
+          "sub": "morning arrival",
+          "lead": "The easiest: evening departure, connection overnight, Malé in the morning – seaplane or boat the same day.",
+          "items": [
+            {
+              "time": "16:00",
+              "text": "Pack swimwear, sunscreen and a light change of clothes in your hand luggage – the suitcase sometimes arrives later."
+            },
+            {
+              "text": "Have a proper meal at the connecting airport – the transfer to the island can take another 2–3 h."
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "name": "Day flight",
+          "sub": "evening arrival",
+          "lead": "A cheaper ticket, but landing after dark means a night in Hulhumalé and the transfer only in the morning.",
+          "items": [
+            {
+              "text": "Book a **hotel in Hulhumalé** near the airport for the first night.",
+              "source_ids": ["seaplane"]
+            },
+            {
+              "text": "Let your island stay know you will arrive a day later."
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "name": "With a stopover",
+          "sub": "night at the hub",
+          "lead": "If the connection is over 10 h, a transit hotel is worth it so you arrive rested.",
+          "items": [
+            {
+              "text": "Check whether an overnight connection needs a separate transit visa in the connecting country."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2027-07-04",
+      "kind": "base",
+      "area": "Malé → your island",
+      "title": "Arrival and the first sunset",
+      "lead": "A day to get there and catch your breath. At the airport you get a **free 30-day visa**, then the transfer to the island. In the evening, just the beach and dinner.",
+      "warn": "Seaplanes fly **in daylight only** – landing after about 15:00 usually means a night near the airport.",
+      "variants": [
+        {
+          "key": "A",
+          "name": "Seaplane",
+          "sub": "landing before 15:00",
+          "lead": "The classic flight over the atolls – your stay usually arranges the transfer and waits at arrivals.",
+          "items": [
+            {
+              "time": "Morning",
+              "text": "Passport control with the **IMUGA** QR code, visa stamped on arrival.",
+              "chips": [
+                {
+                  "label": "30 days",
+                  "kind": "ok"
+                }
+              ],
+              "source_ids": ["mv-visa", "imuga"]
+            },
+            {
+              "text": "A bus to the seaplane terminal and a **20–45 min** flight; there may be stops at other islands on the way.",
+              "chips": [
+                {
+                  "label": "daylight only",
+                  "kind": "info"
+                }
+              ],
+              "source_ids": ["seaplane", "seaplane-godz"]
+            },
+            {
+              "time": "14:00",
+              "text": "Check-in, a short nap, the first dip in the lagoon."
+            },
+            {
+              "time": "18:00",
+              "text": "Sunset on the beach and a quiet dinner."
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "name": "Boat",
+          "sub": "speedboat or ferry",
+          "lead": "For islands in the Malé atolls and closer ones – boats run after dark too.",
+          "items": [
+            {
+              "text": "Speedboat from the jetty by the airport, 15 min to about 1.5 h depending on the island.",
+              "source_ids": ["seaplane"]
+            },
+            {
+              "text": "July can be choppy – if you get seasick, take a tablet before the boat ride.",
+              "source_ids": ["monsun"]
+            },
+            {
+              "time": "Evening",
+              "text": "Dinner and a walk on the beach."
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "name": "Night in Hulhumalé",
+          "sub": "late arrival",
+          "lead": "You landed in the evening – a night near the airport, transfer first thing in the morning.",
+          "items": [
+            {
+              "text": "Hotel in Hulhumalé, dinner nearby and an early night."
+            },
+            {
+              "text": "In the morning, the first seaplane or boat to the island.",
+              "source_ids": ["seaplane-godz"]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2027-07-05",
+      "kind": "base",
+      "area": "Your island",
+      "title": "The beach and the house reef",
+      "lead": "The first full day with no plan. Get to know the beach, the house reef and a spot for sunset. Check the forecast in the morning – in July sun and downpours can alternate.",
+      "variants": [
+        {
+          "key": "A",
+          "name": "Sun",
+          "sub": "all day in the water",
+          "lead": "Beach in the morning, snorkelling at midday, a lazy afternoon.",
+          "items": [
+            {
+              "time": "9:00",
+              "text": "Breakfast and renting a mask and fins for the whole stay."
+            },
+            {
+              "time": "10:00",
+              "text": "Snorkelling on the **house reef** – ask at reception about safe entry points and currents."
+            },
+            {
+              "time": "13:00",
+              "text": "Lunch in the shade, a break during the strongest sun."
+            },
+            {
+              "time": "16:00",
+              "text": "A second round in the lagoon, then sunset."
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "name": "Rain",
+          "sub": "slower pace",
+          "lead": "July downpours usually pass quickly – wait them out indoors.",
+          "items": [
+            {
+              "text": "Spa, a book or a local cooking class, if your stay offers one.",
+              "source_ids": ["lipiec"]
+            },
+            {
+              "text": "Once the cloud passes – a quick walk and a swim in the lagoon."
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "name": "Kayak",
+          "sub": "active",
+          "lead": "Kayak or SUP around the island if it's calm.",
+          "items": [
+            {
+              "text": "Head out in the morning when the wind is lightest – the monsoon usually picks up in the afternoon.",
+              "source_ids": ["monsun"]
+            },
+            {
+              "text": "Afternoon on a sun lounger."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2027-07-06",
+      "kind": "base",
+      "area": "South Ari · MPA reserve",
+      "title": "Whale sharks",
+      "lead": "The first excursion. In South Ari whale sharks are there **all year round**, and boats leave from nearby islands and resorts. Book a day ahead and keep a backup date.",
+      "warn": "In high waves excursions are cancelled – if so, swap this day with a beach day.",
+      "variants": [
+        {
+          "key": "A",
+          "name": "Whale sharks",
+          "sub": "half day",
+          "lead": "Guided snorkelling over the reef in the South Ari reserve.",
+          "items": [
+            {
+              "time": "8:30",
+              "text": "A boat out to the **Maamigili and Dhigurah** area – the best chances with sun and a calm sea.",
+              "chips": [
+                {
+                  "label": "all year",
+                  "kind": "ok"
+                }
+              ],
+              "source_ids": ["rekiny", "maamigili"]
+            },
+            {
+              "text": "Swim beside and behind the shark, don't touch it and keep your distance – the guide will explain the rules."
+            },
+            {
+              "time": "13:00",
+              "text": "Back, lunch and an afternoon on the beach."
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "name": "Rough sea",
+          "sub": "swap days",
+          "lead": "Move the excursion to Thursday or Saturday; the lagoon today.",
+          "items": [
+            {
+              "text": "Snorkelling in the sheltered lagoon or on the reef on the leeward side.",
+              "source_ids": ["monsun"]
+            },
+            {
+              "text": "In the evening, confirm the new date with the operator."
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "name": "Diving",
+          "sub": "for divers",
+          "lead": "If you are certified – diving in the reserve instead of snorkelling.",
+          "items": [
+            {
+              "text": "Both diving and snorkelling are allowed in the South Ari reserve.",
+              "source_ids": ["maamigili"]
+            },
+            {
+              "text": "Bring your dive card and logbook."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2027-07-07",
+      "kind": "base",
+      "area": "Your island",
+      "title": "A lazy day",
+      "lead": "Rest after the excursion. A long breakfast, the beach and the water – nothing else needed.",
+      "variants": [
+        {
+          "key": "A",
+          "name": "Beach",
+          "sub": "full day",
+          "lead": "Lounger, lagoon, reef – at your own pace.",
+          "items": [
+            {
+              "text": "Snorkelling in the morning, when the water is calmest."
+            },
+            {
+              "text": "Reapply sunscreen every 2 h – it's easy to burn under clouds too."
+            },
+            {
+              "time": "18:00",
+              "text": "Sunset from the other side of the island."
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "name": "Rain",
+          "sub": "indoors",
+          "lead": "Wait out the downpour and make the most of the sunny spells.",
+          "items": [
+            {
+              "text": "Massage, games, films – and a walk along the shore after the rain.",
+              "source_ids": ["lipiec"]
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "name": "Village",
+          "sub": "local island",
+          "lead": "If you are staying on a local island – a walk around the village and coffee at a local café.",
+          "items": [
+            {
+              "text": "Away from the bikini beach, cover your shoulders and knees.",
+              "source_ids": ["stroj"]
+            },
+            {
+              "text": "Try **hedhikaa** – local snacks served with afternoon tea."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2027-07-08",
+      "kind": "base",
+      "area": "Your island",
+      "title": "Beach and a sunset cruise",
+      "lead": "A beach day with a short outing in the evening. Also the backup day for the sharks if Tuesday fell through.",
+      "variants": [
+        {
+          "key": "A",
+          "name": "Dolphins",
+          "sub": "sunset cruise",
+          "lead": "Beach during the day, a dolphin-spotting boat in the evening.",
+          "items": [
+            {
+              "text": "A day on the beach and in the lagoon."
+            },
+            {
+              "time": "17:00",
+              "text": "Sunset cruise – ask locally about a dolphin trip."
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "name": "Backup: sharks",
+          "sub": "if Tuesday fell through",
+          "lead": "Tuesday's plan again, once the sea calms down.",
+          "items": [
+            {
+              "time": "8:30",
+              "text": "A boat to the South Ari reserve.",
+              "source_ids": ["rekiny"]
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "name": "Rain",
+          "sub": "easy",
+          "lead": "Downpour – stay indoors and move the cruise to Saturday.",
+          "items": [
+            {
+              "text": "Spa, a book, a nap.",
+              "source_ids": ["lipiec"]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2027-07-09",
+      "kind": "base",
+      "area": "Atoll · sandbank and reefs",
+      "title": "Sandbank and snorkelling",
+      "lead": "The second excursion: a boat to a sandbank in the middle of the sea and two snorkelling spots on the way. If you are staying in Baa Atoll – **Hanifaru Bay** with manta rays instead.",
+      "warn": "Friday is the day of prayer – on local islands shops and cafés may close around midday.",
+      "variants": [
+        {
+          "key": "A",
+          "name": "Sandbank",
+          "sub": "half day",
+          "lead": "A strip of sand, turquoise all around, snorkelling on the way.",
+          "items": [
+            {
+              "time": "9:00",
+              "text": "Out with a guide, two stops at reefs."
+            },
+            {
+              "text": "There's no shade on the sandbank – take a hat, water and a UV shirt."
+            },
+            {
+              "time": "13:00",
+              "text": "Back for lunch."
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "name": "Hanifaru Bay",
+          "sub": "if you're based in Baa",
+          "lead": "A bay in Baa Atoll where manta rays feed in the monsoon season, sometimes whale sharks too.",
+          "items": [
+            {
+              "text": "The manta season runs from May to November, with the biggest gatherings usually from July to October.",
+              "chips": [
+                {
+                  "label": "snorkelling only",
+                  "kind": "info"
+                }
+              ],
+              "source_ids": ["hanifaru"]
+            },
+            {
+              "text": "Paid entry – about **USD 20 per person**; your stay or a licensed operator arranges the trip and permit.",
+              "source_ids": ["hanifaru-oplata"]
+            },
+            {
+              "text": "Diving in the bay is prohibited and the number of boats is limited – book ahead.",
+              "source_ids": ["hanifaru"]
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "name": "Waves",
+          "sub": "backup plan",
+          "lead": "In bad weather, move the excursion to Saturday.",
+          "items": [
+            {
+              "text": "A day in the lagoon and on the beach.",
+              "source_ids": ["monsun"]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2027-07-10",
+      "kind": "base",
+      "area": "Your island",
+      "title": "Beach and an evening on a boat",
+      "lead": "Rest after the excursion, and something different in the evening. A backup day for a cancelled trip.",
+      "variants": [
+        {
+          "key": "A",
+          "name": "Beach",
+          "sub": "full day",
+          "lead": "Water, lounger, the last reef photos.",
+          "items": [
+            {
+              "text": "Snorkelling in the morning, beach in the afternoon."
+            },
+            {
+              "time": "18:00",
+              "text": "Dinner by the beach."
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "name": "Floating bar",
+          "sub": "local island",
+          "lead": "There's no alcohol on local islands – you can have a drink on a bar boat anchored nearby.",
+          "items": [
+            {
+              "text": "Alcohol is prohibited on inhabited islands, including guesthouses and restaurants.",
+              "source_ids": ["alkohol"]
+            },
+            {
+              "time": "Evening",
+              "text": "An evening at the **floating bar** – usually about USD 30–60 per person with drinks, book through your host.",
+              "source_ids": ["floating-bar"]
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "name": "Backup",
+          "sub": "postponed excursion",
+          "lead": "If Friday or Thursday fell through – catch up today.",
+          "items": [
+            {
+              "text": "Sandbank or whale sharks, depending on what was missed."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2027-07-11",
+      "kind": "base",
+      "area": "Your island",
+      "title": "Last full day",
+      "lead": "No excursions – beach, the last snorkel and packing in the evening. Confirm the time of the airport transfer.",
+      "variants": [
+        {
+          "key": "A",
+          "name": "Beach",
+          "sub": "until sunset",
+          "lead": "All day in the water, a farewell dinner.",
+          "items": [
+            {
+              "text": "The last snorkel on the reef."
+            },
+            {
+              "time": "18:00",
+              "text": "A farewell sunset and dinner."
+            },
+            {
+              "time": "21:00",
+              "text": "Packing, wet things in a separate bag."
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "name": "Rain",
+          "sub": "easy",
+          "lead": "Spa and unhurried packing.",
+          "items": [
+            {
+              "text": "A massage to end the trip."
+            },
+            {
+              "text": "Confirm the transfer and check-out time."
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "name": "Souvenirs",
+          "sub": "local island",
+          "lead": "A walk around the village for souvenirs and coffee.",
+          "items": [
+            {
+              "text": "Don't buy coral or shells – local spices or textiles are better."
+            },
+            {
+              "text": "Away from the bikini beach – clothes covering shoulders and knees.",
+              "source_ids": ["stroj"]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2027-07-12",
+      "kind": "travel",
+      "area": "Your island → Warsaw",
+      "title": "Going home",
+      "lead": "Transfer to Malé and a connecting flight to Warsaw. At check-out the **Green Tax** is added for each night.",
+      "fixed": {
+        "title": "Fixed points",
+        "items": [
+          {
+            "text": "**Green Tax**: USD 12 per person per night at a resort or large hotel, USD 6 at a small guesthouse on a local island – paid at check-out if not included in the price.",
+            "chips": [
+              {
+                "label": "USD 6–12/night",
+                "kind": "info"
+              }
+            ],
+            "source_ids": ["green-tax", "green-tax-2026"]
+          },
+          {
+            "text": "Be at the airport at least 2–3 h before departure."
+          }
+        ]
+      },
+      "variants": [
+        {
+          "key": "A",
+          "name": "Seaplane",
+          "sub": "afternoon flight",
+          "lead": "Seaplanes fly in daylight only – with a morning flight from Malé you may need a night near the airport beforehand.",
+          "items": [
+            {
+              "text": "The operator usually gives the seaplane time the evening before.",
+              "source_ids": ["seaplane-godz"]
+            },
+            {
+              "text": "Seaplanes have a low baggage allowance – excess is charged.",
+              "source_ids": ["seaplane"]
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "name": "Boat",
+          "sub": "any time",
+          "lead": "Speedboats also run in the evening and at night.",
+          "items": [
+            {
+              "text": "Leave the island about 4 h before departure.",
+              "source_ids": ["seaplane"]
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "name": "Night flight",
+          "sub": "free afternoon",
+          "lead": "With a late flight, ask for a late check-out or a day room.",
+          "items": [
+            {
+              "text": "A last swim in the lagoon and a shower before the transfer."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "modules": [
+    {
+      "id": "lista",
+      "type": "checklist",
+      "items": [
+        {
+          "id": "entry-requirements",
+          "title": "Entry requirements (passport, visa)",
+          "note": "Check the current entry rules for Polish citizens on the Polish Foreign Ministry (MSZ) website.",
+          "rule_id": "entry-requirements",
+          "source_ids": ["rule-entry-requirements"]
+        }
+      ]
+    },
+    {
+      "id": "propozycje",
+      "type": "offers",
+      "budget": {
+        "estimate": "≈ PLN 7,000",
+        "limit": "PLN 8,000",
+        "note": "Flight about **PLN 3,300**, 9 nights in a guesthouse on a local island, two excursions and the **Green Tax**. A resort multiplies the cost several times."
+      },
+      "sections": [
+        {
+          "kind": "stay",
+          "items": [
+            {
+              "name": "Guesthouse on Maafushi",
+              "area": "Kaafu Atoll, 30 min by boat from airport",
+              "price": "from USD 36/night",
+              "url": "https://resortlife.travel/guesthouse/summer-villa-guest-house",
+              "note": "The cheapest base: a tourist beach and plenty of excursion agencies.",
+              "source_ids": ["summer-villa", "maafushi-guesthouses"]
+            },
+            {
+              "name": "Guesthouse on Dhigurah",
+              "area": "South Ari – whale sharks",
+              "price": "USD 60–120/night",
+              "url": "https://maldives-magazine.com/diving/whale-shark-diving-guide-2026.html",
+              "note": "Closest to the whale shark spots; transfer by boat or domestic flight.",
+              "source_ids": ["dhigurah-guide"]
+            },
+            {
+              "name": "Resort in South Ari",
+              "area": "South Ari",
+              "price": "from about USD 200/night",
+              "url": "https://www.expedia.at/en/South-Ari-Atoll.d6051092.Holidays-City-Breaks",
+              "note": "A guests-only island with a reef by the beach; seaplane transfer in daylight only.",
+              "source_ids": ["villa-park", "seaplane"]
+            }
+          ]
+        },
+        {
+          "kind": "flight",
+          "items": [
+            {
+              "name": "flydubai via Dubai",
+              "price": "from PLN 3,269/person",
+              "url": "https://www.flydubai.com/en-pl/flights-from-warsaw-to-male/",
+              "note": "Lowest return fare; check what baggage the fare includes.",
+              "source_ids": ["flydubai-waw-mle"]
+            },
+            {
+              "name": "Air Arabia via Sharjah",
+              "price": "from PLN 2,877/person",
+              "url": "https://flights.airarabia.com/en-pl/flights-from-warsaw-to-male",
+              "note": "Sample off-season prices – higher for July.",
+              "source_ids": ["airarabia-waw-mle"]
+            }
+          ]
+        },
+        {
+          "kind": "activity",
+          "items": [
+            {
+              "name": "Whale sharks from Dhigurah",
+              "area": "South Ari",
+              "price": "from USD 80/person",
+              "url": "https://www.kodasail.com/excursions-maldives",
+              "source_ids": ["kodasail"]
+            },
+            {
+              "name": "Boat snorkelling",
+              "price": "USD 80–250/person",
+              "note": "Book through your guesthouse or an agency on the island.",
+              "source_ids": ["dhigurah-guide"]
+            }
+          ]
+        }
+      ],
+      "source_ids": []
+    },
+    {
+      "id": "informacje",
+      "title": "Key information",
+      "type": "info_cards",
+      "cards": [
+        {
+          "title": "Entry and visa",
+          "stats": [
+            {
+              "value": "30 days",
+              "label": "visa on arrival"
+            },
+            {
+              "value": "PLN 0",
+              "label": "visa fee"
+            },
+            {
+              "value": "96 h",
+              "label": "IMUGA window"
+            }
+          ],
+          "bullets": [
+            "The tourist visa is stamped at Malé airport, with no application before you go.",
+            "Each of you fills in the **IMUGA declaration** within 96 h before arrival – one submitted earlier is not valid. Only at [imuga.immigration.gov.mv](https://imuga.immigration.gov.mv/traveller).",
+            "Have confirmed accommodation and a return ticket – Polish travel agencies warn that they may be checked."
+          ],
+          "warn": "Sites that charge a fee for IMUGA are not government sites – the declaration is free.",
+          "source_ids": ["imuga", "mv-visa", "gov-uk-entry", "rpl-wjazd"]
+        },
+        {
+          "title": "Fees on site",
+          "stats": [
+            {
+              "value": "12 USD",
+              "label": "Green Tax / night, resort"
+            },
+            {
+              "value": "6 USD",
+              "label": "Green Tax / night, guesthouse"
+            }
+          ],
+          "body": [
+            "The Green Tax is charged per person per night and paid at check-out if it was not included in the price. The USD 6 rate applies to small guesthouses (up to 50 rooms) on inhabited islands.",
+            "For 8 nights for two, that's about **USD 96** in a guesthouse or **USD 192** at a resort."
+          ],
+          "source_ids": ["green-tax", "green-tax-2026"]
+        },
+        {
+          "title": "Weather in July",
+          "stats": [
+            {
+              "value": "about 30°C",
+              "label": "water"
+            },
+            {
+              "value": "monsoon",
+              "label": "SW, rainy season"
+            }
+          ],
+          "body": [
+            "July is the south-west monsoon season – June and July usually bring the roughest seas of the year. Downpours and sun alternate, and it's often cloudy.",
+            "That's why every day has a rain option, and the sea excursions have a backup date."
+          ],
+          "warn": "With weather warnings boats and excursions may be cancelled – don't plan anything essential for the last day.",
+          "source_ids": ["monsun", "lipiec"]
+        },
+        {
+          "title": "Resort or local island",
+          "bullets": [
+            "**Resort**: wear what you like, alcohol available, reef and beach for guests only.",
+            "**Guesthouse on a local island**: much cheaper, but bikinis only on the designated beach; elsewhere shoulders and knees covered.",
+            "Alcohol is prohibited on inhabited islands – including guesthouses and restaurants. You can have a drink at a **floating bar** next to the island."
+          ],
+          "source_ids": ["stroj", "alkohol", "floating-bar"]
+        },
+        {
+          "title": "Transfer to the island",
+          "stats": [
+            {
+              "value": "20–45 min",
+              "label": "seaplane"
+            },
+            {
+              "value": "by 15:00",
+              "label": "landing for a seaplane"
+            }
+          ],
+          "bullets": [
+            "Seaplanes fly in daylight only. With a late arrival – a night in Hulhumalé and the transfer in the morning.",
+            "Speedboats run at any time, but only to the nearer atolls.",
+            "Seaplanes have a baggage limit; excess is paid separately."
+          ],
+          "source_ids": ["seaplane", "seaplane-godz"]
+        },
+        {
+          "title": "Where to look for a stay",
+          "body": [
+            "Accommodation isn't chosen yet. **South Ari** fits this plan best (e.g. around Dhigurah or Maamigili) – whale sharks are there all year and it's a short boat ride.",
+            "If you'd rather see manta rays, consider **Baa Atoll** – the Hanifaru Bay season starts in July (entry about USD 20 per person, snorkelling only)."
+          ],
+          "source_ids": ["rekiny", "maamigili", "hanifaru", "hanifaru-oplata"]
+        }
+      ]
+    },
+    {
+      "id": "zrodla",
+      "type": "sources"
+    }
+  ],
+  "tabs": [
+    {
+      "id": "lista",
+      "label": "Checklist",
+      "icon": "list",
+      "eyebrow": "Before you go",
+      "title": "Checklist to tick off",
+      "modules": ["lista"]
+    },
+    {
+      "id": "propozycje",
+      "label": "Ideas",
+      "icon": "star",
+      "eyebrow": "Within your budget",
+      "title": "Stay, travel and things to do",
+      "modules": ["propozycje"]
+    },
+    {
+      "id": "info",
+      "label": "Info",
+      "icon": "info",
+      "eyebrow": "Before you go",
+      "title": "The Maldives in a nutshell",
+      "lead": "Entry, fees, the weather in July and how a resort differs from a local island.",
+      "modules": ["informacje", "zrodla"]
+    }
+  ],
+  "sources": [
+    {
+      "id": "imuga",
+      "title": "IMUGA – Traveller Declaration (official portal)",
+      "url": "https://imuga.immigration.gov.mv/traveller"
+    },
+    {
+      "id": "mv-visa",
+      "title": "Embassy of the Maldives – visa and passport",
+      "url": "https://2026.mdvmission.gov.mv/uk/articles/visa-and-passport-information-17"
+    },
+    {
+      "id": "gov-uk-entry",
+      "title": "GOV.UK – Maldives entry requirements",
+      "url": "https://gov.uk/foreign-travel-advice/maldives/entry-requirements"
+    },
+    {
+      "id": "rpl-wjazd",
+      "title": "R.pl – Maldives, information for travellers",
+      "url": "https://r.pl/wytyczne/malediwy"
+    },
+    {
+      "id": "green-tax",
+      "title": "Raajje.mv – Green Tax from 1 January 2025",
+      "url": "https://raajje.mv/161078"
+    },
+    {
+      "id": "green-tax-2026",
+      "title": "PSM News – Green Tax 2026",
+      "url": "https://psmnews.mv/en/176372"
+    },
+    {
+      "id": "monsun",
+      "title": "Edition.mv – the south-west monsoon",
+      "url": "https://edition.mv/news/52205"
+    },
+    {
+      "id": "lipiec",
+      "title": "Destinology – the Maldives in July",
+      "url": "https://www.destinology.co.uk/blog/the-maldives-in-july"
+    },
+    {
+      "id": "seaplane",
+      "title": "Maldives Transfer Guide 2026",
+      "url": "https://amaldives.com/blog/maldives-transfer-guide"
+    },
+    {
+      "id": "seaplane-godz",
+      "title": "Centara – seaplane transfer rules",
+      "url": "https://www.centarahotelsresorts.com/centaragrand/cirm/sea-plane-transfer"
+    },
+    {
+      "id": "rekiny",
+      "title": "Snorkeling Report – Whale Shark Point, South Ari",
+      "url": "https://www.snorkeling-report.com/spot/snorkeling-whale-shark-point-south-ari-atoll/"
+    },
+    {
+      "id": "maamigili",
+      "title": "PADI – Maamigili Beyru",
+      "url": "https://www.padi.com/dive-site/maldives/maamigili-beyru/"
+    },
+    {
+      "id": "hanifaru",
+      "title": "Snorkeling Report – Hanifaru Bay",
+      "url": "https://www.snorkeling-report.com/spot/snorkeling-hanifaru-bay-baa-atoll/"
+    },
+    {
+      "id": "hanifaru-oplata",
+      "title": "Hanifaru Bay 2026 – season and fee",
+      "url": "https://amaldives.com/blog/hanifaru-bay-diving"
+    },
+    {
+      "id": "alkohol",
+      "title": "Fodor's – Maldives things to do",
+      "url": "https://www.fodors.com/world/asia/maldives/things-to-do"
+    },
+    {
+      "id": "stroj",
+      "title": "Maldives.com – what to wear",
+      "url": "https://www.maldives.com/blog/how-to-dress-in-the-maldives"
+    },
+    {
+      "id": "floating-bar",
+      "title": "Resortlife – local islands and guesthouses",
+      "url": "https://resortlife.travel/insights/maldives-budget-guesthouses-local-islands"
+    },
+    {
+      "id": "rule-entry-requirements",
+      "title": "MSZ (Polish Foreign Ministry) – travel advice",
+      "url": "https://www.gov.pl/web/dyplomacja/informacje-dla-podrozujacych"
+    },
+    {
+      "id": "maafushi-guesthouses",
+      "title": "Travelocity – guesthouses on Maafushi",
+      "url": "https://www.travelocity.com/Maafushi-Guest-Houses.d6147669-aaGuestHouses.Travel-Guide-Accommodation"
+    },
+    {
+      "id": "summer-villa",
+      "title": "Resortlife – Summer Villa Guest House, Maafushi",
+      "url": "https://resortlife.travel/guesthouse/summer-villa-guest-house"
+    },
+    {
+      "id": "dhigurah-guide",
+      "title": "Maldives Magazine – whale sharks 2026",
+      "url": "https://maldives-magazine.com/diving/whale-shark-diving-guide-2026.html"
+    },
+    {
+      "id": "villa-park",
+      "title": "Expedia – South Ari Atoll, hotels",
+      "url": "https://www.expedia.at/en/South-Ari-Atoll.d6051092.Holidays-City-Breaks"
+    },
+    {
+      "id": "flydubai-waw-mle",
+      "title": "flydubai – flights Warsaw → Malé",
+      "url": "https://www.flydubai.com/en-pl/flights-from-warsaw-to-male/"
+    },
+    {
+      "id": "airarabia-waw-mle",
+      "title": "Air Arabia – flights Warsaw → Malé",
+      "url": "https://flights.airarabia.com/en-pl/flights-from-warsaw-to-male"
+    },
+    {
+      "id": "kodasail",
+      "title": "Kodasail – trips from Dhigurah",
+      "url": "https://www.kodasail.com/excursions-maldives"
+    }
+  ]
+}

@@ -1,0 +1,542 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Kronplatz 2027</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap">
+<style>
+/* Layout: one-column phone app — sticky day strip on top, content cards, fixed bottom tab bar */
+:root{
+  --bg:#EEF2F5; --surface:#FFFFFF; --ink:#13202B; --muted:#5A6977; --line:#D5DEE5;
+  --accent:#C93D6E; --accent-soft:#F7E3EB;
+  --p-blue:#2463D1; --p-red:#CF3434; --p-black:#13202B; --p-black-fg:#FFFFFF;
+  --ok:#2E8A57;
+  --sky-top:#B7CDE2; --sky-bot:#F5D3E0; --far:#8FA3B7; --far-snow:#E9EFF5; --near:#F8FBFD; --near-shade:#D3DEE8; --cable:#3A4A58; --cabin:#C93D6E; --flake:#FFFFFF;
+  --f-display:"Barlow Condensed","Arial Narrow",system-ui,sans-serif;
+  --f-body:"Barlow",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0E161D; --surface:#17222C; --ink:#E6EDF2; --muted:#93A3B1; --line:#283744;
+  --accent:#F2759F; --accent-soft:#3A2230;
+  --p-blue:#5B8FEA; --p-red:#EE6262; --p-black:#E6EDF2; --p-black-fg:#0E161D; --ok:#5CC28A;
+  --sky-top:#0A1420; --sky-bot:#3B2338; --far:#2B3B4C; --far-snow:#5C6E80; --near:#C9D6E1; --near-shade:#93A5B5; --cable:#93A3B1; --cabin:#F2759F; --flake:#E6EDF2;
+  color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0E161D; --surface:#17222C; --ink:#E6EDF2; --muted:#93A3B1; --line:#283744;
+  --accent:#F2759F; --accent-soft:#3A2230;
+  --p-blue:#5B8FEA; --p-red:#EE6262; --p-black:#E6EDF2; --p-black-fg:#0E161D; --ok:#5CC28A;
+  --sky-top:#0A1420; --sky-bot:#3B2338; --far:#2B3B4C; --far-snow:#5C6E80; --near:#C9D6E1; --near-shade:#93A5B5; --cable:#93A3B1; --cabin:#F2759F; --flake:#E6EDF2;
+  color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.5;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
+  padding-block:0 calc(84px + env(safe-area-inset-bottom,0px))}
+.wrap{max-width:640px;margin:0 auto}
+h1,h2,h3{font-family:var(--f-display);font-weight:700;letter-spacing:.01em;text-wrap:balance;margin:0;line-height:1.1}
+.hero{position:relative;margin-top:12px;height:190px;border-radius:18px;overflow:hidden;background:var(--sky-top)}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hero .txt{position:absolute;left:16px;top:14px;right:16px;display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.hero h1{font-size:2.2rem;text-transform:uppercase;color:var(--ink);animation:drop .7s cubic-bezier(.2,.8,.2,1) both}
+.hero .sub{color:var(--ink);opacity:.75;font-size:.85rem;font-weight:500}
+.count{position:relative;font-family:var(--f-display);font-size:1rem;background:var(--surface);color:var(--accent);padding:6px 12px 6px 16px;border-radius:6px;font-variant-numeric:tabular-nums;white-space:nowrap;box-shadow:0 2px 8px rgba(0,0,0,.15);transform:rotate(3deg);animation:swing 3.2s ease-in-out infinite}
+.count::before{content:"";position:absolute;left:6px;top:4px;bottom:4px;border-left:2px dashed var(--line)}
+.count::after{content:"";position:absolute;left:50%;top:-14px;height:14px;border-left:1px solid var(--cable)}
+@keyframes swing{0%,100%{transform:rotate(3deg)}50%{transform:rotate(-2deg)}}
+@keyframes drop{from{transform:translateY(-10px);opacity:.3}}
+@keyframes rise{from{transform:translateY(10px);opacity:.35}}
+@keyframes slidein{from{transform:translateX(var(--dir,14px));opacity:.4}}
+@keyframes pop{0%{transform:scale(1)}40%{transform:scale(1.12)}100%{transform:scale(1)}}
+.elev{display:flex;align-items:center;gap:12px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:10px 14px}
+.elev svg{flex:0 0 auto;width:120px;height:52px;overflow:visible}
+.elev .ln{fill:none;stroke:var(--accent);stroke-width:3;stroke-linecap:round;stroke-dasharray:200;stroke-dashoffset:200;animation:draw 1s .15s ease-out forwards}
+.elev .ar{fill:var(--accent-soft)}
+.elev .dot{fill:var(--accent)}
+.elev .skier{fill:var(--ink);offset-path:path("M6 8 C 40 10, 60 30, 114 44");animation:ski 2.4s .4s ease-in-out infinite}
+@keyframes ski{from{offset-distance:0%}to{offset-distance:100%}}
+@keyframes draw{to{stroke-dashoffset:0}}
+.elev .nums{display:grid;gap:2px;font-variant-numeric:tabular-nums;min-width:0}
+.elev .nums b{font-family:var(--f-display);font-size:1.4rem;line-height:1}
+.elev .nums span{font-size:.8rem;color:var(--muted)}
+.anim{animation:slidein .35s ease-out both}
+.strip{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);padding-block:8px;margin-inline:-4px;overflow-x:auto;display:flex;gap:8px;scrollbar-width:none}
+.strip::-webkit-scrollbar{display:none}
+.day{flex:0 0 auto;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:12px;padding:8px 12px;text-align:center;min-width:64px;cursor:pointer;font:inherit}
+.day b{display:block;font-family:var(--f-display);font-size:1.35rem;line-height:1;font-variant-numeric:tabular-nums}
+.day span{font-size:.75rem;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.day[aria-selected="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.day[aria-selected="true"] span{color:inherit;opacity:.8}
+.day .today{display:block;font-size:.62rem;color:var(--accent);font-weight:600}
+.day:focus-visible,.seg button:focus-visible,.tab:focus-visible,button:focus-visible,label:focus-within{outline:2px solid var(--accent);outline-offset:2px}
+.panel{display:grid;gap:14px;padding-block:8px}
+.dayhead{display:grid;gap:4px}
+.dayhead .area{font-size:.8rem;text-transform:uppercase;letter-spacing:.08em;color:var(--accent);font-weight:600}
+.dayhead h2{font-size:1.8rem}
+.dayhead p{margin:0;color:var(--muted)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:grid;gap:10px;min-width:0}
+.card h3{font-size:1.2rem}
+.items{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.items li{display:grid;grid-template-columns:62px 1fr;gap:10px;align-items:start}
+.items .t{font-family:var(--f-display);font-size:1rem;color:var(--muted);font-variant-numeric:tabular-nums;padding-top:1px}
+.items .x{min-width:0}
+.items .x strong{font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.pis{display:inline-flex;align-items:center;gap:6px;font-size:.78rem;font-weight:600;border-radius:6px;padding:2px 8px;color:#fff;background:var(--p-blue)}
+.pis.red{background:var(--p-red)} .pis.black{background:var(--p-black);color:var(--p-black-fg)}
+.pis.info{background:var(--accent-soft);color:var(--accent)}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:var(--line);padding:4px;border-radius:12px}
+.seg button{border:0;background:transparent;color:var(--ink);font:inherit;font-weight:600;padding:8px 4px;border-radius:9px;cursor:pointer;line-height:1.2}
+.seg button small{display:block;font-weight:400;font-size:.72rem;color:var(--muted)}
+.seg button[aria-pressed="true"]{background:var(--surface);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.note{font-size:.9rem;color:var(--muted);margin:0}
+.warn{border-left:3px solid var(--accent);padding-left:10px;font-size:.92rem;margin:0}
+.check{display:flex;gap:12px;align-items:flex-start;padding-block:10px;border-top:1px solid var(--line);cursor:pointer}
+.check:first-of-type{border-top:0}
+.check input{width:22px;height:22px;accent-color:var(--ok);flex:0 0 auto;margin-top:1px}
+.check.done .lbl{color:var(--muted);text-decoration:line-through}
+.check .lbl small{display:block;color:var(--muted);text-decoration:none}
+.progress{height:6px;background:var(--line);border-radius:3px;overflow:hidden}
+.progress i{display:block;height:100%;background:var(--ok);width:0;transition:width .3s}
+.phrase{display:flex;justify-content:space-between;gap:10px;align-items:center;padding-block:8px;border-top:1px solid var(--line)}
+.phrase:first-of-type{border-top:0}
+.phrase .it{font-weight:600;user-select:all}
+.phrase .pl{font-size:.85rem;color:var(--muted)}
+.btn{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:8px;padding:6px 10px;font:inherit;font-size:.85rem;cursor:pointer;white-space:nowrap}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.two div{background:var(--bg);border-radius:10px;padding:10px}
+.two b{display:block;font-family:var(--f-display);font-size:1.4rem;font-variant-numeric:tabular-nums}
+.two span{font-size:.8rem;color:var(--muted)}
+.list{margin:0;padding-left:18px;display:grid;gap:6px}
+a{color:var(--accent)}
+nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:10;background:var(--surface);border-top:1px solid var(--line);
+  display:grid;grid-template-columns:repeat(4,1fr);
+  padding-left:max(8px,env(safe-area-inset-left,0px));padding-right:max(8px,env(safe-area-inset-right,0px));
+  padding-bottom:env(safe-area-inset-bottom,0px)}
+.tab{border:0;background:none;color:var(--muted);font:inherit;font-size:.75rem;font-weight:600;padding:10px 4px 12px;cursor:pointer;display:grid;justify-items:center;gap:3px}
+.tab svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.tab[aria-selected="true"]{color:var(--accent)}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(80px + env(safe-area-inset-bottom,0px));background:var(--ink);color:var(--bg);padding:8px 14px;border-radius:999px;font-size:.85rem;z-index:20}
+.items li{animation:rise .45s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i,0)*70ms)}
+.day{transition:transform .2s,background .2s,color .2s}
+.day:active{transform:scale(.94)}
+.day[aria-selected="true"]{animation:pop .35s ease-out}
+.pis::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor;opacity:.8}
+.pis.black::before{border-radius:1px;transform:rotate(45deg)}
+.card{transition:transform .2s,box-shadow .2s}
+.card:hover{transform:translateY(-2px);box-shadow:0 6px 18px rgba(0,0,0,.08)}
+.seg button{transition:background .2s,box-shadow .2s}
+.progress i{background:linear-gradient(90deg,var(--ok),color-mix(in srgb,var(--ok) 60%,var(--surface)),var(--ok));background-size:200% 100%;animation:shimmer 2.5s linear infinite}
+@keyframes shimmer{to{background-position:-200% 0}}
+.check input:checked{animation:pop .3s ease-out}
+nav.tabs .ind{position:absolute;top:0;left:max(8px,env(safe-area-inset-left,0px));height:3px;width:calc((100% - max(8px,env(safe-area-inset-left,0px)) - max(8px,env(safe-area-inset-right,0px)))/4);background:var(--accent);border-radius:0 0 3px 3px;transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+.tab[aria-selected="true"] svg{animation:pop .35s ease-out}
+.burst{position:fixed;inset:0;pointer-events:none;z-index:30;overflow:hidden}
+.burst i{position:absolute;top:-12px;width:8px;height:8px;border-radius:50%;background:var(--accent);animation:fall 1.8s ease-in forwards}
+.burst i:nth-child(3n){background:var(--ok);border-radius:1px}
+.burst i:nth-child(3n+1){background:var(--p-blue)}
+@keyframes fall{to{transform:translate(var(--dx),110vh) rotate(540deg);opacity:.2}}
+@media (prefers-reduced-motion:reduce){*,*::before{transition:none!important;animation:none!important}.elev .ln{stroke-dashoffset:0}}
+</style>
+
+<div class="wrap">
+  <header class="hero">
+    <canvas id="sky" aria-hidden="true"></canvas>
+    <div class="txt">
+      <div>
+        <h1>Kronplatz 2027</h1>
+        <div class="sub">13–20 February · 4 people · by car from Poznań</div>
+      </div>
+      <div class="count" id="count"></div>
+    </div>
+  </header>
+
+  <section id="v-plan">
+    <div class="strip" role="tablist" aria-label="Trip days" id="strip"></div>
+    <div class="panel" id="dayPanel"></div>
+  </section>
+
+  <section id="v-lista" hidden>
+    <div class="panel">
+      <div class="dayhead"><span class="area">Before you go</span><h2>Checklist to tick off</h2><p id="progTxt"></p></div>
+      <div class="progress" aria-hidden="true"><i id="prog"></i></div>
+      <div class="card" id="checklist"></div>
+      <p class="note">Ticks are saved on this phone only.</p>
+    </div>
+  </section>
+
+  <section id="v-jedzenie" hidden>
+    <div class="panel">
+      <div class="dayhead"><span class="area">Gluten-free</span><h2>Food on the slopes</h2><p>Grazianihütte is the safest bet. In other huts, choose dishes that are naturally gluten-free.</p></div>
+      <div class="card">
+        <h3>Where to eat</h3>
+        <ul class="items">
+          <li><span class="t">2080 m</span><div class="x"><strong><a href="https://suedtirol.live/en/accommodation/berggasthof-graziani-san-vigilio-di-marebbe-p6114" target="_blank" rel="noopener">Grazianihütte</a></strong><br>About 300 m from the summit towards St. Vigil. Gluten-free kitchen.</div></li>
+          <li><span class="t">2275 m</span><div class="x"><strong><a href="https://www.bruneck.com/en/info/kron-restaurant-bar_202374" target="_blank" rel="noopener">Kron Restaurant Bar</a></strong><br>On the summit. A big salad buffet, dishes made fresh; ask the staff.</div></li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>What to order</h3>
+        <div><span class="pis" style="background:var(--ok)">Usually safe</span></div>
+        <p style="margin:0">Polenta, grilled meats, speck, cheese, fried eggs, salads, risotto.</p>
+        <div><span class="pis red">Avoid</span></div>
+        <p style="margin:0">Dumplings (Knödel, canederli), strudel, Kaiserschmarrn, pasta, breaded schnitzels, soups and sauces thickened with flour.</p>
+      </div>
+      <div class="card">
+        <h3>Phrases</h3>
+        <div id="phrases"></div>
+      </div>
+      <div class="card">
+        <h3>Shopping</h3>
+        <p style="margin:0">“Senza glutine / glutenfrei” aisles in Despar, Eurospar, MPreis and Coop. Pharmacies (farmacia) also have a wide choice.</p>
+        <p class="warn">On day trips (Alta Badia, 3Zinnen) take a snack in your jacket pocket.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="v-info" hidden>
+    <div class="panel">
+      <div class="dayhead"><span class="area">On the ground</span><h2>Rules and info</h2></div>
+      <div class="card">
+        <div class="two">
+          <div><b>8:30</b><span>lifts open</span></div>
+          <div><b>16:30</b><span>close, approx.</span></div>
+          <div><b>10–12</b><span>crowds at the summit</span></div>
+          <div><b>6 nights</b><span>13–18 February</span></div>
+        </div>
+      </div>
+      <div class="card">
+        <h3>Pass and insurance</h3>
+        <ul class="list">
+          <li><strong>Dolomiti Superski</strong> covers Kronplatz, Alta Badia, the Sellaronda and 3Zinnen. A Kronplatz-only pass is not enough for Wednesday and Thursday.</li>
+          <li><strong>Ski liability insurance is mandatory in Italy.</strong> Check your policy or buy it with the pass.</li>
+          <li><strong>Guest Pass</strong> from the hotel: free regional trains and ski buses in South Tyrol.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>How to avoid the crowds</h3>
+        <ul class="list">
+          <li>Up the mountain from opening time, summit before 10:00.</li>
+          <li>Around 10–12, runs down to the valleys (Olang, Ried, St. Vigil) instead of circling the summit.</li>
+          <li>Lunch at about 11:30 or 13:30.</li>
+          <li>In strong wind the high lifts on the Sellaronda may close. Then swap Wednesday with another day.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>The drive</h3>
+        <p style="margin:0">Poznań → Świecko → Berlin → Leipzig → Nuremberg → Munich → Kufstein → Innsbruck → Brenner → Brixen → Bruneck. About 1050–1100 km, 12–13 h.</p>
+        <ul class="list">
+          <li>Germany: no tolls. Austria: digital vignette plus a separate toll for the Brenner motorway. Italy: a short stretch of the A22.</li>
+          <li>In winter, Saturday traffic jams on the Brenner and around Munich.</li>
+          <li>At least two drivers, swapping every 2–3 h.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Sources</h3>
+        <ul class="list" style="font-size:.88rem">
+          <li><a href="https://www.kronplatz.com/en/the-kronplatz/skilifts-slopes/ski-lifts-winter" target="_blank" rel="noopener">Kronplatz – lifts, Piculin ski bus, train to 3Zinnen</a></li>
+          <li><a href="https://homeoftravel.de/kronplatz-skigebiet-sudtirol-lohnt-es-sich/" target="_blank" rel="noopener">Kronplatz – Ried run, summit</a></li>
+          <li><a href="https://www.schneehoehen.de/artikel/highlights-skigebiet-kronplatz" target="_blank" rel="noopener">Kronplatz – Belvedere snowpark</a></li>
+          <li><a href="https://www.schneehoehen.de/artikel/kronplatz-winter-26-27-neue-bahnen" target="_blank" rel="noopener">Kronplatz – what's new in 2026/27, Guest Pass</a></li>
+          <li><a href="https://www.dolomitisuperski.com/en/experiences/winteractivities/ski-circuits/sellaronda" target="_blank" rel="noopener">Sellaronda – directions and times</a></li>
+          <li><a href="https://www.skiresort.com/en/ski-resort/alta-badia/slope-offering/" target="_blank" rel="noopener">Alta Badia – runs</a></li>
+          <li><a href="https://altabadia.org/en/winter-holidays/italian-alps/lagazuoi-circuit.html" target="_blank" rel="noopener">Lagazuoi – taxi, Armentarola run</a></li>
+          <li><a href="https://www.skiresort.info/ski-resort/3-zinnen-dolomites-helm-stiergarten-rotwand-kreuzbergpass/slope-offering/" target="_blank" rel="noopener">3Zinnen – runs, Giro delle Cime, Helm–Vierschach run</a></li>
+          <li><a href="https://www.snowtrex.co.uk/italy/innichen/ski-area.html" target="_blank" rel="noopener">Italy – mandatory ski liability insurance; Haunold</a></li>
+          <li><a href="https://www.suedtirol.info/de/de/jahreszeiten/winter/winter-in-den-dolomiten/mit-dem-zug-auf-die-pisten-der-dolomiten" target="_blank" rel="noopener">Skiing by train: Gitschberg, 3Zinnen, Alta Badia</a></li>
+          <li><a href="https://www.suedtirol.com/nuetzliche-informationen/skibus-skizug-pustertal" target="_blank" rel="noopener">Ski buses and trains in Pustertal, Ahrntal</a></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</div>
+
+<nav class="tabs" role="tablist" aria-label="Sections">
+  <i class="ind" id="ind" aria-hidden="true"></i>
+  <button class="tab" role="tab" data-v="plan" id="t-plan"><svg viewBox="0 0 24 24"><path d="M3 20l6-12 4 7 3-4 5 9z"/></svg>Plan</button>
+  <button class="tab" role="tab" data-v="lista" id="t-lista"><svg viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11M4 6l1 1 2-2M4 12l1 1 2-2M4 18l1 1 2-2"/></svg>Checklist</button>
+  <button class="tab" role="tab" data-v="jedzenie" id="t-jedzenie"><svg viewBox="0 0 24 24"><path d="M7 3v8a2 2 0 0 0 2 2v8M11 3v8M7 7h4M17 3c-2 2-2 6 0 8v10"/></svg>Food</button>
+  <button class="tab" role="tab" data-v="info" id="t-info"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg>Info</button>
+</nav>
+<div class="toast" id="toast" hidden></div>
+
+<script>
+const store={get(k,d){try{const v=localStorage.getItem(k);return v===null?d:JSON.parse(v)}catch(e){return d}},
+  set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+
+const P=(t,c)=>({t,c}); // piste chip: c = blue|red|black|info
+const DAYS=[
+ {d:"2027-02-13",wd:"Sat",n:13,area:"Getting there",title:"Drive from Poznań",lead:"About 1050–1100 km and 12–13 h of driving. Leave overnight from 12 to 13 February, two drivers taking turns.",
+  v:{
+   A:{name:"Straight to the slopes",sub:"1–2 h of skiing",lead:"For those who slept in the car.",items:[
+    ["morning","<strong>Arrival and check-in.</strong> Dolomiti Superski passes and gear rental."],
+    ["13:00","<strong>Gondola from Olang</strong> and 1–2 h on blue runs to warm up.",[P("Blue","blue")]],
+    ["16:00","<strong>End of the day</strong>, early dinner."]]},
+   B:{name:"Bruneck",sub:"no skiing",lead:"A quiet afternoon with everything ready for Sunday.",items:[
+    ["morning","<strong>Arrival and check-in.</strong>"],
+    ["13:00","<strong>Passes and gear rental</strong>, so you skip the queue on Sunday morning."],
+    ["15:00","<strong>Walk around Bruneck</strong>: old town, supermarket shopping (glutenfrei aisle)."]]},
+   C:{name:"Rest",sub:"recovery",lead:"After 12–13 h on the road, the best choice for the drivers.",items:[
+    ["morning","<strong>Arrival, check-in</strong>, a few hours of sleep."],
+    ["15:00","<strong>Sauna or spa</strong> at the hotel."],
+    ["18:00","<strong>Get the gear ready</strong> and buy passes online or at the gondola ticket office."]]}}},
+ {d:"2027-02-14",wd:"Sun",n:14,area:"Kronplatz",title:"First day",lead:"Sunday is the day local Italians ski. Start at opening (8:30) and reach the summit before 10:00.",elev:"K",
+  v:{
+   A:{name:"Olang side",sub:"easy",lead:"A gentle warm-up on wide runs.",items:[
+    ["8:30","<strong>First gondola</strong>, straight to the summit."],
+    ["9:00","<strong>Blue runs</strong> from the summit towards Olang.",[P("Blue","blue")]],
+    ["10–12","<strong>Runs down to the valley</strong> instead of circling the summit, which is busiest at that time."]]},
+   B:{name:"Around the mountain",sub:"all of Kronplatz",lead:"Every run in a different direction, to get to know the whole mountain.",items:[
+    ["8:30","<strong>Olang:</strong> first runs on the blues.",[P("Blue","blue")]],
+    ["10:30","<strong>St. Vigil:</strong> red runs on the other side of the mountain.",[P("Red","red")]],
+    ["12:30","<strong>Lunch: Grazianihütte</strong> (gluten-free), then runs towards Ried."]]},
+   C:{name:"Gitschberg",sub:"no crowds",lead:"A weekend at a smaller, quieter resort. Train through the Pustertal valley, no car.",items:[
+    ["8:00","<strong>Regional train</strong> through the Pustertal valley towards Franzensfeste (free with the Guest Pass)."],
+    ["9:30","<strong>Gitschberg-Jochtal:</strong> a smaller resort, fewer people than Kronplatz on a Sunday."],
+    ["","<strong>A free ski bus</strong> links the top station of the Mühlbach-Meransen lift with the Gitschberg valley station."]]}}},
+ {d:"2027-02-15",wd:"Mon",n:15,area:"Kronplatz · Reischach and Ried",title:"Long runs",lead:"Up with the new 10-seat Kronplatz 1+2 gondola from Reischach (975 m) to the summit (2271 m).",elev:"K",
+  v:{
+   A:{name:"Ried run",sub:"7 km",lead:"The longest run on Kronplatz, several times.",items:[
+    ["8:30","<strong>Kronplatz 1+2 gondola</strong> from Reischach to the summit."],
+    ["9:00","<strong>Ried run</strong>, about 7 km, the longest on Kronplatz.",[P("Ried · 7 km","info")]],
+    ["","From the Ried station, ride back up to the summit for another lap."]]},
+   B:{name:"Snowpark",sub:"freestyle",lead:"A fun day on the board.",items:[
+    ["9:00","<strong>Warm-up</strong> on the blues near the summit.",[P("Blue","blue")]],
+    ["10:00","<strong>Snowpark Belvedere</strong>, 2230 m, Belvedere gondola: an easy line, a medium line and two family lines."],
+    ["14:00","<strong>A long run to finish</strong> towards Ried.",[P("Ried · 7 km","info")]]]},
+   C:{name:"Museums on the summit",sub:"shorter day",lead:"Skiing in the morning, culture in the afternoon without leaving the mountain.",items:[
+    ["8:30","<strong>Ski until about 12:00</strong>, before it gets crowded.",[P("Blue","blue"),P("Red","red")]],
+    ["12:30","<strong>Messner Mountain Museum Corones</strong> on the Kronplatz summit."],
+    ["14:00","<strong>Lumen</strong>, the museum of mountain photography, also on the summit; then down by gondola."]]}}},
+ {d:"2027-02-16",wd:"Tue",n:16,area:"Kronplatz or nearby",title:"The other side of the valley",lead:"Midweek, fewest people. A good day to see something new.",
+  v:{
+   A:{name:"St. Vigil side",sub:"red runs",lead:"Red runs and a gluten-free lunch.",items:[
+    ["8:30","<strong>Red runs</strong> towards St. Vigil.",[P("Red","red")]],
+    ["12:30","<strong>Lunch: Grazianihütte</strong>, 2080 m, near the summit on the St. Vigil side."],
+    ["14:00","<strong>Afternoon</strong> on the blues near the summit or a repeat of your favourite reds.",[P("Blue","blue")]]]},
+   B:{name:"Plose",sub:"above Brixen",lead:"A smaller, quiet resort with a view of the Dolomites. Get there by train.",items:[
+    ["8:00","<strong>Train</strong> through the Pustertal valley to Brixen (free with the Guest Pass), then a bus to the lift."],
+    ["9:30","<strong>Plose:</strong> wide runs, few people midweek."],
+    ["15:30","<strong>Back by train</strong>; you can stop for coffee in Brixen on the way."]]},
+   C:{name:"Ahrntal",sub:"Speikboden",lead:"A quiet, little-known resort north of Bruneck.",items:[
+    ["8:00","<strong>Ski bus</strong> from Bruneck into the Tauferer Ahrntal valley."],
+    ["9:00","<strong>Speikboden or Klausberg:</strong> high-altitude runs, few people."],
+    ["15:30","<strong>Back by ski bus</strong> to Bruneck."]]}}},
+ {d:"2027-02-17",wd:"Wed",n:17,area:"Alta Badia",title:"Alta Badia",lead:"About 130 km of runs, mostly easy and intermediate. Pick a variant in the morning, depending on the weather and how you feel.",
+  v:{
+   A:{name:"Sellaronda",sub:"full day",lead:"A loop of about 40 km, including 26 km of runs, about 6 h with breaks.",items:[
+    ["7:45","<strong>Drive to Corvara</strong>, about 40–60 min."],
+    ["<10:00","<strong>Start the loop.</strong> Orange signs = clockwise, green = anticlockwise.",[P("Sellaronda · 40 km","info")]],
+    ["15:30","<strong>Last pass</strong> by this time at the latest, or the lifts will close."],
+    ["","<strong>On a board:</strong> flat stretches near Corvara and Colfosco. Keep your speed up and stay close together."]]},
+   B:{name:"Take it easy",sub:"no car",lead:"Wide runs above San Cassiano, lunch on the gourmet route.",items:[
+    ["8:30","<strong>Down with the Piculin gondola</strong> to Pikolein and a free ski bus to Sompunt, every 20 min."],
+    ["morning","<strong>Pralongià and Piz Sorega</strong> above San Cassiano: wide, well-groomed runs.",[P("Blue","blue"),P("Red","red")]],
+    ["12:30","<strong>Lunch on the gourmet route</strong> to Santa Croce (Heilig Kreuz)."],
+    ["15:00","<strong>Back by ski bus</strong> from Sompunt. Check the time of the last bus in the morning."]]},
+   C:{name:"Lagazuoi",sub:"half day + B",lead:"A cable car to 2778 m and a 7.5 km run down the Armentarola valley. Best in the morning, then the afternoon as in variant B.",elev:"AR",items:[
+    ["8:30","<strong>Taxi</strong> from San Cassiano/Armentarola to Passo Falzarego: €8 per person, min. €35 per ride, not included in the pass."],
+    ["9:15","<strong>Lagazuoi cable car</strong> to 2778 m, warm-up on a red run: 3.5 km, 600 m down.",[P("Lagazuoi","red")]],
+    ["10:00","<strong>Armentarola run:</strong> 7.5 km and 1130 m down, between rock walls and frozen waterfalls.",[P("7.5 km","info")]],
+    ["10:45","<strong>Horse-drawn tow</strong> to the Armentarola lift: €3 per person, 9:30–16:00."],
+    ["","<strong>On a board:</strong> it can be flat at the bottom and on the tow; holding the rope on a board takes practice."]]}}},
+ {d:"2027-02-18",wd:"Thu",n:18,area:"3Zinnen · by train",title:"Three Peaks",lead:"No car: Ski Pustertal Express from the station by the Ried gondola (Percha) to Vierschach, about 30–40 min, every half hour.",
+  warn:"Check the time of the last train before your last run.",
+  v:{
+   A:{name:"Helm and Rotwand",sub:"the classic",lead:"Wide red runs through the forest with a view of the Three Peaks.",elev:"HV",items:[
+    ["8:00","<strong>Train</strong> from Percha to Vierschach; you get off right by the Helm lifts."],
+    ["all day","<strong>Helm, Stiergarten, Rotwand</strong>, linked by lifts.",[P("Red","red"),P("Blue","blue")]],
+    ["15:00","<strong>Helm–Vierschach run</strong>: 4.8 km and 1070 m down, straight to the station.",[P("4.8 km","info")]]]},
+   B:{name:"Giro delle Cime",sub:"full day",lead:"A tour of five mountains: Helm, Stiergarten, Rotwand, Kreuzbergpass and Val Comelico. About 30–35 km of runs.",items:[
+    ["8:00","<strong>First train</strong>, start the tour in Vierschach before 9:00."],
+    ["9:00","<strong>Helm → Stiergarten → Rotwand</strong>, then over the Kreuzbergpass to Val Comelico; the route is signposted on the slopes.",[P("Giro · 5 mountains","info")]],
+    ["14:30","<strong>The way back</strong> to Helm, finishing with a run down to Vierschach.",[P("4.8 km","info")]]]},
+   C:{name:"Haunold and Innichen",sub:"relaxed",lead:"A small family resort by Innichen and an afternoon in town.",items:[
+    ["9:00","<strong>Train to Innichen</strong>, a few minutes past Vierschach."],
+    ["9:30","<strong>Haunold:</strong> about 8–13 km of runs, a skicross course for fun.",[P("Blue","blue")]],
+    ["13:00","<strong>Lunch and a walk around Innichen</strong>, then the train back."]]}}},
+ {d:"2027-02-19",wd:"Fri",n:19,area:"Kronplatz · finale and the way home",title:"Last day",lead:"Ski until about 13:30, leave about 16:00–17:00. In Poznań on Saturday about 5:00–6:00.",elev:"K",
+  after:{h:"The way home (every variant)",items:[
+   ["14:00","<strong>Return the gear</strong>, shower, pack the car, lunch."],
+   ["16:30","<strong>Departure.</strong> The drivers stop skiing earlier and rest."],
+   ["","On Friday evening the road north over the Brenner is usually quieter than on Saturday."]]},
+  v:{
+   A:{name:"Favourite runs",sub:"one more time",lead:"The best runs of the whole week once more.",items:[
+    ["8:30","<strong>First gondola</strong> and fresh corduroy."],
+    ["9:00","<strong>Ried run</strong> or the reds towards St. Vigil.",[P("Ried · 7 km","info"),P("Red","red")]],
+    ["13:30","<strong>Last run</strong>, then you are done."]]},
+   B:{name:"Snowpark",sub:"to finish",lead:"One last day of fun.",items:[
+    ["8:30","<strong>Warm-up</strong> on the blues.",[P("Blue","blue")]],
+    ["10:00","<strong>Snowpark Belvedere</strong>, 2230 m: easy and medium lines, small jumps and boxes."],
+    ["13:30","<strong>Last run</strong> down to the car."]]},
+   C:{name:"Short day",sub:"until 11:30",lead:"More time to pack calmly before the night drive.",items:[
+    ["8:30","<strong>Two or three hours</strong> on the blues towards Olang.",[P("Blue","blue")]],
+    ["11:30","<strong>Done skiing</strong>, return the gear with no queue."],
+    ["13:00","<strong>Lunch in Bruneck</strong> and a nap before the drive."]]}}}
+];
+
+const $=s=>document.querySelector(s);
+const esc=s=>s; // content is authored here
+// Elevation profiles (resort and run figures from the sources)
+const ELEV={K:{drop:1302,title:"Kronplatz",from:"summit 2275 m",to:"valley 973 m",pre:"up to "},
+  HV:{drop:1070,title:"Helm–Vierschach run, 4.8 km",from:"Helm",to:"Vierschach"},
+  AR:{drop:1130,title:"Armentarola run, 7.5 km",from:"Lagazuoi 2778 m",to:"Armentarola valley"}};
+function elevHTML(e){
+  if(!e) return '';
+  return `<div class="elev" aria-label="Elevation: ${e.drop} m">
+    <svg viewBox="0 0 120 52" aria-hidden="true"><path class="ar" d="M6 8 C 40 10, 60 30, 114 44 L114 50 L6 50 Z"/><path class="ln" d="M6 8 C 40 10, 60 30, 114 44"/><circle class="dot" cx="6" cy="8" r="4"/><circle class="dot" cx="114" cy="44" r="4"/><circle class="skier" r="3.5"/></svg>
+    <div class="nums"><b>${e.pre||''}${e.drop} m down</b><span>${e.title}: ${e.from} → ${e.to}</span></div></div>`;
+}
+function itemsHTML(list){return '<ul class="items">'+list.map(([t,x,ch],i)=>
+  `<li style="--i:${i}"><span class="t">${t}</span><div class="x">${x}${ch?'<div class="chips">'+ch.map(p=>`<span class="pis ${p.c==='blue'?'':p.c}">${p.t}</span>`).join('')+'</div>':''}</div></li>`).join('')+'</ul>'}
+
+const todayISO=(()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')})();
+let sel=store.get('kp_day',null);
+if(!DAYS.some(x=>x.d===sel)) sel=(DAYS.find(x=>x.d===todayISO)||DAYS[1]).d;
+
+function renderStrip(){
+  $('#strip').innerHTML=DAYS.map(x=>`<button class="day" role="tab" id="d-${x.n}" aria-selected="${x.d===sel}" data-d="${x.d}"><span>${x.wd}</span><b>${x.n}</b>${x.d===todayISO?'<em class="today">today</em>':''}</button>`).join('');
+  $('#strip').querySelectorAll('.day').forEach(b=>b.onclick=()=>{sel=b.dataset.d;store.set('kp_day',sel);renderStrip();renderDay();window.scrollTo({top:0})});
+  const a=$('#strip .day[aria-selected="true"]'); if(a) a.scrollIntoView({inline:'center',block:'nearest'});
+}
+let vars=store.get('kp_vars',{});
+let lastIdx=null;
+function renderDay(){
+  const idx=DAYS.findIndex(y=>y.d===sel), x=DAYS[idx];
+  const k=vars[x.d]||'A', v=x.v[k];
+  let h=`<div class="dayhead"><span class="area">${x.wd} ${x.n} Feb · ${x.area}</span><h2>${x.title}</h2><p>${x.lead}</p></div>`;
+  h+=`<div class="seg" role="group" aria-label="Day option">${Object.entries(x.v).map(([kk,vv])=>`<button id="var-${kk}" aria-pressed="${kk===k}" data-k="${kk}">${kk} · ${vv.name}<small>${vv.sub}</small></button>`).join('')}</div>`;
+  h+=elevHTML(ELEV[v.elev||x.elev]);
+  h+=`<div class="card"><h3>Option ${k}: ${v.name}</h3><p class="note">${v.lead}</p>${itemsHTML(v.items)}</div>`;
+  if(x.after) h+=`<div class="card"><h3>${x.after.h}</h3>${itemsHTML(x.after.items)}</div>`;
+  if(x.warn) h+=`<p class="warn">${x.warn}</p>`;
+  const p=$('#dayPanel');
+  p.innerHTML=h;
+  p.classList.remove('anim'); void p.offsetWidth;
+  p.style.setProperty('--dir',(lastIdx!==null&&idx<lastIdx?'-14px':'14px'));
+  p.classList.add('anim'); lastIdx=idx;
+  p.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>{vars[x.d]=b.dataset.k;store.set('kp_vars',vars);renderDay()});
+}
+// Swipe left/right on the day panel to change day
+(()=>{let sx=null,sy=0;const p=document.getElementById('dayPanel');
+  p.addEventListener('touchstart',e=>{sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});
+  p.addEventListener('touchend',e=>{if(sx===null)return;const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;sx=null;
+    if(Math.abs(dx)<60||Math.abs(dy)>Math.abs(dx))return;
+    const i=DAYS.findIndex(y=>y.d===sel)+(dx<0?1:-1); if(i<0||i>=DAYS.length)return;
+    sel=DAYS[i].d;store.set('kp_day',sel);renderStrip();renderDay()},{passive:true});})();
+
+const CHECK=[
+ ["oc","Ski liability insurance","Mandatory in Italy; check your policy or buy it with the pass."],
+ ["pass","Dolomiti Superski pass","Not just Kronplatz – otherwise Alta Badia and 3Zinnen are out."],
+ ["vign","Austrian digital vignette","Bought online, it is only valid after 18 days. Bought at a petrol station, it is valid at once."],
+ ["tires","Winter or all-season 3PMSF tyres","Tread at least 4 mm (required in Austria)."],
+ ["chains","Snow chains in the boot","The right size, and practised before the trip."],
+ ["box","Roof box for 4 pairs of boards/skis",""],
+ ["hotel","Hotel: gluten-free diet confirmed","Also ask about cross-contamination in the kitchen."],
+ ["late","Hotel: luggage and shower on Friday","Check-out in the morning, departure about 16:30."],
+ ["drivers","Driver rotation plan","Swap every 2–3 h, both ways."]
+];
+let done=store.get('kp_check',{});
+function renderChecklist(){
+  $('#checklist').innerHTML=CHECK.map(([k,t,s])=>`<label class="check ${done[k]?'done':''}" for="c-${k}"><input type="checkbox" id="c-${k}" data-k="${k}" ${done[k]?'checked':''}><span class="lbl">${t}${s?`<small>${s}</small>`:''}</span></label>`).join('');
+  $('#checklist').querySelectorAll('input').forEach(i=>i.onchange=()=>{done[i.dataset.k]=i.checked;store.set('kp_check',done);renderChecklist();
+    if(i.checked&&CHECK.every(([k])=>done[k])){burst();toast('All set. Have a great trip!')}
+    const el=document.getElementById(i.id); if(el) el.focus();});
+  const n=CHECK.filter(([k])=>done[k]).length;
+  $('#prog').style.width=(n/CHECK.length*100)+'%';
+  $('#progTxt').textContent=`${n} of ${CHECK.length} done`;
+}
+
+const PHR=[["Sono celiaco / celiaca.","I have coeliac disease (Italian)"],["Ich habe Zöliakie.","I have coeliac disease (German)"],["Senza glutine, per favore.","Gluten-free, please"],["C'è contaminazione?","Is there a risk of cross-contamination?"]];
+$('#phrases').innerHTML=PHR.map(([it,pl],i)=>`<div class="phrase"><div><div class="it">${it}</div><div class="pl">${pl}</div></div><button class="btn" id="cp-${i}" data-t="${it}">Copy</button></div>`).join('');
+$('#phrases').querySelectorAll('button').forEach(b=>b.onclick=()=>{
+  const t=b.dataset.t;
+  const ok=()=>toast('Copied');
+  try{navigator.clipboard.writeText(t).then(ok,()=>sel_(b))}catch(e){sel_(b)}
+});
+function sel_(b){const el=b.parentElement.querySelector('.it');const r=document.createRange();r.selectNodeContents(el);const s=getSelection();s.removeAllRanges();s.addRange(r);toast('Text selected – copy it manually')}
+let tt;function toast(m){const e=$('#toast');e.textContent=m;e.hidden=false;clearTimeout(tt);tt=setTimeout(()=>e.hidden=true,1800)}
+
+function countdown(){
+  const start=new Date(2027,1,13), end=new Date(2027,1,20), now=new Date();
+  const d0=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+  const days=Math.round((start-d0)/864e5);
+  $('#count').textContent= days>1?`in ${days} days`: days===1?'we leave tomorrow': d0<end?"you're there":'see you next year';
+}
+
+const VIEWS=['plan','lista','jedzenie','info'];
+function show(v){
+  if(!VIEWS.includes(v)) v='plan';
+  VIEWS.forEach(x=>{$('#v-'+x).hidden=x!==v;$('#t-'+x).setAttribute('aria-selected',x===v)});
+  $('#ind').style.transform=`translateX(${VIEWS.indexOf(v)*100}%)`;
+  const sec=$('#v-'+v).querySelector('.panel'); if(sec&&v!=='plan'){sec.classList.remove('anim');void sec.offsetWidth;sec.classList.add('anim')}
+  store.set('kp_view',v); window.scrollTo({top:0});
+}
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function burst(){
+  if(reduce) return;
+  const b=document.createElement('div');b.className='burst';
+  for(let i=0;i<40;i++){const f=document.createElement('i');f.style.left=Math.random()*100+'%';
+    f.style.setProperty('--dx',(Math.random()*120-60)+'px');f.style.animationDelay=Math.random()*.5+'s';
+    f.style.width=f.style.height=(5+Math.random()*7)+'px';b.appendChild(f)}
+  document.body.appendChild(b);setTimeout(()=>b.remove(),2600);
+}
+
+// Hero: Dolomites skyline, Kronplatz dome with a moving gondola, falling snow
+(function sky(){
+  const cv=$('#sky'),ctx=cv.getContext('2d');
+  let W=0,H=0,dpr=1,C={},flakes=[],far=[],t0=performance.now(),raf=null;
+  const tok=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim()||'#888';
+  function readColors(){['--sky-top','--sky-bot','--far','--far-snow','--near','--near-shade','--cable','--cabin','--flake','--accent','--ink'].forEach(n=>C[n]=tok(n))}
+  function rnd(s){return()=>{s=(s*16807)%2147483647;return s/2147483647}}
+  function size(){
+    const r=cv.getBoundingClientRect();dpr=Math.min(2,window.devicePixelRatio||1);
+    W=r.width;H=r.height;cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);
+    const R=rnd(7);far=[];let x=-10;
+    while(x<W+20){far.push([x,H*(.42+R()*.22)]);x+=8+R()*22;far.push([x,H*(.28+R()*.18)]);x+=6+R()*18}
+    flakes=Array.from({length:Math.round(W/7)},()=>({x:Math.random()*W,y:Math.random()*H,r:.6+Math.random()*1.8,v:.15+Math.random()*.45,p:Math.random()*6}));
+  }
+  const domeY=x=>{const u=x/W;const peak=.58;const d=(u-peak);return H*(.47+Math.min(.5,d*d*1.9)+(Math.abs(d)<.07?-.01:0))};
+  function draw(now){
+    const t=(now-t0)/1000;
+    const g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,C['--sky-top']);g.addColorStop(.75,C['--sky-bot']);
+    ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+    // far jagged Dolomites
+    ctx.beginPath();ctx.moveTo(0,H);far.forEach(([x,y])=>ctx.lineTo(x,y));ctx.lineTo(W,H);ctx.closePath();
+    ctx.fillStyle=C['--far'];ctx.fill();
+    ctx.save();ctx.clip();ctx.fillStyle=C['--far-snow'];ctx.globalAlpha=.55;
+    far.forEach(([x,y],i)=>{if(i%2){ctx.beginPath();ctx.moveTo(x-7,y+12);ctx.lineTo(x,y);ctx.lineTo(x+6,y+10);ctx.closePath();ctx.fill()}});
+    ctx.restore();ctx.globalAlpha=1;
+    // Kronplatz dome
+    ctx.beginPath();ctx.moveTo(0,H);for(let x=0;x<=W;x+=4)ctx.lineTo(x,domeY(x));ctx.lineTo(W,H);ctx.closePath();
+    const ng=ctx.createLinearGradient(0,H*.45,0,H);ng.addColorStop(0,C['--near']);ng.addColorStop(1,C['--near-shade']);
+    ctx.fillStyle=ng;ctx.fill();
+    // forest dots
+    ctx.fillStyle=C['--far'];const R=rnd(3);
+    for(let i=0;i<70;i++){const x=R()*W,base=domeY(x)+10+R()*(H-domeY(x));if(base>H-2)continue;ctx.beginPath();ctx.moveTo(x,base-7);ctx.lineTo(x-3,base);ctx.lineTo(x+3,base);ctx.closePath();ctx.fill()}
+    // gondola cable from valley to summit
+    const sx=W*.58,sy=domeY(sx)-6,vx=W*.06,vy=H-6;
+    ctx.strokeStyle=C['--cable'];ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(vx,vy);ctx.quadraticCurveTo((vx+sx)/2,(vy+sy)/2+12,sx,sy);ctx.stroke();
+    ctx.fillStyle=C['--ink'];ctx.fillRect(sx-7,sy-6,14,8);
+    ctx.font='600 11px Barlow, system-ui, sans-serif';ctx.fillStyle=C['--ink'];ctx.globalAlpha=.8;ctx.fillText('2275 m',sx+10,sy-2);ctx.globalAlpha=1;
+    for(let k=0;k<4;k++){let u=((reduce?0:t*.03)+k/4)%1;const x=(1-u)*(1-u)*vx+2*(1-u)*u*(vx+sx)/2+u*u*sx,y=(1-u)*(1-u)*vy+2*(1-u)*u*((vy+sy)/2+12)+u*u*sy;
+      ctx.strokeStyle=C['--cable'];ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x,y+4);ctx.stroke();
+      ctx.fillStyle=C['--cabin'];ctx.beginPath();ctx.roundRect?ctx.roundRect(x-4,y+4,8,7,2):ctx.rect(x-4,y+4,8,7);ctx.fill()}
+    // snow
+    ctx.fillStyle=C['--flake'];ctx.globalAlpha=.85;
+    flakes.forEach(f=>{if(!reduce){f.y+=f.v;f.x+=Math.sin(t+f.p)*.25;if(f.y>H+3){f.y=-3;f.x=Math.random()*W}}
+      ctx.beginPath();ctx.arc(f.x,f.y,f.r,0,7);ctx.fill()});
+    ctx.globalAlpha=1;
+    if(!reduce&&!document.hidden) raf=requestAnimationFrame(draw); else raf=null;
+  }
+  function restart(){readColors();if(raf)cancelAnimationFrame(raf);raf=requestAnimationFrame(draw)}
+  size();readColors();restart();
+  addEventListener('resize',()=>{size();restart()});
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change',restart);
+  new MutationObserver(restart).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)restart()});
+})();
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>show(b.dataset.v));
+
+countdown();renderStrip();renderDay();renderChecklist();
+show((location.hash||'').slice(1)||store.get('kp_view','plan'));
+</script>
+
+</body></html>

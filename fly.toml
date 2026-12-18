@@ -1,0 +1,25 @@
+app = "trip-planner-mcp"
+primary_region = "waw"
+
+[build]
+
+[env]
+  NODE_ENV = "production"
+  MCP_URL = "https://YOUR-MCP-SERVER/mcp"
+  APP_ORIGIN = "https://trip-planner.example"
+  AUTH_MODE = "oauth"
+  GEOCODER = "nominatim"
+  STORAGE_BUCKET = "trips"
+
+[http_service]
+  internal_port = 8787
+  force_https = true
+  auto_stop_machines = "stop"
+  auto_start_machines = true
+  min_machines_running = 1
+
+  [[http_service.checks]]
+    method = "GET"
+    path = "/health"
+    interval = "30s"
+    timeout = "5s"

@@ -1,0 +1,66 @@
+# Inference from saved videos (onboarding §10). Keywords are matched in captions and
+# hashtags (lowercase, without diacritics). Polish keywords stay: captions come in any language. A topic present in at least `min_share` of the
+# inspirations becomes a confirmation question for the model to ask.
+min_share: 0.6
+min_count: 3
+topics:
+  food:
+    field: style.food_priority
+    value: high
+    question: { en: "{count} of {total} videos are about food. Should food be a priority?" }
+    keywords:
+      [
+        food,
+        foodie,
+        foodtok,
+        jedzenie,
+        restauracja,
+        restaurant,
+        ramen,
+        pizza,
+        pasta,
+        sushi,
+        kawiarnia,
+        cafe,
+        coffee,
+        brunch,
+        bakery,
+        piekarnia,
+        streetfood,
+        dessert,
+        deser,
+        pastel,
+        tapas,
+        wine,
+        wino,
+      ]
+  beach:
+    field: trip_types
+    value: [beach]
+    question: { en: "{count} of {total} videos are beaches and sea. Add beach to the trip type?" }
+    keywords: [beach, plaza, plaża, sea, morze, ocean, snorkeling, surf, zatoka, cove, island, wyspa]
+  ski:
+    field: trip_types
+    value: [ski]
+    question: { en: "{count} of {total} videos are about skiing. Is this a ski trip?" }
+    keywords: [ski, skiing, narty, snowboard, stok, piste, apresski, gondola]
+  nature:
+    field: trip_types
+    value: [nature]
+    question: { en: "{count} of {total} videos are trails and nature. Add hiking to the plan?" }
+    keywords:
+      [
+        hike,
+        hiking,
+        trekking,
+        szlak,
+        trail,
+        waterfall,
+        wodospad,
+        lake,
+        jezioro,
+        mountains,
+        gory,
+        góry,
+        viewpoint,
+      ]

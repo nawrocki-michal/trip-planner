@@ -1,0 +1,27 @@
+packages:
+  - packages/*
+  - apps/*
+minimumReleaseAgeExclude:
+  - "@biomejs/biome@2.6.3"
+  - "@biomejs/cli-android-arm64@2.6.3"
+  - "@biomejs/cli-android-x64@2.6.3"
+  - "@biomejs/cli-darwin-arm64@2.6.3"
+  - "@biomejs/cli-darwin-x64@2.6.3"
+  - "@biomejs/cli-linux-arm64-musl@2.6.3"
+  - "@biomejs/cli-linux-arm64@2.6.3"
+  - "@biomejs/cli-linux-x64-musl@2.6.3"
+  - "@biomejs/cli-linux-x64@2.6.3"
+  - "@biomejs/cli-win32-arm64@2.6.3"
+  - "@biomejs/cli-win32-x64@2.6.3"
+  - "@modelcontextprotocol/sdk@1.32.2"
+  - "@modelcontextprotocol/client@2.4.0"
+  - "@modelcontextprotocol/core@2.4.0"
+  - "@modelcontextprotocol/node@2.1.2"
+  - "@modelcontextprotocol/server@2.4.0"
+# Security fixes for transitive dependencies (pnpm audit).
+overrides:
+  "hono@<4.13.16": ">=4.13.16 <5"
+  "@hono/node-server@<2.1.6": ">=2.1.6 <3"
+  "cross-spawn@<7.1.1": ">=7.1.1 <8"
+  "fflate@<0.7.5": ">=0.7.5 <0.9"
+  "ws@<8.23.0": ">=8.23.0 <9"

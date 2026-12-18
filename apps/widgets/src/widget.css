@@ -1,0 +1,240 @@
+/* Widget-only additions on top of the trip app styles (@trip-planner/theme/styles.css). */
+body.widget {
+  padding: 8px 4px 16px;
+  background: transparent;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+body.widget .wrap {
+  max-width: 720px;
+}
+.wcard {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 14px 16px;
+  display: grid;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+.wcard h3 {
+  font-size: 1.15rem;
+}
+.whead {
+  display: grid;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+.whead .area {
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+  font-weight: 600;
+}
+.hint {
+  font-size: 0.85rem;
+  color: var(--muted);
+  margin: 0;
+}
+.opts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.opt {
+  border: 1px solid var(--line);
+  background: var(--bg);
+  color: var(--ink);
+  border-radius: 999px;
+  padding: 6px 12px;
+  font: inherit;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+.opt[aria-pressed="true"] {
+  background: var(--ink);
+  color: var(--bg);
+  border-color: var(--ink);
+}
+.field {
+  display: grid;
+  gap: 4px;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+.field input,
+.field textarea,
+.row input,
+.wcard > input[type="text"],
+.wcard > textarea {
+  font: inherit;
+  font-size: 0.95rem;
+  color: var(--ink);
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 7px 10px;
+  min-width: 0;
+}
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+.row input[type="text"] {
+  flex: 1 1 120px;
+}
+.wcard > input[type="text"],
+.wcard > textarea {
+  width: 100%;
+  box-sizing: border-box;
+}
+.row input[type="number"] {
+  width: 72px;
+}
+.dk {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+.primary {
+  border: 0;
+  background: var(--accent);
+  color: #fff;
+  border-radius: 10px;
+  padding: 10px 16px;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+.primary[disabled] {
+  opacity: 0.6;
+  cursor: default;
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+.status-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  margin-right: 6px;
+  background: var(--line);
+}
+.status-dot.confirmed {
+  background: var(--ok);
+}
+.status-dot.inferred {
+  background: var(--p-blue);
+}
+.status-dot.assumed {
+  background: var(--accent);
+}
+.bline {
+  display: grid;
+  grid-template-columns: minmax(110px, 38%) 1fr auto;
+  gap: 8px;
+  padding-block: 6px;
+  border-top: 1px solid var(--line);
+  align-items: baseline;
+  font-size: 0.92rem;
+}
+.bline:first-child {
+  border-top: 0;
+}
+.bline .k {
+  color: var(--muted);
+}
+.linkbtn {
+  border: 0;
+  background: none;
+  color: var(--accent);
+  font: inherit;
+  font-size: 0.82rem;
+  cursor: pointer;
+  padding: 0;
+}
+.pick {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 10px;
+  padding-block: 8px;
+  border-top: 1px solid var(--line);
+  align-items: start;
+}
+.pick:first-child {
+  border-top: 0;
+}
+.pick input {
+  width: 20px;
+  height: 20px;
+  accent-color: var(--ok);
+  margin-top: 2px;
+}
+.pick .meta {
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+.low {
+  color: var(--p-red);
+}
+.embed {
+  position: relative;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  overflow: hidden;
+  background: var(--bg);
+}
+.embed nav.tabs {
+  position: sticky;
+}
+body.widget .toast {
+  position: sticky;
+}
+
+/* Progress after “Generate plan”. */
+.psteps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+}
+.pstep {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  color: var(--muted);
+}
+.pstep.done,
+.pstep.now {
+  color: var(--ink);
+}
+.pstep .mark {
+  width: 1.2em;
+  text-align: center;
+  font-weight: 700;
+}
+.pstep.done .mark {
+  color: var(--accent, #2a9d6f);
+}
+.pstep.now .mark {
+  animation: pulse 1.2s ease-in-out infinite;
+}
+@keyframes pulse {
+  50% {
+    opacity: 0.3;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pstep.now .mark {
+    animation: none;
+  }
+}

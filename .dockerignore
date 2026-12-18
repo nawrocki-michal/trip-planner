@@ -1,0 +1,14 @@
+node_modules
+**/node_modules
+**/dist
+!apps/widgets/dist
+.data
+.git
+**/test-results
+docs/poc
+.env
+.env.*
+.omc
+**/.omc
+.claude
+docs

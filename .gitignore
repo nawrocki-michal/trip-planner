@@ -1,0 +1,17 @@
+node_modules/
+dist/
+.data/
+coverage/
+.env
+.env.*
+!.env.example
+test-results/
+playwright-report/
+*.log
+.DS_Store
+.omc/
+.wrangler/
+# Private working notes, not part of the public project
+docs/firma/
+.claude/agents/
+.claude/settings.local.json

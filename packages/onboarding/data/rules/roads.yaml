@@ -1,0 +1,166 @@
+# Curated destination traps: driving. Facts: countries = destination ∪ transit,
+# winter = trip touches November–April. See packages/onboarding/src/facts.ts.
+
+- id: at-vignette
+  when: { all: [{ field: travel.mode, eq: car }, { fact: countries, includes: AT }] }
+  checklist:
+    title: Austrian digital vignette
+    note: Bought online, it is valid only after 18 days. Bought at a petrol station, it is valid at once.
+  sources:
+    - { title: ASFINAG – digital vignette, url: "https://www.asfinag.at/en/toll/vignette/" }
+
+- id: at-brenner-toll
+  when:
+    all:
+      - { field: travel.mode, eq: car }
+      - { fact: transit_countries, includes: AT }
+      - { fact: dest_countries, includes: IT }
+  checklist:
+    title: Brenner Pass toll (A13)
+    note: A separate section toll the vignette does not cover. You can buy it online before the trip.
+  sources:
+    - { title: ASFINAG – section tolls (Streckenmaut), url: "https://www.asfinag.at/en/toll/route-toll/" }
+
+- id: ch-vignette
+  when: { all: [{ field: travel.mode, eq: car }, { fact: countries, includes: CH }] }
+  checklist:
+    title: Swiss e-vignette
+    note: Annual, valid for the calendar year. Buy it online before the border.
+  sources:
+    - { title: Switzerland – e-vignette (via.admin.ch), url: "https://via.admin.ch/shop/dashboard" }
+
+- id: cz-vignette
+  when: { all: [{ field: travel.mode, eq: car }, { fact: countries, includes: CZ }] }
+  checklist:
+    title: Czech e-vignette
+    note: Electronic, for 1 day, 10 days, 30 days or a year – buy it at edalnice.cz.
+  sources:
+    - { title: Czechia – e-vignette, url: "https://edalnice.cz/en/" }
+
+- id: sk-vignette
+  when: { all: [{ field: travel.mode, eq: car }, { fact: countries, includes: SK }] }
+  checklist:
+    title: Slovak e-vignette
+    note: Electronic, buy it at eznamka.sk before getting on the motorway.
+  sources:
+    - { title: Slovakia – e-vignette, url: "https://eznamka.sk/en" }
+
+- id: si-vignette
+  when: { all: [{ field: travel.mode, eq: car }, { fact: countries, includes: SI }] }
+  checklist:
+    title: Slovenian e-vignette
+    note: Electronic, linked to your number plate.
+  sources:
+    - { title: Slovenia – e-vignette (DARS), url: "https://evinjeta.dars.si/en" }
+
+- id: hu-vignette
+  when: { all: [{ field: travel.mode, eq: car }, { fact: countries, includes: HU }] }
+  checklist:
+    title: Hungarian e-vignette (e-matrica)
+    note: Electronic, national or for selected counties.
+  sources:
+    - { title: Hungary – e-matrica, url: "https://nemzetiutdij.hu/en" }
+
+- id: it-tolls
+  when: { all: [{ field: travel.mode, eq: car }, { fact: countries, includes: IT }] }
+  checklist:
+    title: Italian motorways – toll booths
+    note: Pay at the exit by card or cash. Keep the ticket from the entry booth at hand.
+  sources:
+    - { title: Autostrade per l'Italia – tolls, url: "https://www.autostrade.it/en/" }
+
+- id: fr-tolls
+  when: { all: [{ field: travel.mode, eq: car }, { fact: countries, includes: FR }] }
+  checklist:
+    title: French motorways – péage
+    note: Pay by card at the booths. The “t” lanes are for subscribers – avoid them.
+  sources:
+    - { title: Autoroutes.fr – tolls, url: "https://www.autoroutes.fr/en/" }
+
+- id: hr-tolls
+  when: { all: [{ field: travel.mode, eq: car }, { fact: countries, includes: HR }] }
+  checklist:
+    title: Croatian motorways – tolls
+    note: You pay per section driven. In summer, expect long queues at the booths at weekends.
+  sources:
+    - { title: Hrvatske autoceste, url: "https://hac.hr/en" }
+
+- id: at-winter-tyres
+  when:
+    all:
+      - { field: travel.mode, eq: car }
+      - { fact: countries, includes: AT }
+      - { fact: winter, eq: true }
+  checklist:
+    title: Winter or all-season 3PMSF tyres
+    note: Tread at least 4 mm (required in Austria, 1 November – 15 April in winter conditions).
+  sources:
+    - { title: "Polish MFA – Austria, travel advice", url: "https://www.gov.pl/web/dyplomacja/austria" }
+
+- id: it-winter-tyres
+  when:
+    all:
+      - { field: travel.mode, eq: car }
+      - { fact: countries, includes: IT }
+      - { fact: winter, eq: true }
+      - { not: { fact: countries, includes: AT } }
+  checklist:
+    title: Winter tyres or chains in the car
+    note: Required on many Italian roads, including the A22 motorway, from 15 November to 15 April.
+  sources:
+    - { title: "Polish MFA – Italy, travel advice", url: "https://www.gov.pl/web/dyplomacja/wlochy" }
+
+- id: fr-winter-equipment
+  when:
+    all:
+      - { field: travel.mode, eq: car }
+      - { fact: countries, includes: FR }
+      - { fact: winter, eq: true }
+  checklist:
+    title: Winter equipment in France (Loi Montagne)
+    note: "From 1 November to 31 March in mountain départements: winter tyres or chains in the boot."
+  sources:
+    - { title: "Polish MFA – France, travel advice", url: "https://www.gov.pl/web/dyplomacja/francja" }
+
+- id: alps-snow-chains
+  when:
+    all:
+      - { field: travel.mode, eq: car }
+      - { fact: winter, eq: true }
+      - { fact: countries, includes_any: [AT, IT, CH, FR] }
+      - { field: trip_types, includes_any: [ski, nature] }
+  checklist:
+    title: Snow chains in the boot
+    note: The right size, and practise fitting them before the trip.
+  sources:
+    - { title: "Polish MFA – Italy, travel advice", url: "https://www.gov.pl/web/dyplomacja/wlochy" }
+
+- id: it-ztl
+  when:
+    all:
+      - { fact: countries, includes: IT }
+      - { any: [{ field: travel.mode, eq: car }, { field: road.car, eq: rental }] }
+      - { field: trip_types, includes_any: [city, road, food] }
+  checklist:
+    title: ZTL zones in Italian city centres
+    note: Driving in without a permit means a camera fine. Park outside the zone or ask your hotel for a pass.
+  sources:
+    - { title: "Polish MFA – Italy, travel advice", url: "https://www.gov.pl/web/dyplomacja/wlochy" }
+
+- id: long-drive-drivers
+  advice: true
+  when:
+    all:
+      - { field: travel.mode, eq: car }
+      - { fact: abroad, eq: true }
+      - { field: road.drivers, gte: 2 }
+  checklist:
+    title: Driver rotation plan
+    note: Swap every 2–3 h, both ways.
+
+- id: rental-car-docs
+  advice: true
+  when: { field: road.car, eq: rental }
+  checklist:
+    title: Car rental – credit card and driving licence
+    note: The deposit is usually held on the driver's credit card; a debit card is often not accepted.

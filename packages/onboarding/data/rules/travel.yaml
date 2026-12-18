@@ -1,0 +1,109 @@
+# Curated destination traps: documents, health, money, power, food, ski.
+
+- id: it-ski-liability
+  when: { all: [{ fact: dest_countries, includes: IT }, { field: trip_types, includes: ski }] }
+  checklist:
+    title: Third-party liability insurance for skiing
+    note: Mandatory in Italy; check your policy or buy it with the ski pass.
+  sources:
+    - {
+        title: Italy – mandatory ski liability insurance,
+        url: "https://www.snowtrex.co.uk/italy/innichen/ski-area.html",
+      }
+    - { title: "Polish MFA – Italy, travel advice", url: "https://www.gov.pl/web/dyplomacja/wlochy" }
+
+- id: eu-ehic
+  when: { all: [{ fact: abroad, eq: true }, { fact: dest_ehic, eq: true }] }
+  checklist:
+    title: European Health Insurance Card (EHIC)
+    note: Free from your national health fund; covers public healthcare in the EU, EEA and Switzerland.
+  sources:
+    - {
+        title: NFZ (Poland) – European Health Insurance Card,
+        url: "https://www.nfz.gov.pl/dla-pacjenta/zalatw-sprawe-krok-po-kroku/",
+      }
+
+- id: uk-eta
+  when: { fact: dest_countries, includes: GB }
+  checklist:
+    title: UK Electronic Travel Authorisation (ETA)
+    note: Required for EU citizens too. Entry with a passport only; an ID card is not enough.
+  sources:
+    - {
+        title: GOV.UK – Electronic Travel Authorisation,
+        url: "https://www.gov.uk/guidance/apply-for-an-electronic-travel-authorisation-eta",
+      }
+
+- id: us-esta
+  when: { fact: dest_countries, includes: US }
+  checklist:
+    title: ESTA for the USA
+    note: Apply at least a few days before the flight. You need a biometric passport.
+  sources:
+    - { title: ESTA – official application, url: "https://esta.cbp.dhs.gov/" }
+
+- id: entry-requirements
+  when:
+    all:
+      - { fact: dest_non_eu, eq: true }
+      - { not: { fact: dest_countries, includes_any: [GB, US, CH, NO, IS] } }
+  checklist:
+    title: Entry requirements (passport, visa)
+    note: Check the current entry rules for your citizenship on your foreign ministry's website.
+  sources:
+    - {
+        title: Polish MFA – travel advice,
+        url: "https://www.gov.pl/web/dyplomacja/informacje-dla-podrozujacych",
+      }
+
+- id: kids-documents
+  when: { all: [{ fact: has_kids, eq: true }, { fact: abroad, eq: true }] }
+  checklist:
+    title: A travel document for every child
+    note: Every child needs their own ID card or passport.
+  sources:
+    - {
+        title: Polish MFA – travel advice,
+        url: "https://www.gov.pl/web/dyplomacja/informacje-dla-podrozujacych",
+      }
+
+- id: plug-type-g
+  when: { fact: dest_plugs, includes: G }
+  checklist:
+    title: Adapter for type G sockets
+    note: Continental European plugs do not fit British sockets.
+  sources:
+    - { title: IEC – world plugs, url: "https://www.iec.ch/world-plugs" }
+
+- id: plug-type-a
+  when: { fact: dest_plugs, includes: A }
+  checklist:
+    title: Adapter for type A/B sockets
+    note: Also check your chargers work on 110–120 V (most new ones do).
+  sources:
+    - { title: IEC – world plugs, url: "https://www.iec.ch/world-plugs" }
+
+- id: currency
+  when: { fact: dest_foreign_currency, eq: true }
+  checklist:
+    title: "Local currency: {dest_currency}"
+    note: Cards work almost everywhere; bring a card with no currency conversion fees and some cash.
+  sources:
+    - {
+        title: Polish MFA – travel advice,
+        url: "https://www.gov.pl/web/dyplomacja/informacje-dla-podrozujacych",
+      }
+
+- id: diet-confirm-stay
+  advice: true
+  when: { all: [{ fact: has_diet, eq: true }, { field: stays, known: true }] }
+  checklist:
+    title: "Accommodation: diet confirmed ({diet_label})"
+    note: Also ask about cross-contamination in the kitchen.
+
+- id: diet-cards
+  advice: true
+  when: { all: [{ fact: has_diet, eq: true }, { fact: abroad, eq: true }] }
+  checklist:
+    title: Diet card in the local language
+    note: A short card to show in restaurants – the phrases are in the app's Phrases tab.

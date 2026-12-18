@@ -1,0 +1,106 @@
+/* Landing and content pages, on top of the trip app styles. */
+body.landing,
+body.doc {
+  padding-bottom: 32px;
+}
+.landing .hero {
+  height: 220px;
+}
+.landing .hero h1 {
+  font-size: 2.8rem;
+}
+.landing .panel {
+  margin-top: 18px;
+}
+.steps {
+  list-style: none;
+  counter-reset: s;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+.steps li {
+  counter-increment: s;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 12px 14px 12px 52px;
+  position: relative;
+  display: grid;
+  gap: 2px;
+}
+.steps li::before {
+  content: counter(s);
+  position: absolute;
+  left: 14px;
+  top: 12px;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: #fff;
+  font-family: var(--f-display);
+  font-weight: 700;
+  display: grid;
+  place-items: center;
+}
+.steps span {
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+.examples {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 10px;
+}
+.example {
+  text-decoration: none;
+  color: var(--ink);
+}
+.example b {
+  font-family: var(--f-display);
+  font-size: 1.3rem;
+}
+.example span {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+.connect {
+  gap: 12px;
+}
+.copy {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  margin-top: 6px;
+}
+.copy code {
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 6px 10px;
+  font-size: 0.9rem;
+  overflow-wrap: anywhere;
+}
+.doc .wrap {
+  padding-top: 24px;
+}
+.doc h1 {
+  font-size: 2.2rem;
+  margin-bottom: 4px;
+}
+.doc h2 {
+  font-size: 1.4rem;
+  margin-top: 22px;
+}
+.doc p,
+.doc li {
+  line-height: 1.6;
+}
+.draft {
+  border-left: 3px solid var(--accent);
+  padding-left: 10px;
+  color: var(--muted);
+}

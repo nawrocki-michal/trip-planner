@@ -1,0 +1,30 @@
+{
+  "name": "@trip-planner/mcp-server",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node --env-file-if-exists=../../.env --watch src/main.ts",
+    "start": "node --env-file-if-exists=../../.env src/main.ts",
+    "typecheck": "tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/ext-apps": "2.0.3",
+    "@trip-planner/schema": "workspace:*",
+    "@trip-planner/onboarding": "workspace:*",
+    "@trip-planner/publish": "workspace:*",
+    "@trip-planner/i18n": "workspace:*",
+    "express": "5.3.0",
+    "jose": "6.2.13",
+    "postgres": "3.4.9",
+    "zod": "4.6.7",
+    "@modelcontextprotocol/server": "2.4.0",
+    "@modelcontextprotocol/core": "2.4.0",
+    "@modelcontextprotocol/node": "2.1.2",
+    "@modelcontextprotocol/express": "2.0.2"
+  },
+  "devDependencies": {
+    "@types/express": "5.0.6",
+    "@modelcontextprotocol/client": "2.4.0"
+  }
+}

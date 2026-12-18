@@ -1,0 +1,28 @@
+{
+  "name": "trip-planner",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@12.15.0",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "dev": "pnpm -r --parallel --if-present dev",
+    "build": "pnpm -r --if-present build",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:visual": "pnpm --filter @trip-planner/renderer test:visual",
+    "typecheck": "pnpm -r --if-present typecheck",
+    "lint": "biome check .",
+    "format": "biome check --write .",
+    "publish:fixture": "node packages/publish/bin/publish-fixture.ts",
+    "metrics": "node apps/mcp-server/src/metrics.ts",
+    "publish:demos": "node packages/publish/bin/publish-demos.ts"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.6.3",
+    "@types/node": "26.6.5",
+    "typescript": "7.0.2",
+    "vitest": "5.0.5"
+  }
+}
