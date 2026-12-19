@@ -12,7 +12,7 @@ Aktualizacja: 2026-12-18. Statusy faz i punktów: [`ROADMAP.md`](../ROADMAP.md).
 ## Plan jako dane (18.12)
 
 - Nowe narzędzie `export_plan` i tryb `start_trip({ output: "plan" })` – plan jako zwalidowany JSON dla innego agenta, bez budowania aplikacji. Opis: README → „Use the plan as data”, szczegóły: [`tech/04-serwer-mcp.md`](tech/04-serwer-mcp.md) → „Plan jako dane”, kontrakt: [`plan.schema.json`](plan.schema.json).
-- Na test z Viktorem (wt 22.12): agent dostaje `assumptions` do potwierdzenia i `next_actions` z `requires_approval`. Ceny są liczbami tylko tam, gdzie model je wpisał – w nowych planach model jest o to proszony, stare plany mają `amount: null`.
+- Na test z zewnętrznym agentem (Slack): agent dostaje `assumptions` do potwierdzenia i `next_actions` z `requires_approval`. Ceny są liczbami tylko tam, gdzie model je wpisał – w nowych planach model jest o to proszony, stare plany mają `amount: null`.
 - Do obserwacji w teście: czy model wypełnia liczby obok tekstu ceny; czy lista `confirm` (wszystkie założenia, także domyślne tempo czy godzina startu) nie jest za długa dla agenta – ewentualnie zawęzić do pól ważnych dla rezerwacji.
 
 ## Publiczne demo (18.12)

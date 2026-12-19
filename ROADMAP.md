@@ -165,7 +165,7 @@ Rozmiary: **S** – kilka dni, **M** – ok. tydzień, **L** – 2+ tygodnie (pr
 - [x] Narzędzie `export_plan` (tylko odczyt, właściciel, `outputSchema`, NEXT STEP dla agenta).
 - [x] Tryb `start_trip({ output: "plan" })`: od wywiadu do eksportu bez budowania aplikacji.
 - [x] Testy: projekcja na 6 fixture'ach, ceny, założenia, akcje, pełna ścieżka MCP w trybie `plan`, cudza podróż.
-- [ ] Test z agentem zewnętrznym (Viktor, wt 22.12) – ludzie.
+- [ ] Test z agentem zewnętrznym (agent w Slacku, przez własny serwer MCP) – ludzie.
 
 **Status:** 🟢 Kod i testy gotowe; czeka na test z zewnętrznym agentem.
 
