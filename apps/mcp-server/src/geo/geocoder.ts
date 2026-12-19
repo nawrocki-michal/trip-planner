@@ -96,19 +96,39 @@ export class NominatimGeocoder implements Geocoder {
     return run;
   }
 
+  /**
+   * Tries the most precise query first and stops at the first hit:
+   * 1. the bare name inside the destination's box (models often repeat the city in the name or put a
+   *    description in `hint`, and "Cristo Rei, Lisbon" picks a namesake while the statue is in Almada),
+   * 2. name + hint (skipped when the name already contains the hint),
+   * 3. the bare name anywhere, the box only as a preference.
+   */
   private async request(q: GeoQuery): Promise<GeoResult[]> {
+    const hint = q.hint?.trim();
+    const attempts: { text: string; bounded: boolean }[] = [];
+    if (q.near) attempts.push({ text: q.name, bounded: true });
+    if (hint && !q.name.toLowerCase().includes(hint.toLowerCase()))
+      attempts.push({ text: `${q.name}, ${hint}`, bounded: false });
+    attempts.push({ text: q.name, bounded: false });
+    for (const [i, a] of attempts.entries()) {
+      if (i > 0) await new Promise((r) => setTimeout(r, this.minIntervalMs));
+      const rows = await this.query(a.text, q.near, a.bounded);
+      if (rows.length) return rows;
+    }
+    return [];
+  }
+
+  private async query(text: string, near: GeoQuery['near'], bounded: boolean): Promise<GeoResult[]> {
     const u = new URL('/search', this.baseUrl);
-    u.searchParams.set('q', q.hint ? `${q.name}, ${q.hint}` : q.name);
+    u.searchParams.set('q', text);
     u.searchParams.set('format', 'jsonv2');
     u.searchParams.set('limit', '3');
     u.searchParams.set('accept-language', 'en');
     u.searchParams.set('addressdetails', '1');
-    if (q.near) {
+    if (near) {
       const d = 0.5;
-      u.searchParams.set(
-        'viewbox',
-        `${q.near.lng - d},${q.near.lat + d},${q.near.lng + d},${q.near.lat - d}`,
-      );
+      u.searchParams.set('viewbox', `${near.lng - d},${near.lat + d},${near.lng + d},${near.lat - d}`);
+      if (bounded) u.searchParams.set('bounded', '1');
     }
     const res = await this.fetchImpl(u, { headers: { 'user-agent': `Trip Planner/1.0 (${this.contact})` } });
     if (!res.ok) throw new Error(`nominatim ${res.status}`);
@@ -213,7 +233,8 @@ export class CachedGeocoder implements Geocoder {
     const hit = await this.repo.cacheGet(this.provider, key, 30);
     if (hit) return hit as GeoResult[];
     const results = await this.inner.search(q);
-    await this.repo.cachePut(this.provider, key, results);
+    // An empty answer is not cached: a retry with the same name must reach the provider again.
+    if (results.length) await this.repo.cachePut(this.provider, key, results);
     return results;
   }
 }

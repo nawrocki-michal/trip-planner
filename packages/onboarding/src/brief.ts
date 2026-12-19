@@ -98,20 +98,28 @@ function setField(
   };
 }
 
-type DatesValue = { start?: string; month?: string; length_days?: number };
+type DatesValue = { start?: string; month?: string; part?: 'early' | 'mid' | 'late'; length_days?: number };
 
 /**
- * Exact dates for a month-only answer: from the first Saturday of the month for
+ * Exact dates for a month-only answer: from the first Saturday of the month (or of its
+ * middle / last part when the user said "mid" / "late", from the 11th / 21st) for
  * `length_days` (8 days = a week, if unknown). Plans need real days; the user sees them as
  * an assumption and corrects them with real dates whenever they know them.
  */
 export function proposeDates(value: DatesValue) {
   if (value.start || !value.month) return undefined;
-  const first = new Date(`${value.month}-01T00:00:00Z`);
+  const anchor = { early: '01', mid: '11', late: '21' }[value.part ?? 'early'];
+  const first = new Date(`${value.month}-${anchor}T00:00:00Z`);
   const start = new Date(first.getTime() + ((6 - first.getUTCDay() + 7) % 7) * 864e5);
   const end = new Date(start.getTime() + ((value.length_days ?? 8) - 1) * 864e5);
   const iso = (x: Date) => x.toISOString().slice(0, 10);
-  return { start: iso(start), end: iso(end), month: value.month, flexible: true };
+  return {
+    start: iso(start),
+    end: iso(end),
+    month: value.month,
+    ...(value.part ? { part: value.part } : {}),
+    flexible: true,
+  };
 }
 
 /** Runs data-defined derivations and silent defaults until nothing changes. */

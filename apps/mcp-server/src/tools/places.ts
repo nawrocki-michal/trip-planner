@@ -167,7 +167,12 @@ export function registerPlaceTools(server: McpServer, env: ToolEnv): void {
                 .min(2)
                 .max(80)
                 .describe('Place name as written, e.g. "Pastéis de Belém".'),
-              hint: z.string().trim().max(80).optional().describe('City or area, e.g. "Lisbon".'),
+              hint: z
+                .string()
+                .trim()
+                .max(80)
+                .optional()
+                .describe('City or area only, e.g. "Almada". Not a description of the place.'),
             }),
           )
           .min(1)

@@ -7,7 +7,7 @@ import { fail, isResult, loadTrip, ok, type ToolEnv, TripId, withNextStep } from
 import { checkTrip } from './planning.ts';
 
 const EXPORT_STEP =
-  "Give the user a short summary. The full plan is in structured content. Before acting on it, confirm the items in `assumptions` with the user. Never act on a `next_actions` item with `requires_approval: true` without the user's explicit yes.";
+  "Give the user a short summary. The full plan is the JSON in this result (second text block, also structured content). Before acting on it, confirm the items in `assumptions` with the user. Never act on a `next_actions` item with `requires_approval: true` without the user's explicit yes.";
 
 export function registerExportTools(server: McpServer, env: ToolEnv): void {
   const origin = env.config.APP_ORIGIN.replace(/\/$/, '');
@@ -65,13 +65,17 @@ export function registerExportTools(server: McpServer, env: ToolEnv): void {
       const text = [
         `${plan.trip.title} – ${formatDateRange(plan.trip.dates.start, plan.trip.dates.end)}, ${plan.days.length} days (status: ${plan.status}${plan.url ? `, ${plan.url}` : ''}).`,
         `Assumptions to confirm: ${plan.assumptions.length}. Next actions: ${plan.next_actions.length}, of which ${approval} require the user's approval.`,
-        'The full plan (TripPlan, plan_version 1) is in structured content.',
+        'The full plan (TripPlan, plan_version 1) follows as JSON in the next text block.',
       ].join('\n');
       const step =
         trip.brief.output === 'plan' && !published
           ? `${EXPORT_STEP} If the user asks for the trip app, call preview_app (trip_id: ${trip_id}).`
           : EXPORT_STEP;
-      return ok(...withNextStep(text, plan, step));
+      // Hosts that hand the model only the text (no structuredContent) still get the data, as the
+      // MCP spec recommends for tools with an outputSchema.
+      const result = ok(...withNextStep(text, plan, step));
+      result.content.push({ type: 'text', text: JSON.stringify(plan) });
+      return result;
     },
   );
 }

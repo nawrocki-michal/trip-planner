@@ -80,6 +80,9 @@ describe('plan only (output: "plan"): from the interview to export_plan without 
     expect(parsed.next_actions.some((a) => a.requires_approval)).toBe(true);
     expect(next_step).toContain('requires_approval: true');
     expect(next_step).toContain('preview_app');
+    // Hosts that pass the model only text (no structuredContent) still get the whole plan.
+    const json = exp.text.slice(exp.text.indexOf('\n{"plan_version"') + 1);
+    expect(TripPlan.parse(JSON.parse(json))).toEqual(parsed);
     expect(exp.text).toContain('require the user');
 
     // No app was built: preview_app never called, nothing published.
