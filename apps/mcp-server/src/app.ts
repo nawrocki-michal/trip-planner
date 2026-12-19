@@ -10,6 +10,7 @@ import type { Express, Request, Response } from 'express';
 import { z } from 'zod';
 import { createVerifier, protectedResourceMetadata, userFrom } from './auth.ts';
 import type { Deps, ToolEnv } from './tools/common.ts';
+import { registerExportTools } from './tools/export.ts';
 import { registerOnboardingTools } from './tools/onboarding.ts';
 import { registerPlaceTools } from './tools/places.ts';
 import { registerPlanningTools } from './tools/planning.ts';
@@ -25,6 +26,8 @@ const INSTRUCTIONS = [
   'Start: the user writes "Plan with Trip Planner" → call start_trip at once. The interview happens in the Trip Planner form',
   '(the widget saves every round itself); do not ask its questions in chat. Then: "Generate plan" → get_planning_context →',
   'research facts (with sources) → save_itinerary → save_module for each missing module → preview_app → publish_app.',
+  'When only the data is needed (no app, e.g. an agent in Slack), start with output: "plan"; the flow then ends in export_plan,',
+  "which returns the plan as JSON with assumptions to confirm and next actions that need the user's approval.",
   'Talk to the user in English, briefly. You write the content (in English); never write HTML or code, never show JSON.',
 ].join(' ');
 
@@ -68,6 +71,7 @@ export function buildServer(deps: Deps, env: ToolEnv): McpServer {
   registerOnboardingTools(server, env);
   registerPlanningTools(server, env);
   registerPublishTools(server, env);
+  registerExportTools(server, env);
   registerPlaceTools(server, env);
   return server;
 }

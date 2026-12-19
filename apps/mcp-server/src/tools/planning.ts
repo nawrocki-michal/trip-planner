@@ -106,15 +106,22 @@ export function missingModules(trip: Trip, draft: Draft): string[] {
   return activeModules(trip.brief).filter((m) => !SERVER_BUILT.has(m) && !saved.has(m));
 }
 
+/** Plan-only trips (start_trip output: "plan") end in export_plan instead of the app. */
+export const planOnly = (trip: Pick<Trip, 'brief'>) => trip.brief.output === 'plan';
+
+/** The tool that ends the planning: the app preview or, for plan-only trips, the export. */
+const finish = (trip: Trip) => (planOnly(trip) ? 'export_plan' : 'preview_app');
+
 /** The next step while writing the plan: days, then each missing module, then the preview. */
 function planningStep(trip: Trip, draft: Draft, problems: ValidationProblem[]): string {
   if (!draft.days?.length) return `Save the day plan with save_itinerary (trip_id: ${trip.id}).`;
   const missing = missingModules(trip, draft);
+  const noTab = planOnly(trip) ? ' No `tab` texts: this trip has no app.' : '';
   if (missing.length)
-    return `Save the next module with save_module: ${missing.join(', ')} (each in a separate call). Tell the user only briefly what you are working on.`;
+    return `Save the next module with save_module: ${missing.join(', ')} (each in a separate call).${noTab} Tell the user only briefly what you are working on.`;
   if (problems.length)
-    return 'Fix the problems listed above (save_itinerary, update_day or save_module), then preview_app.';
-  return `Everything is saved. Call preview_app (trip_id: ${trip.id}).`;
+    return `Fix the problems listed above (save_itinerary, update_day or save_module), then ${finish(trip)}.`;
+  return `Everything is saved. Call ${finish(trip)} (trip_id: ${trip.id}).`;
 }
 
 /** Saves a draft change only if it does not introduce problems in the part being saved. */
@@ -221,6 +228,7 @@ export function registerPlanningTools(server: McpServer, env: ToolEnv): void {
           return { type: id, guidance: def.guidance, schema: compact(def.contentSchema) };
         });
         const variants = fieldValue(brief, 'style.variants') ?? 3;
+        const plan = planOnly(trip);
         const rules = [
           'Write in English, briefly and to the point, like a guide from a friend.',
           variants === 3
@@ -232,6 +240,12 @@ export function registerPlanningTools(server: McpServer, env: ToolEnv): void {
           'Refer to confirmed places by place_id; the app adds "Directions" and a link to the video.',
           'Chips: run colours (blue/red/black), info (distance, loop name), ok.',
           'Destination traps are already on the list (checklist module) – do not repeat them, only add your own items.',
+          'Prices (offers, tickets): the text for people in `price` (or `estimate`), and the same price as numbers in `amount`, `currency` (ISO 4217) and `unit` (person, night, trip, item) for agents. Leave the numbers out when there is no single figure.',
+          ...(plan
+            ? [
+                'This trip is plan only (no app): skip theme, meta and tab texts; the result is read with export_plan.',
+              ]
+            : []),
         ];
 
         const text = [
@@ -242,12 +256,16 @@ export function registerPlanningTools(server: McpServer, env: ToolEnv): void {
             ? `Confirmed places (${places.length}) in clusters: ${clusters.map((c) => `${c.area}: ${c.places.map((p) => `${p.name} [${p.id}]`).join(', ')}`).join(' | ')}`
             : 'No confirmed places from inspirations.',
           `Active modules: ${modules.map((m) => m.type).join(', ')}.`,
-          `Suggested theme: ${JSON.stringify(suggestTheme(brief))}. Suggested meta: ${JSON.stringify({ title: meta.title, subtitle: meta.subtitle })}.`,
+          plan
+            ? 'Output: plan only (no app) – the plan ends in export_plan.'
+            : `Suggested theme: ${JSON.stringify(suggestTheme(brief))}. Suggested meta: ${JSON.stringify({ title: meta.title, subtitle: meta.subtitle })}.`,
           '',
           'Rules:',
           ...rules.map((r) => `- ${r}`),
           '',
-          'Next: save_itinerary (days + sources + meta + theme), then save_module for each active module (except the checklist with traps, which is built automatically – you may add to it), then preview_app.',
+          plan
+            ? 'Next: save_itinerary (days + sources), then save_module for each active module (except the checklist with traps, which is built automatically – you may add to it), then export_plan.'
+            : 'Next: save_itinerary (days + sources + meta + theme), then save_module for each active module (except the checklist with traps, which is built automatically – you may add to it), then preview_app.',
           '',
           `Day schema (Day): ${JSON.stringify(compact(Day))}`,
           `Module schemas: ${JSON.stringify(Object.fromEntries(modules.map((m) => [m.type, m.schema])))}`,
@@ -260,7 +278,7 @@ export function registerPlanningTools(server: McpServer, env: ToolEnv): void {
             {
               trip_id,
               meta,
-              theme: suggestTheme(brief),
+              ...(plan ? { output: 'plan' } : { theme: suggestTheme(brief) }),
               days,
               clusters,
               traps: trapChecklist(traps).items,
@@ -269,7 +287,7 @@ export function registerPlanningTools(server: McpServer, env: ToolEnv): void {
               day_schema: compact(Day),
               rules,
             },
-            `Tell the user in one sentence that you are preparing the plan. Check facts (opening hours, prices, rules) on the web with sources, then save_itinerary with all ${days.length} days, then save_module for: ${toWrite.join(', ')}, then preview_app. Do not show JSON to the user.`,
+            `Tell the user in one sentence that you are preparing the plan. Check facts (opening hours, prices, rules) on the web with sources, then save_itinerary with all ${days.length} days${plan ? ' (no theme or meta)' : ''}, then save_module for: ${toWrite.join(', ')}${plan ? ' (no tab texts)' : ''}, then ${plan ? 'export_plan' : 'preview_app'}. Do not show JSON to the user.`,
           ),
         );
       });
@@ -342,7 +360,7 @@ export function registerPlanningTools(server: McpServer, env: ToolEnv): void {
           draft,
           (p) =>
             p.startsWith('days') || p.startsWith('meta') || p.startsWith('theme') || p.startsWith('sources'),
-          `Plan saved: ${parsedDays.data!.length} days, ${variants} variants. Next: save_module for the active modules, then preview_app.`,
+          `Plan saved: ${parsedDays.data!.length} days, ${variants} variants. Next: save_module for the active modules, then ${finish(trip)}.`,
         );
       });
     },
@@ -403,7 +421,7 @@ export function registerPlanningTools(server: McpServer, env: ToolEnv): void {
     {
       title: 'Save an app module',
       description:
-        'Saves the content of one app module (tab section), e.g. food, phrases, info_cards, route, tickets, checklist. `module` follows the module schema from get_planning_context and has an `id` (unique, e.g. "food") and `type`. Saving with an existing id replaces it. Trap items are added to the checklist automatically. Optional `tab` sets the texts of the tab that shows this module.',
+        'Saves the content of one app module (tab section), e.g. food, phrases, info_cards, route, tickets, checklist. `module` follows the module schema from get_planning_context and has an `id` (unique, e.g. "food") and `type`. Saving with an existing id replaces it. Trap items are added to the checklist automatically. Prices in offers and tickets: the text in `price` (or `estimate`) for people and, when there is one figure, the same price as numbers in `amount` + `currency` (ISO 4217) + `unit` for agents – fill both. Optional `tab` sets the texts of the tab that shows this module (trip app only; leave it out for plan-only trips).',
       inputSchema: z.object({
         trip_id: TripId,
         module: z.unknown().describe('Module content with id and type.'),
@@ -452,7 +470,7 @@ export function registerPlanningTools(server: McpServer, env: ToolEnv): void {
           trip,
           draft,
           (p) => p.startsWith('modules') || p.startsWith('tabs') || p.startsWith('sources'),
-          `Module ${mod.type} (${mod.id}) saved.${missing.length ? ` Still missing: ${missing.join(', ')}.` : ' All active modules have content – time for preview_app.'}`,
+          `Module ${mod.type} (${mod.id}) saved.${missing.length ? ` Still missing: ${missing.join(', ')}.` : ` All active modules have content – time for ${finish(trip)}.`}`,
         );
       });
     },

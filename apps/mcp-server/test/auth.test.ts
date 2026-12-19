@@ -51,6 +51,7 @@ describe('OAuth resource server (Claude requirements)', () => {
       [
         'add_inspiration',
         'confirm_places',
+        'export_plan',
         'get_next_questions',
         'get_planning_context',
         'list_places',

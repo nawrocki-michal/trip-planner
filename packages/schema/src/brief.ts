@@ -222,6 +222,11 @@ export const Brief = z.object({
   locale: z.enum(['en']).default('en'),
   description: z.string().max(4000).default(''),
   fields: z.record(z.string(), BriefField),
+  /**
+   * What the planning ends in: the trip app (default) or only the plan as data (export_plan),
+   * e.g. for an agent in Slack. Missing in older briefs = "app".
+   */
+  output: z.enum(['app', 'plan']).optional(),
   /** Question ids already put to the user, in order. */
   asked: z.array(z.string()).default([]),
   /** Brief accepted by the user ("Generate plan"); assumed/inferred fields count as accepted. */

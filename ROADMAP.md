@@ -155,6 +155,20 @@ Rozmiary: **S** – kilka dni, **M** – ok. tydzień, **L** – 2+ tygodnie (pr
 - [x] Metryki: wszystkie etapy lejka, odbiorcy liczeni bez dublowania dni (najbardziej ruchliwy dzień), sól analityki rotowana HMAC-iem, beacon tylko dla istniejących podróży. Limit zapytań beaconu – reguła rate limiting w Cloudflare przy wdrożeniu.
 - [x] Drobne: timeout service workera (4 s, potem kopia offline), miniatury bez przekierowań i z limitem rozmiaru, nawiasy w linkach RichText, blokada zapisów planu przed `ready`, przemapowanie źródeł w skopiowanych punktach listy, podpowiedź przy wielokrotnie pomijanym pytaniu.
 
+## Plan jako dane: `export_plan` i tryb bez aplikacji (2026-12-18)
+
+**Cel:** plan do przekazania innemu agentowi (np. szukanie lotów i pilnowanie budżetu) bez czytania HTML.
+
+- [x] Schemat `TripPlan` + `Money` w `packages/schema` (`plan_version: 1`), JSON Schema w `docs/plan.schema.json` z testem aktualności.
+- [x] Opcjonalne `amount`/`currency`/`unit` w `offers` i `tickets` (zgodne wstecz), opis `save_module` i zasady w `get_planning_context`.
+- [x] Projekcja brief + dokument → `TripPlan` (`apps/mcp-server/src/plan.ts`) z `assumptions` i deterministycznymi `next_actions` (`requires_approval`).
+- [x] Narzędzie `export_plan` (tylko odczyt, właściciel, `outputSchema`, NEXT STEP dla agenta).
+- [x] Tryb `start_trip({ output: "plan" })`: od wywiadu do eksportu bez budowania aplikacji.
+- [x] Testy: projekcja na 6 fixture'ach, ceny, założenia, akcje, pełna ścieżka MCP w trybie `plan`, cudza podróż.
+- [ ] Test z agentem zewnętrznym (agent w Slacku, przez własny serwer MCP) – ludzie.
+
+**Status:** 🟢 Kod i testy gotowe; czeka na test z zewnętrznym agentem.
+
 ---
 
 ## ── granica MVP ──

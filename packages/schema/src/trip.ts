@@ -170,6 +170,11 @@ export function checkTripReferences(doc: Base, ctx: z.RefinementCtx): void {
       checkSources(it.source_ids, [...path, i]);
     });
 
+  const checkAmount = (x: { amount?: number; currency?: string }, path: (string | number)[]) => {
+    if (x.amount !== undefined && !x.currency)
+      issue([...path, 'currency'], 'An amount needs its currency (ISO 4217, e.g. "PLN")');
+  };
+
   let prev = '';
   doc.days.forEach((d, di) => {
     const p = ['days', di];
@@ -226,6 +231,15 @@ export function checkTripReferences(doc: Base, ctx: z.RefinementCtx): void {
       case 'tickets':
         m.items.forEach((x, i) => {
           checkSources(x.source_ids, [...p, 'items', i]);
+          checkAmount(x, [...p, 'items', i]);
+        });
+        break;
+      case 'offers':
+        if (m.budget) checkAmount(m.budget, [...p, 'budget']);
+        m.sections.forEach((sec, si) => {
+          sec.items.forEach((x, i) => {
+            checkAmount(x, [...p, 'sections', si, 'items', i]);
+          });
         });
         break;
       case 'sources':

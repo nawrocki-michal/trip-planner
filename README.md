@@ -49,6 +49,17 @@ You: "Plan with Trip Planner"
 
 The server leads the conversation (every tool result ends with exactly one _NEXT STEP_ for the model), validates everything Claude writes against a schema and renders the app itself – the model never writes HTML or code.
 
+## Use the plan as data
+
+Not every conversation needs an app. `export_plan` returns the whole trip as validated JSON (schema: [`docs/plan.schema.json`](docs/plan.schema.json)): dates, party, budget, days with A/B/C options, flight, stay and activity ideas with prices as numbers, tickets, the checklist and sources.
+
+Two parts are written for the next agent, not for a person:
+
+- **`assumptions`**: what the planner assumed instead of hearing it from the user, so another agent knows what to confirm first.
+- **`next_actions`**: what is left to do, each marked `requires_approval` when it costs money or needs personal data.
+
+Start a trip with `output: "plan"` to skip the app entirely, for example when an AI employee in Slack plans a team offsite and then books it with the team's approval.
+
 ## Designing the agent's harness
 
 The interesting part is not the model, it's everything around it:

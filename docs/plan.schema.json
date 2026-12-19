@@ -1,0 +1,878 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "plan_version": {
+      "type": "number",
+      "const": 1
+    },
+    "trip_id": {
+      "type": "string"
+    },
+    "status": {
+      "type": "string",
+      "enum": ["draft", "previewed", "published"]
+    },
+    "version": {
+      "anyOf": [
+        {
+          "type": "integer",
+          "minimum": -9007199254740991,
+          "maximum": 9007199254740991
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "url": {
+      "type": ["string", "null"]
+    },
+    "generated_at": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+    },
+    "trip": {
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string"
+        },
+        "destination": {
+          "type": "object",
+          "properties": {
+            "name": {
+              "type": "string"
+            },
+            "countries": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "required": ["name", "countries"],
+          "additionalProperties": false
+        },
+        "dates": {
+          "type": "object",
+          "properties": {
+            "start": {
+              "type": "string",
+              "format": "date",
+              "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$",
+              "examples": ["2027-02-14"]
+            },
+            "end": {
+              "type": "string",
+              "format": "date",
+              "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$",
+              "examples": ["2027-02-14"]
+            }
+          },
+          "required": ["start", "end"],
+          "additionalProperties": false
+        },
+        "timezone": {
+          "type": ["string", "null"]
+        },
+        "origin": {
+          "type": ["string", "null"]
+        },
+        "travel_mode": {
+          "anyOf": [
+            {
+              "type": "string",
+              "enum": ["plane", "car", "train", "bus", "local"]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "trip_types": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": ["ski", "city", "beach", "road", "nature", "food", "event"]
+          }
+        },
+        "party": {
+          "type": "object",
+          "properties": {
+            "adults": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "minimum": -9007199254740991,
+                  "maximum": 9007199254740991
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "children_ages": {
+              "type": "array",
+              "items": {
+                "type": "integer",
+                "minimum": -9007199254740991,
+                "maximum": 9007199254740991
+              }
+            },
+            "label": {
+              "type": ["string", "null"]
+            }
+          },
+          "required": ["adults", "children_ages", "label"],
+          "additionalProperties": false
+        },
+        "diets": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "who": {
+                "type": ["string", "null"]
+              },
+              "diet": {
+                "type": "string"
+              },
+              "note": {
+                "type": ["string", "null"]
+              }
+            },
+            "required": ["who", "diet", "note"],
+            "additionalProperties": false
+          }
+        },
+        "budget": {
+          "anyOf": [
+            {
+              "type": "object",
+              "properties": {
+                "level": {
+                  "type": "string",
+                  "enum": ["low", "medium", "high"]
+                },
+                "amount": {
+                  "type": ["number", "null"]
+                },
+                "currency": {
+                  "type": ["string", "null"]
+                },
+                "per": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "enum": ["trip", "day", "person"]
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                }
+              },
+              "required": ["level", "amount", "currency", "per"],
+              "additionalProperties": false
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "title",
+        "destination",
+        "dates",
+        "timezone",
+        "origin",
+        "travel_mode",
+        "trip_types",
+        "party",
+        "diets",
+        "budget"
+      ],
+      "additionalProperties": false
+    },
+    "days": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "date": {
+            "type": "string",
+            "format": "date",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$",
+            "examples": ["2027-02-14"]
+          },
+          "kind": {
+            "type": "string",
+            "enum": ["travel", "base", "move"]
+          },
+          "area": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "summary": {
+            "type": "string"
+          },
+          "warning": {
+            "type": ["string", "null"]
+          },
+          "fixed": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "time": {
+                  "type": ["string", "null"]
+                },
+                "text": {
+                  "type": "string"
+                },
+                "place_id": {
+                  "type": ["string", "null"]
+                },
+                "source_ids": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "description": "Ids of entries in `sources`."
+                }
+              },
+              "required": ["time", "text", "place_id", "source_ids"],
+              "additionalProperties": false
+            }
+          },
+          "variants": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "key": {
+                  "type": "string",
+                  "enum": ["A", "B", "C"]
+                },
+                "name": {
+                  "type": "string"
+                },
+                "subtitle": {
+                  "type": "string"
+                },
+                "summary": {
+                  "type": "string"
+                },
+                "items": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "time": {
+                        "type": ["string", "null"]
+                      },
+                      "text": {
+                        "type": "string"
+                      },
+                      "place_id": {
+                        "type": ["string", "null"]
+                      },
+                      "source_ids": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        },
+                        "description": "Ids of entries in `sources`."
+                      }
+                    },
+                    "required": ["time", "text", "place_id", "source_ids"],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "required": ["key", "name", "subtitle", "summary", "items"],
+              "additionalProperties": false
+            }
+          },
+          "after": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "time": {
+                  "type": ["string", "null"]
+                },
+                "text": {
+                  "type": "string"
+                },
+                "place_id": {
+                  "type": ["string", "null"]
+                },
+                "source_ids": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "description": "Ids of entries in `sources`."
+                }
+              },
+              "required": ["time", "text", "place_id", "source_ids"],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": ["date", "kind", "area", "title", "summary", "warning", "fixed", "variants", "after"],
+        "additionalProperties": false
+      }
+    },
+    "logistics": {
+      "type": "object",
+      "properties": {
+        "budget_estimate": {
+          "anyOf": [
+            {
+              "type": "object",
+              "properties": {
+                "display": {
+                  "type": "string"
+                },
+                "amount": {
+                  "type": ["number", "null"]
+                },
+                "currency": {
+                  "type": ["string", "null"]
+                },
+                "unit": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "enum": ["person", "night", "trip", "item"]
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                }
+              },
+              "required": ["display", "amount", "currency", "unit"],
+              "additionalProperties": false,
+              "description": "A price: `display` for people, `amount` + `currency` for agents (null when not given)."
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "stays": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "name": {
+                "type": "string"
+              },
+              "area": {
+                "type": ["string", "null"]
+              },
+              "url": {
+                "type": ["string", "null"]
+              },
+              "price": {
+                "anyOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "display": {
+                        "type": "string"
+                      },
+                      "amount": {
+                        "type": ["number", "null"]
+                      },
+                      "currency": {
+                        "type": ["string", "null"]
+                      },
+                      "unit": {
+                        "anyOf": [
+                          {
+                            "type": "string",
+                            "enum": ["person", "night", "trip", "item"]
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      }
+                    },
+                    "required": ["display", "amount", "currency", "unit"],
+                    "additionalProperties": false,
+                    "description": "A price: `display` for people, `amount` + `currency` for agents (null when not given)."
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "note": {
+                "type": ["string", "null"]
+              },
+              "source_ids": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "description": "Ids of entries in `sources`."
+              }
+            },
+            "required": ["id", "name", "area", "url", "price", "note", "source_ids"],
+            "additionalProperties": false
+          }
+        },
+        "flights": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "name": {
+                "type": "string"
+              },
+              "area": {
+                "type": ["string", "null"]
+              },
+              "url": {
+                "type": ["string", "null"]
+              },
+              "price": {
+                "anyOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "display": {
+                        "type": "string"
+                      },
+                      "amount": {
+                        "type": ["number", "null"]
+                      },
+                      "currency": {
+                        "type": ["string", "null"]
+                      },
+                      "unit": {
+                        "anyOf": [
+                          {
+                            "type": "string",
+                            "enum": ["person", "night", "trip", "item"]
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      }
+                    },
+                    "required": ["display", "amount", "currency", "unit"],
+                    "additionalProperties": false,
+                    "description": "A price: `display` for people, `amount` + `currency` for agents (null when not given)."
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "note": {
+                "type": ["string", "null"]
+              },
+              "source_ids": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "description": "Ids of entries in `sources`."
+              }
+            },
+            "required": ["id", "name", "area", "url", "price", "note", "source_ids"],
+            "additionalProperties": false
+          }
+        },
+        "activities": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "name": {
+                "type": "string"
+              },
+              "area": {
+                "type": ["string", "null"]
+              },
+              "url": {
+                "type": ["string", "null"]
+              },
+              "price": {
+                "anyOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "display": {
+                        "type": "string"
+                      },
+                      "amount": {
+                        "type": ["number", "null"]
+                      },
+                      "currency": {
+                        "type": ["string", "null"]
+                      },
+                      "unit": {
+                        "anyOf": [
+                          {
+                            "type": "string",
+                            "enum": ["person", "night", "trip", "item"]
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      }
+                    },
+                    "required": ["display", "amount", "currency", "unit"],
+                    "additionalProperties": false,
+                    "description": "A price: `display` for people, `amount` + `currency` for agents (null when not given)."
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "note": {
+                "type": ["string", "null"]
+              },
+              "source_ids": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "description": "Ids of entries in `sources`."
+              }
+            },
+            "required": ["id", "name", "area", "url", "price", "note", "source_ids"],
+            "additionalProperties": false
+          }
+        },
+        "tickets": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "title": {
+                "type": "string"
+              },
+              "status": {
+                "type": "string",
+                "enum": ["to_book", "booked"]
+              },
+              "date": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "format": "date",
+                    "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$",
+                    "examples": ["2027-02-14"]
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "time": {
+                "type": ["string", "null"]
+              },
+              "book_by": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "format": "date",
+                    "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$",
+                    "examples": ["2027-02-14"]
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "url": {
+                "type": ["string", "null"]
+              },
+              "price": {
+                "anyOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "display": {
+                        "type": "string"
+                      },
+                      "amount": {
+                        "type": ["number", "null"]
+                      },
+                      "currency": {
+                        "type": ["string", "null"]
+                      },
+                      "unit": {
+                        "anyOf": [
+                          {
+                            "type": "string",
+                            "enum": ["person", "night", "trip", "item"]
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      }
+                    },
+                    "required": ["display", "amount", "currency", "unit"],
+                    "additionalProperties": false,
+                    "description": "A price: `display` for people, `amount` + `currency` for agents (null when not given)."
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "note": {
+                "type": ["string", "null"]
+              },
+              "source_ids": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "description": "Ids of entries in `sources`."
+              }
+            },
+            "required": [
+              "id",
+              "title",
+              "status",
+              "date",
+              "time",
+              "book_by",
+              "url",
+              "price",
+              "note",
+              "source_ids"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": ["budget_estimate", "stays", "flights", "activities", "tickets"],
+      "additionalProperties": false
+    },
+    "checklist": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "note": {
+            "type": ["string", "null"]
+          },
+          "rule_id": {
+            "type": ["string", "null"]
+          },
+          "source_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Ids of entries in `sources`."
+          }
+        },
+        "required": ["id", "title", "note", "rule_id", "source_ids"],
+        "additionalProperties": false
+      }
+    },
+    "places": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "lat": {
+            "type": "number"
+          },
+          "lng": {
+            "type": "number"
+          },
+          "category": {
+            "type": "string",
+            "enum": [
+              "food",
+              "cafe",
+              "bar",
+              "viewpoint",
+              "museum",
+              "sight",
+              "nature",
+              "beach",
+              "ski",
+              "shop",
+              "stay",
+              "transport",
+              "activity",
+              "other"
+            ]
+          },
+          "address": {
+            "type": ["string", "null"]
+          }
+        },
+        "required": ["id", "name", "lat", "lng", "category", "address"],
+        "additionalProperties": false
+      }
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string"
+          },
+          "accessed": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date",
+                "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$",
+                "examples": ["2027-02-14"]
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": ["id", "title", "url", "accessed"],
+        "additionalProperties": false
+      }
+    },
+    "assumptions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "field": {
+            "type": "string"
+          },
+          "value": {},
+          "status": {
+            "type": "string",
+            "enum": ["assumed", "inferred"]
+          },
+          "source": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": ["user", "model", "default", "rule", "inspiration", "booking", "server"]
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": ["field", "value", "status", "source"],
+        "additionalProperties": false
+      }
+    },
+    "next_actions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "kind": {
+            "type": "string",
+            "enum": ["confirm", "book", "arrange", "check_price"]
+          },
+          "title": {
+            "type": "string"
+          },
+          "due_by": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date",
+                "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$",
+                "examples": ["2027-02-14"]
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "requires_approval": {
+            "type": "boolean"
+          },
+          "refs": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": ["id", "kind", "title", "due_by", "requires_approval", "refs"],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "plan_version",
+    "trip_id",
+    "status",
+    "version",
+    "url",
+    "generated_at",
+    "trip",
+    "days",
+    "logistics",
+    "checklist",
+    "places",
+    "sources",
+    "assumptions",
+    "next_actions"
+  ],
+  "additionalProperties": false
+}

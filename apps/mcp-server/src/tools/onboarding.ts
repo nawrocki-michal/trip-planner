@@ -213,6 +213,12 @@ export function registerOnboardingTools(server: McpServer, env: ToolEnv): void {
       inputSchema: z.object({
         description: z.string().min(1).max(4000).describe("The user's own words about the trip."),
         known: z.array(AnswerSchema).max(30).default([]).describe('Fields the user already gave you.'),
+        output: z
+          .enum(['app', 'plan'])
+          .default('app')
+          .describe(
+            '"app" (default): the plan ends in a trip app to share. "plan": only the plan as data (export_plan), no app – e.g. when you are an agent in a team chat or another agent acts on the plan.',
+          ),
       }),
       annotations: {
         readOnlyHint: false,
@@ -221,7 +227,7 @@ export function registerOnboardingTools(server: McpServer, env: ToolEnv): void {
         openWorldHint: false,
       },
     },
-    async ({ description, known }) => {
+    async ({ description, known, output }) => {
       const id = env.newId();
       await env.repo.ensureUser(env.user.id, env.user.email);
       const r = applyAnswers(
@@ -233,6 +239,7 @@ export function registerOnboardingTools(server: McpServer, env: ToolEnv): void {
         },
       );
       r.brief = await withDestination(env, r.brief);
+      if (output === 'plan') r.brief = { ...r.brief, output: 'plan' };
       const title = fieldValue(r.brief, 'destination')?.name ?? '';
       await env.repo.createTrip({ id, user_id: env.user.id, title, brief: r.brief });
       await env.repo.logTripEvent(id, 'started', env.now());
@@ -255,6 +262,7 @@ export function registerOnboardingTools(server: McpServer, env: ToolEnv): void {
             outline: outline(brief),
             problems: r.problems,
             ...(dates ? { assumed_dates: dates } : {}),
+            output,
           },
           interviewStep(id, brief, next, { dates: !!dates, problems: r.problems.length > 0 }),
         ),

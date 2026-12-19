@@ -33,3 +33,25 @@ test('inspiration links are normalised to https or refused', async () => {
   const bad = await call('add_inspiration', { trip_id, url: 'https://10.0.0.1/admin' });
   expect(bad.isError).toBe(true);
 });
+
+test('a failed lookup is reported as a retry, not as a place that was not found', async () => {
+  const broken = await startServer({
+    geocoder: {
+      provider: 'broken',
+      search: async () => {
+        throw new Error('write CONNECTION_ENDED localhost:5432');
+      },
+    },
+  });
+  try {
+    const { call } = await connect(broken.url);
+    const trip_id = (await call('start_trip', { description: 'Lizbona' })).data.trip_id as string;
+    const r = await call('propose_places', { trip_id, candidates: [{ name: 'Time Out Market' }] });
+    expect(r.data.not_found).toEqual([]);
+    expect(r.data.lookup_failed).toEqual(['Time Out Market']);
+    expect(r.text).toContain('Call propose_places again with exactly these candidates');
+    expect(r.text).not.toContain('more precise name');
+  } finally {
+    await broken.close();
+  }
+});
