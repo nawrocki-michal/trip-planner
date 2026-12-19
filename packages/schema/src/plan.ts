@@ -57,6 +57,8 @@ export const TripPlan = z.object({
   version: z.number().int().nullable(),
   /** Link to the trip app once published. */
   url: NStr,
+  /** Private preview of the trip app (not published, not the link to share); null if none yet. */
+  preview_url: NStr,
   generated_at: z.iso.datetime({ offset: true }),
 
   trip: z.object({

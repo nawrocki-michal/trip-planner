@@ -59,20 +59,26 @@ export function registerExportTools(server: McpServer, env: ToolEnv): void {
         status: published ? 'published' : trip.draft.previewed_at ? 'previewed' : 'draft',
         version: published ? trip.published_version : null,
         url: published ? `${origin}/t/${trip.slug}` : null,
+        preview_url: trip.draft.preview_slug ? `${origin}/t/${trip.draft.preview_slug}?a=1` : null,
         now: env.now(),
       });
       const approval = plan.next_actions.filter((a) => a.requires_approval).length;
       const text = [
         `${plan.trip.title} – ${formatDateRange(plan.trip.dates.start, plan.trip.dates.end)}, ${plan.days.length} days (status: ${plan.status}${plan.url ? `, ${plan.url}` : ''}).`,
         `Assumptions to confirm: ${plan.assumptions.length}. Next actions: ${plan.next_actions.length}, of which ${approval} require the user's approval.`,
+        ...(plan.preview_url && !published
+          ? [`Private app preview (not published, not the link to share): ${plan.preview_url}`]
+          : []),
         'The full plan (TripPlan, plan_version 1) follows as JSON in the next text block.',
       ].join('\n');
       // Plan-only trips get the data and a private app preview in one go: the agent posts the
       // summary, people open the link. Publishing stays a separate decision of the user.
       const step =
-        trip.brief.output === 'plan' && !published && !trip.draft.previewed_at
-          ? `Do not reply yet: call preview_app (trip_id: ${trip_id}) for a private preview of the trip app (nothing is published), then reply once with the summary and the preview link. ${EXPORT_STEP}`
-          : EXPORT_STEP;
+        trip.brief.output === 'plan' && !published && plan.preview_url
+          ? `${EXPORT_STEP} Include the private app preview link (${plan.preview_url}) in the same reply, so people can open the plan as an app; say it is a private preview, not published. Publish (publish_app) only when the user explicitly asks.`
+          : trip.brief.output === 'plan' && !published
+            ? `Do not reply yet: call preview_app (trip_id: ${trip_id}) for a private preview of the trip app (nothing is published), then reply once with the summary and the preview link. ${EXPORT_STEP}`
+            : EXPORT_STEP;
       // Hosts that hand the model only the text (no structuredContent) still get the data, as the
       // MCP spec recommends for tools with an outputSchema.
       const result = ok(...withNextStep(text, plan, step));

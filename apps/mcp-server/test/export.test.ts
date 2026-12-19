@@ -64,14 +64,25 @@ describe('plan only (output: "plan"): from the interview to export_plan without 
       last = await step('save_module', { trip_id, module: mod });
     }
     expect(last.data.missing_modules).toEqual([]);
+    // The server builds the private preview itself once the plan is complete: the agent cannot skip it.
+    const previewUrl = last.data.preview_url as string;
+    expect(previewUrl).toEqual(expect.stringContaining('/t/preview-'));
     expect(last.data.next_step).toContain(
-      `Before you reply to the user, call export_plan (trip_id: ${trip_id}) and then preview_app`,
+      `Before you reply to the user, call export_plan (trip_id: ${trip_id})`,
     );
+    expect(last.data.next_step).toContain(previewUrl);
 
     const exp = await step('export_plan', { trip_id });
     const { next_step, ...plan } = exp.data;
     const parsed = TripPlan.parse(plan);
-    expect(parsed).toMatchObject({ plan_version: 1, trip_id, status: 'draft', version: null, url: null });
+    expect(parsed).toMatchObject({
+      plan_version: 1,
+      trip_id,
+      status: 'previewed',
+      version: null,
+      url: null,
+      preview_url: previewUrl,
+    });
     expect(parsed.days).toHaveLength(fx.days.length);
     expect(parsed.trip.destination).toEqual({ name: 'Maldives', countries: ['MV'] });
     // "Not sure" answers are assumptions the next agent must confirm.
@@ -80,17 +91,16 @@ describe('plan only (output: "plan"): from the interview to export_plan without 
     expect(parsed.logistics.flights[0]!.price).toMatchObject({ amount: 3269, currency: 'PLN' });
     expect(parsed.next_actions.some((a) => a.requires_approval)).toBe(true);
     expect(next_step).toContain('requires_approval: true');
-    expect(next_step).toContain('preview_app');
+    expect(next_step).toContain(`Include the private app preview link (${previewUrl})`);
+    expect(exp.text).toContain(`Private app preview (not published, not the link to share): ${previewUrl}`);
     // Hosts that pass the model only text (no structuredContent) still get the whole plan.
     const json = exp.text.slice(exp.text.indexOf('\n{"plan_version"') + 1);
     expect(TripPlan.parse(JSON.parse(json))).toEqual(parsed);
     expect(exp.text).toContain('require the user');
 
-    expect(next_step).toMatch(/^Do not reply yet: call preview_app/);
-
-    // Data and a private app preview in one go; nothing is published.
+    // Data and a private app preview in one go; nothing is published. preview_app stays idempotent.
     const preview = await step('preview_app', { trip_id });
-    expect(preview.data.preview_url).toEqual(expect.stringContaining('/t/preview-'));
+    expect(preview.data.preview_url).toBe(previewUrl);
     expect(preview.data.next_step).toContain('summary from export_plan');
     expect(preview.data.next_step).toContain('only when the user explicitly asks');
     expect(calls).not.toContain('publish_app');
