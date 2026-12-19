@@ -133,6 +133,7 @@ describe('next_actions', () => {
     assumptions: [],
     checklist: [
       { id: 'vignette', title: 'Vignette', note: null, rule_id: 'at-vignette', source_ids: [] },
+      { id: 'diet-card', title: 'Diet card', note: null, rule_id: 'diet-cards', source_ids: [] },
       { id: 'own', title: 'Sunscreen', note: null, rule_id: null, source_ids: [] },
     ],
     logistics: {
@@ -175,9 +176,11 @@ describe('next_actions', () => {
       requires_approval: false,
       refs: ['flight-1'],
     });
-    // Only checklist items from trap rules: they cost money or need personal data.
+    // Only checklist items from trap rules; approval only where the rule data says it costs money
+    // or needs personal data (a vignette yes, a diet card no).
     expect(actions.filter((a) => a.kind === 'arrange')).toEqual([
       expect.objectContaining({ refs: ['vignette'], requires_approval: true }),
+      expect.objectContaining({ refs: ['diet-card'], requires_approval: false }),
     ]);
   });
 

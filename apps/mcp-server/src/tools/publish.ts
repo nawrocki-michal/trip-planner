@@ -58,7 +58,9 @@ export function registerPublishTools(server: McpServer, env: ToolEnv): void {
             },
             quality.errors.length
               ? 'First fix the errors from the report (save_itinerary, update_day or save_module), then preview_app again.'
-              : `Write one short sentence: the app preview and the "Publish" button are in the Trip Planner form above (preview link: ${url}). Do not publish on your own. If the user writes in chat to publish – publish_app (trip_id: ${trip_id}); if they want changes – update_day or save_module, then preview_app.`,
+              : trip.brief.output === 'plan'
+                ? `Reply once: the summary from export_plan (the days, the assumptions to confirm, what needs approval) and this private preview link: ${url} (not published; not the final link). Do not publish on your own: publish_app (trip_id: ${trip_id}) only when the user explicitly asks.`
+                : `Write one short sentence: the app preview and the "Publish" button are in the Trip Planner form above (preview link: ${url}). Do not publish on your own. If the user writes in chat to publish – publish_app (trip_id: ${trip_id}); if they want changes – update_day or save_module, then preview_app.`,
           ),
           { doc },
         );

@@ -14,6 +14,8 @@ export interface GeoResult {
   provider_id: string;
   /** ISO 3166-1 alpha-2, upper case, when the provider gives it. */
   country?: string;
+  /** Other names of the place (local, official, other languages), used only for matching. */
+  alt_names?: string[];
 }
 
 export interface GeoQuery {
@@ -41,9 +43,14 @@ const normalize = (s: string) =>
 /** 0–1: how well a result matches the requested name and area. */
 export function confidence(q: GeoQuery, r: GeoResult): number {
   const want = new Set(normalize(q.name));
-  const got = new Set(normalize(r.name));
-  const common = [...want].filter((w) => got.has(w)).length;
-  let score = want.size ? common / Math.max(want.size, Math.min(got.size, want.size + 2)) : 0;
+  // The provider may answer in English ("Flea Market") for a local name ("Feira da Ladra"):
+  // the best match among all its names counts.
+  const nameScore = (name: string) => {
+    const got = new Set(normalize(name));
+    const common = [...want].filter((w) => got.has(w)).length;
+    return want.size ? common / Math.max(want.size, Math.min(got.size, want.size + 2)) : 0;
+  };
+  let score = Math.max(nameScore(r.name), ...(r.alt_names ?? []).map(nameScore));
   if (q.near) {
     const km = haversineKm(q.near, r);
     if (km > 150) score *= 0.3;
@@ -125,6 +132,7 @@ export class NominatimGeocoder implements Geocoder {
     u.searchParams.set('limit', '3');
     u.searchParams.set('accept-language', 'en');
     u.searchParams.set('addressdetails', '1');
+    u.searchParams.set('namedetails', '1');
     if (near) {
       const d = 0.5;
       u.searchParams.set('viewbox', `${near.lng - d},${near.lat + d},${near.lng + d},${near.lat - d}`);
@@ -142,6 +150,7 @@ export class NominatimGeocoder implements Geocoder {
       category?: string;
       type?: string;
       address?: { country_code?: string };
+      namedetails?: Record<string, string>;
     }[];
     return rows.map((r) => ({
       name: r.name || r.display_name.split(',')[0]!,
@@ -152,6 +161,7 @@ export class NominatimGeocoder implements Geocoder {
       provider: this.provider,
       provider_id: `${r.osm_type}/${r.osm_id}`,
       ...(r.address?.country_code ? { country: r.address.country_code.toUpperCase() } : {}),
+      ...(r.namedetails ? { alt_names: [...new Set(Object.values(r.namedetails))].slice(0, 20) } : {}),
     }));
   }
 }

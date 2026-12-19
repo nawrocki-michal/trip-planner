@@ -62,6 +62,11 @@ export const RuleSchema = z
     when: ConditionSchema,
     /** Advice rules are common sense, not facts, and may go without sources. */
     advice: z.boolean().default(false),
+    /**
+     * Arranging it costs money or needs personal data (a purchase, an application, health data
+     * shared with a host): another agent acting on the plan must get the user's yes first.
+     */
+    approval: z.boolean().default(false),
     checklist: z.strictObject({ title: z.string().min(1).max(80), note: z.string().max(240).optional() }),
     sources: z.array(SourceSchema).default([]),
   })

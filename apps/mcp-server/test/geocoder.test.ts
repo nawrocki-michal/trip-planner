@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest';
-import { NominatimGeocoder } from '../src/geo/geocoder.ts';
+import { confidence, NominatimGeocoder } from '../src/geo/geocoder.ts';
 
 const row = (name: string) => ({
   osm_type: 'node',
@@ -50,4 +50,18 @@ test('falls back to name + hint, and skips the hint when the name already has it
   urls.length = 0;
   await geocoder.search({ name: 'Feira da Ladra', hint: 'Lisbon' });
   expect(urls.map((u) => u.searchParams.get('q'))).toEqual(['Feira da Ladra, Lisbon', 'Feira da Ladra']);
+});
+
+test('a local name matches a result the provider gave in English', () => {
+  const r = {
+    name: 'Flea Market',
+    alt_names: ['Feira da Ladra', 'Flea Market'],
+    lat: 38.715,
+    lng: -9.125,
+    category: 'shop' as const,
+    provider: 'nominatim',
+    provider_id: 'way/1',
+  };
+  expect(confidence({ name: 'Feira da Ladra', near: { lat: 38.72, lng: -9.14 } }, r)).toBe(1);
+  expect(confidence({ name: 'Feira da Ladra' }, { ...r, alt_names: [] })).toBe(0);
 });

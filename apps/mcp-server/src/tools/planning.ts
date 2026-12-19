@@ -122,7 +122,7 @@ function planningStep(trip: Trip, draft: Draft, problems: ValidationProblem[]): 
   if (problems.length)
     return `Fix the problems listed above (save_itinerary, update_day or save_module), then ${finish(trip)}.`;
   if (planOnly(trip))
-    return `Everything is saved. Before you reply to the user, call export_plan (trip_id: ${trip.id}): the plan is not finished until it is exported, and your summary (days, assumptions, what needs approval) must come from its result.`;
+    return `Everything is saved. Before you reply to the user, call export_plan (trip_id: ${trip.id}) and then preview_app (trip_id: ${trip.id}): the plan is not finished until it is exported, your summary (days, assumptions, what needs approval) must come from the export, and the private app preview goes with it.`;
   return `Everything is saved. Call ${finish(trip)} (trip_id: ${trip.id}).`;
 }
 
@@ -297,7 +297,7 @@ export function registerPlanningTools(server: McpServer, env: ToolEnv): void {
           ...rules.map((r) => `- ${r}`),
           '',
           plan
-            ? 'Next: save_itinerary (days + sources), then save_module for each active module (except the checklist with traps, which is built automatically – you may add to it), then export_plan.'
+            ? 'Next: save_itinerary (days + sources), then save_module for each active module (except the checklist with traps, which is built automatically – you may add to it), then export_plan and preview_app.'
             : 'Next: save_itinerary (days + sources + meta + theme), then save_module for each active module (except the checklist with traps, which is built automatically – you may add to it), then preview_app.',
           '',
           `Day schema (Day): ${JSON.stringify(compact(Day))}`,
@@ -320,7 +320,7 @@ export function registerPlanningTools(server: McpServer, env: ToolEnv): void {
               day_schema: compact(Day),
               rules,
             },
-            `Tell the user in one sentence that you are preparing the plan. Check facts (opening hours, prices, rules) on the web with sources, then save_itinerary with all ${days.length} days${plan ? ' (no theme or meta)' : ''}, then save_module for: ${toWrite.join(', ')}${plan ? ' (no tab texts)' : ''}, then ${plan ? 'export_plan' : 'preview_app'}. Do not show JSON to the user.`,
+            `Tell the user in one sentence that you are preparing the plan. Check facts (opening hours, prices, rules) on the web with sources, then save_itinerary with all ${days.length} days${plan ? ' (no theme or meta)' : ''}, then save_module for: ${toWrite.join(', ')}${plan ? ' (no tab texts)' : ''}, then ${plan ? 'export_plan and preview_app' : 'preview_app'}. Do not show JSON to the user.`,
           ),
         );
       });

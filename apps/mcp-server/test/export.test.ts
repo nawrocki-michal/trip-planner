@@ -54,7 +54,6 @@ describe('plan only (output: "plan"): from the interview to export_plan without 
     expect(ctx.data.output).toBe('plan');
     expect(ctx.data.theme).toBeUndefined();
     expect(ctx.data.next_step).toContain('export_plan');
-    expect(ctx.data.next_step).not.toContain('preview_app');
 
     let last = await step('save_itinerary', { trip_id, days: fx.days, sources: fx.sources });
     const toWrite = last.data.missing_modules as string[];
@@ -66,7 +65,7 @@ describe('plan only (output: "plan"): from the interview to export_plan without 
     }
     expect(last.data.missing_modules).toEqual([]);
     expect(last.data.next_step).toContain(
-      `Before you reply to the user, call export_plan (trip_id: ${trip_id})`,
+      `Before you reply to the user, call export_plan (trip_id: ${trip_id}) and then preview_app`,
     );
 
     const exp = await step('export_plan', { trip_id });
@@ -87,10 +86,15 @@ describe('plan only (output: "plan"): from the interview to export_plan without 
     expect(TripPlan.parse(JSON.parse(json))).toEqual(parsed);
     expect(exp.text).toContain('require the user');
 
-    // No app was built: preview_app never called, nothing published.
-    expect(calls).not.toContain('preview_app');
-    expect((await srv.repo.getTrip('dev-user', trip_id))!.draft.preview_slug).toBeUndefined();
-    expect(srv.blobs.items.size).toBe(0);
+    expect(next_step).toMatch(/^Do not reply yet: call preview_app/);
+
+    // Data and a private app preview in one go; nothing is published.
+    const preview = await step('preview_app', { trip_id });
+    expect(preview.data.preview_url).toEqual(expect.stringContaining('/t/preview-'));
+    expect(preview.data.next_step).toContain('summary from export_plan');
+    expect(preview.data.next_step).toContain('only when the user explicitly asks');
+    expect(calls).not.toContain('publish_app');
+    expect((await srv.repo.getTrip('dev-user', trip_id))!.published_version).toBe(0);
 
     // The tool advertises its output schema to MCP clients.
     const { tools } = await client.listTools();

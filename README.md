@@ -58,7 +58,7 @@ Two parts are written for the next agent, not for a person:
 - **`assumptions`**: what the planner assumed instead of hearing it from the user, so another agent knows what to confirm first.
 - **`next_actions`**: what is left to do, each marked `requires_approval` when it costs money or needs personal data.
 
-Start a trip with `output: "plan"` to skip the app entirely, for example when an AI employee in Slack plans a team offsite and then books it with the team's approval.
+Start a trip with `output: "plan"` when an agent, not a person, drives the conversation, for example an AI employee in Slack planning a team offsite. The agent then gets the plan as data and a private preview of the trip app in one go: the summary goes to the channel, people open the link, and publishing stays a separate decision.
 
 ## Designing the agent's harness
 

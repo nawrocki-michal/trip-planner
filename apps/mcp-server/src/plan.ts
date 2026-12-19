@@ -165,13 +165,15 @@ export function nextActions(plan: Pick<TripPlan, 'assumptions' | 'logistics' | '
       requires_approval: true,
       refs: [t.id],
     });
+  const rules = new Map(data().rules.map((r) => [r.id, r]));
   for (const c of plan.checklist.filter((x) => x.rule_id))
     out.push({
       id: `arrange-${c.id}`,
       kind: 'arrange',
       title: c.title,
       due_by: null,
-      requires_approval: true,
+      // Only rules marked in the data: an adapter or a diet card costs nothing and needs no one's data.
+      requires_approval: rules.get(c.rule_id!)?.approval ?? true,
       refs: [c.id],
     });
   for (const o of [...plan.logistics.flights, ...plan.logistics.stays])

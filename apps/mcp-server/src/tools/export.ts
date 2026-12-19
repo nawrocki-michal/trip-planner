@@ -67,9 +67,11 @@ export function registerExportTools(server: McpServer, env: ToolEnv): void {
         `Assumptions to confirm: ${plan.assumptions.length}. Next actions: ${plan.next_actions.length}, of which ${approval} require the user's approval.`,
         'The full plan (TripPlan, plan_version 1) follows as JSON in the next text block.',
       ].join('\n');
+      // Plan-only trips get the data and a private app preview in one go: the agent posts the
+      // summary, people open the link. Publishing stays a separate decision of the user.
       const step =
-        trip.brief.output === 'plan' && !published
-          ? `${EXPORT_STEP} If the user asks for the trip app, call preview_app (trip_id: ${trip_id}).`
+        trip.brief.output === 'plan' && !published && !trip.draft.previewed_at
+          ? `Do not reply yet: call preview_app (trip_id: ${trip_id}) for a private preview of the trip app (nothing is published), then reply once with the summary and the preview link. ${EXPORT_STEP}`
           : EXPORT_STEP;
       // Hosts that hand the model only the text (no structuredContent) still get the data, as the
       // MCP spec recommends for tools with an outputSchema.
