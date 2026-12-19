@@ -3,6 +3,7 @@ export * from './common.ts';
 export * from './countries.ts';
 export * from './errors.ts';
 export * from './modules.ts';
+export * from './plan.ts';
 export * from './registry.ts';
 export * from './richtext.ts';
 export * from './theme.ts';

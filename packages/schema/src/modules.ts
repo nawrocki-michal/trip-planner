@@ -6,6 +6,31 @@ import { RichText } from './richtext.ts';
 
 const base = { id: Id, title: ShortText(40, 'Phrases').optional() };
 
+export const PRICE_UNITS = ['person', 'night', 'trip', 'item'] as const;
+
+/**
+ * Numbers next to a price text, for agents that act on the plan (export_plan). Optional:
+ * the text is for people, these are for computing a budget. `amount` needs `currency`.
+ */
+const PriceAmount = {
+  amount: z
+    .number()
+    .min(0)
+    .max(10_000_000)
+    .optional()
+    .describe('The price as a number, e.g. 900 for "from 900 PLN/night". Fill it together with the text.')
+    .meta({ examples: [900] }),
+  currency: z
+    .string()
+    .regex(/^[A-Z]{3}$/, 'ISO 4217 currency code, uppercase')
+    .optional()
+    .meta({ examples: ['PLN'] }),
+  unit: z
+    .enum(PRICE_UNITS)
+    .optional()
+    .describe('What the amount is for: per person, per night, for the whole trip or per item.'),
+};
+
 export const ChecklistModule = z.object({
   ...base,
   type: z.literal('checklist'),
@@ -123,6 +148,7 @@ export const TicketsModule = z.object({
         book_by: ISODate.optional(),
         url: HttpsUrl.optional(),
         price: z.string().trim().max(24).optional(),
+        ...PriceAmount,
         note: RichText.optional(),
         source_ids: SourceRefs,
       }),
@@ -142,6 +168,7 @@ export const OffersModule = z.object({
     .object({
       /** Estimated total per person, e.g. "≈ 9,500 PLN". */
       estimate: ShortText(24, '≈ 9,500 PLN'),
+      ...PriceAmount,
       /** The user's budget per person, e.g. "10,000 PLN". */
       limit: ShortText(24, '10,000 PLN').optional(),
       note: RichText.optional(),
@@ -158,6 +185,7 @@ export const OffersModule = z.object({
               name: ShortText(60, 'Fihalhohi Island Resort'),
               /** Price as shown, e.g. "from 900 PLN/night" or "≈ 3,200 PLN/person". */
               price: ShortText(24, 'from 900 PLN/night').optional(),
+              ...PriceAmount,
               area: ShortText(40, 'atol South Malé').optional(),
               url: HttpsUrl.optional(),
               note: RichText.optional(),

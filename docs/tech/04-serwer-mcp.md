@@ -13,12 +13,12 @@ Każde zwraca tekst; większość także `structuredContent`. „W” = widget (
 
 ### Onboarding (`tools/onboarding.ts`)
 
-| Narzędzie            | Wejście                                                        | Wynik                                                                                           | W            |
-| -------------------- | -------------------------------------------------------------- | ----------------------------------------------------------------------------------------------- | ------------ |
-| `start_trip`         | `description`, `known[]` (odpowiedzi wyciągnięte z wypowiedzi) | `trip_id`, pierwsze pytania z formatami pól, wskazówka „pierwszej wartości”                     | `questions`  |
-| `get_next_questions` | `trip_id`                                                      | etap, kompletność, ≤4 pytania, instrukcja                                                       | `questions`  |
-| `update_brief`       | `trip_id`, `answers[{ field, value?, status?, dont_know? }]`   | zapisane / błędy ze ścieżką i przykładem / kolejne pytania; szkic dni po podaniu dokładnych dat | `questions`  |
-| `show_brief`         | `trip_id`                                                      | pola ze statusami, wiersze do wyświetlenia, kompletność, moduły, zakładki, pułapki              | `brief_card` |
+| Narzędzie            | Wejście                                                                                              | Wynik                                                                                           | W            |
+| -------------------- | ---------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------- | ------------ |
+| `start_trip`         | `description`, `known[]` (odpowiedzi wyciągnięte z wypowiedzi), `output?` (`app` domyślnie / `plan`) | `trip_id`, pierwsze pytania z formatami pól, wskazówka „pierwszej wartości”                     | `questions`  |
+| `get_next_questions` | `trip_id`                                                                                            | etap, kompletność, ≤4 pytania, instrukcja                                                       | `questions`  |
+| `update_brief`       | `trip_id`, `answers[{ field, value?, status?, dont_know? }]`                                         | zapisane / błędy ze ścieżką i przykładem / kolejne pytania; szkic dni po podaniu dokładnych dat | `questions`  |
+| `show_brief`         | `trip_id`                                                                                            | pola ze statusami, wiersze do wyświetlenia, kompletność, moduły, zakładki, pułapki              | `brief_card` |
 
 ### Inspiracje i miejsca (`tools/places.ts`)
 
@@ -49,6 +49,18 @@ Zapis planu wymaga etapu `ready` lub `generated`; pierwszy zapis akceptuje brief
 | `preview_app` | `trip_id` | prywatny link podglądu (`/t/podglad-…`), raport jakości, dokument      | `app_preview` |
 | `publish_app` | `trip_id` | stały link, link autora `?a=1`, wersja, propozycja wiadomości do ekipy | –             |
 | `list_trips`  | –         | podróże użytkownika z etapem i linkiem                                 | –             |
+
+### Plan jako dane (`tools/export.ts`, `plan.ts`)
+
+| Narzędzie     | Wejście   | Wynik                                                                                              | W   |
+| ------------- | --------- | -------------------------------------------------------------------------------------------------- | --- |
+| `export_plan` | `trip_id` | krótki tekst + cały plan `TripPlan` w `structuredContent` (`outputSchema`), `next_step` dla agenta | –   |
+- `TripPlan` (`packages/schema/src/plan.ts`, `plan_version: 1`) to projekcja briefu i dokumentu bez warstwy prezentacji: bez motywu i zakładek, `RichText` jako zwykły tekst (link jako „etykieta (https://…)”). Kontrakt publiczny: `docs/plan.schema.json`, generowany z Zoda; test pilnuje aktualności (`UPDATE_PLAN_SCHEMA=1 pnpm test` go przepisuje). `plan_version` rośnie tylko przy zmianie niezgodnej wstecz.
+- Ceny: `Money { display, amount, currency, unit }`. Liczby pochodzą z opcjonalnych pól `amount`/`currency`/`unit` w `offers` (pozycje i `budget`) i `tickets`; tekstu nigdy nie parsujemy (brak liczby = `amount: null`). Kwota bez waluty nie przechodzi walidacji dokumentu.
+- `assumptions`: pola briefu `assumed`/`inferred` (także domyślne z silnika onboardingu); `confirmed` i `unknown` pomijane.
+- `next_actions` buduje serwer według stałych reguł: `confirm` (każde założenie, bez zgody), `book` (bilet `to_book`, zgoda, `due_by` = `book_by`), `arrange` (pozycja listy z reguły pułapki, zgoda), `check_price` (oferty lotów i noclegów, bez zgody). Zasada: co kosztuje pieniądze albo wymaga danych osobowych → `requires_approval: true`.
+- Status: `draft` → `previewed` (był `preview_app`) → `published` (z `url` i `version`). Działa od pierwszego zapisanego dnia; błędy walidacji wracają jak w `preview_app`, z krokiem naprawy.
+- Tryb `output: "plan"` (pole `brief.output`): wywiad i zapis dni/modułów bez zmian, ale `get_planning_context` nie proponuje motywu, NEXT STEP po ostatnim module prowadzi do `export_plan` zamiast `preview_app`, a modelowi mówimy, żeby pomijał teksty zakładek. Aplikację można zbudować później (`preview_app`).
 
 ## Składanie podróży (`assemble.ts`)
 

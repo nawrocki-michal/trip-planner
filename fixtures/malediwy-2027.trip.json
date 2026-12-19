@@ -668,6 +668,9 @@
       "type": "offers",
       "budget": {
         "estimate": "≈ PLN 7,000",
+        "amount": 7000,
+        "currency": "PLN",
+        "unit": "person",
         "limit": "PLN 8,000",
         "note": "Flight about **PLN 3,300**, 9 nights in a guesthouse on a local island, two excursions and the **Green Tax**. A resort multiplies the cost several times."
       },
@@ -679,6 +682,9 @@
               "name": "Guesthouse on Maafushi",
               "area": "Kaafu Atoll, 30 min by boat from airport",
               "price": "from USD 36/night",
+              "amount": 36,
+              "currency": "USD",
+              "unit": "night",
               "url": "https://resortlife.travel/guesthouse/summer-villa-guest-house",
               "note": "The cheapest base: a tourist beach and plenty of excursion agencies.",
               "source_ids": ["summer-villa", "maafushi-guesthouses"]
@@ -707,6 +713,9 @@
             {
               "name": "flydubai via Dubai",
               "price": "from PLN 3,269/person",
+              "amount": 3269,
+              "currency": "PLN",
+              "unit": "person",
               "url": "https://www.flydubai.com/en-pl/flights-from-warsaw-to-male/",
               "note": "Lowest return fare; check what baggage the fare includes.",
               "source_ids": ["flydubai-waw-mle"]
@@ -714,6 +723,9 @@
             {
               "name": "Air Arabia via Sharjah",
               "price": "from PLN 2,877/person",
+              "amount": 2877,
+              "currency": "PLN",
+              "unit": "person",
               "url": "https://flights.airarabia.com/en-pl/flights-from-warsaw-to-male",
               "note": "Sample off-season prices – higher for July.",
               "source_ids": ["airarabia-waw-mle"]

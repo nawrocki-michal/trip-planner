@@ -9,6 +9,12 @@ Aktualizacja: 2026-12-18. Statusy faz i punktów: [`ROADMAP.md`](../ROADMAP.md).
 - Testy: 109 Vitest + 1 z Postgresem, 24 Playwright renderera, 6 e2e widgetów.
 - **Publiczne demo aplikacji podróży działa:** https://trip-planner-web-5xf.pages.dev (landing + 6 podróży demo). Serwer MCP i OAuth **nie są** hostowane – każdy stawia własny.
 
+## Plan jako dane (18.12)
+
+- Nowe narzędzie `export_plan` i tryb `start_trip({ output: "plan" })` – plan jako zwalidowany JSON dla innego agenta, bez budowania aplikacji. Opis: README → „Use the plan as data”, szczegóły: [`tech/04-serwer-mcp.md`](tech/04-serwer-mcp.md) → „Plan jako dane”, kontrakt: [`plan.schema.json`](plan.schema.json).
+- Na test z Viktorem (wt 22.12): agent dostaje `assumptions` do potwierdzenia i `next_actions` z `requires_approval`. Ceny są liczbami tylko tam, gdzie model je wpisał – w nowych planach model jest o to proszony, stare plany mają `amount: null`.
+- Do obserwacji w teście: czy model wypełnia liczby obok tekstu ceny; czy lista `confirm` (wszystkie założenia, także domyślne tempo czy godzina startu) nie jest za długa dla agenta – ewentualnie zawęzić do pól ważnych dla rezerwacji.
+
 ## Publiczne demo (18.12)
 
 - **Supabase:** projekt `trip-planner` (`upuuqteevecqbzwkujtx`, eu-central-1). Schemat z migracji serwera (z wpisami w `schema_migrations`, więc przyszły serwer MCP nie powtórzy migracji), publiczny bucket `trips`, tabela `events` dla statystyk.

@@ -58,6 +58,7 @@ const LEADS = new Set([
   'update_day',
   'preview_app',
   'publish_app',
+  'export_plan',
 ]);
 
 describe('from the first message to a published link (Kronplatz)', () => {
@@ -253,6 +254,10 @@ describe('from the first message to a published link (Kronplatz)', () => {
     // Same link for the next version
     const again = await call('publish_app', { trip_id });
     expect(again.data).toMatchObject({ url, version: 2 });
+    // The same trip as data for another agent: published, with the link and version.
+    const exported = await call('export_plan', { trip_id });
+    expect(exported.isError, exported.text).toBe(false);
+    expect(exported.data).toMatchObject({ status: 'published', version: 2, url, plan_version: 1 });
     const list = await call('list_trips');
     expect(list.text).toContain(url);
     expect((await call('get_next_questions', { trip_id })).data.stage).toBe('generated');
