@@ -50,6 +50,11 @@ export const FIELD_SCHEMAS = {
         .string()
         .regex(/^\d{4}-(0[1-9]|1[0-2])$/)
         .optional(),
+      /** With `month`: "late March" → part "late"; the proposed days then start in that part. */
+      part: z
+        .enum(['early', 'mid', 'late'])
+        .optional()
+        .describe('With month only: which part of the month the user named ("late March" → "late").'),
       length_days: z.number().int().min(1).max(60).optional(),
       flexible: z.boolean().default(false),
     })

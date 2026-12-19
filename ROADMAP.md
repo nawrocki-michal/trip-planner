@@ -166,6 +166,8 @@ Rozmiary: **S** – kilka dni, **M** – ok. tydzień, **L** – 2+ tygodnie (pr
 - [x] Tryb `start_trip({ output: "plan" })`: od wywiadu do eksportu bez budowania aplikacji.
 - [x] Testy: projekcja na 6 fixture'ach, ceny, założenia, akcje, pełna ścieżka MCP w trybie `plan`, cudza podróż.
 - [ ] Test z agentem zewnętrznym (agent w Slacku, przez własny serwer MCP) – ludzie.
+  - 19.12, drugie i trzecie przejście: agent planował z pamięci i pomijał miejsca oraz eksport. Teraz serwer wymaga miejsc przed planem i eksportu przed odpowiedzią; tryb `plan` kończy się eksportem i prywatnym podglądem naraz; zgody w `next_actions` z danych reguł (`approval`); dopasowanie miejsc po nazwach lokalnych (Nominatim `namedetails`). Trzecie przejście: 8 potwierdzonych miejsc, 3 dni × 3 warianty, eksport bez błędów walidacji.
+  - 19.12, pierwsze przejście: od wywiadu do eksportu i podglądu bez błędów walidacji. Poprawione po nim: geokoder (opis w `hint`, miasto w nazwie, puste wyniki w cache), plan JSON także w tekście wyniku, „koniec miesiąca” w datach, CSP w serwerze deweloperskim renderera. Zostało: drugie przejście po poprawkach, publikacja, krok z lotami i budżetem.
 
 **Status:** 🟢 Kod i testy gotowe; czeka na test z zewnętrznym agentem.
 

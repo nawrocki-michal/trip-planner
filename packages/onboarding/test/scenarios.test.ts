@@ -270,6 +270,11 @@ describe('brief mechanics', () => {
       expect(nextQuestions(b).questions.map((q) => q.id)).not.toContain('R2');
     });
 
+    test('"late March" starts in the last part of the month', () => {
+      const b = answer({ month: '2027-03', part: 'late', length_days: 3 });
+      expect(b.fields.dates?.value).toMatchObject({ start: '2027-03-27', end: '2027-03-29', part: 'late' });
+    });
+
     test('the length the user gave is kept', () => {
       const b = answer({ month: '2027-07', length_days: 11 });
       expect(b.fields.dates?.value).toMatchObject({ start: '2027-07-03', end: '2027-07-13' });

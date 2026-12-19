@@ -54,7 +54,6 @@ describe('plan only (output: "plan"): from the interview to export_plan without 
     expect(ctx.data.output).toBe('plan');
     expect(ctx.data.theme).toBeUndefined();
     expect(ctx.data.next_step).toContain('export_plan');
-    expect(ctx.data.next_step).not.toContain('preview_app');
 
     let last = await step('save_itinerary', { trip_id, days: fx.days, sources: fx.sources });
     const toWrite = last.data.missing_modules as string[];
@@ -65,7 +64,9 @@ describe('plan only (output: "plan"): from the interview to export_plan without 
       last = await step('save_module', { trip_id, module: mod });
     }
     expect(last.data.missing_modules).toEqual([]);
-    expect(last.data.next_step).toBe(`Everything is saved. Call export_plan (trip_id: ${trip_id}).`);
+    expect(last.data.next_step).toContain(
+      `Before you reply to the user, call export_plan (trip_id: ${trip_id}) and then preview_app`,
+    );
 
     const exp = await step('export_plan', { trip_id });
     const { next_step, ...plan } = exp.data;
@@ -80,12 +81,20 @@ describe('plan only (output: "plan"): from the interview to export_plan without 
     expect(parsed.next_actions.some((a) => a.requires_approval)).toBe(true);
     expect(next_step).toContain('requires_approval: true');
     expect(next_step).toContain('preview_app');
+    // Hosts that pass the model only text (no structuredContent) still get the whole plan.
+    const json = exp.text.slice(exp.text.indexOf('\n{"plan_version"') + 1);
+    expect(TripPlan.parse(JSON.parse(json))).toEqual(parsed);
     expect(exp.text).toContain('require the user');
 
-    // No app was built: preview_app never called, nothing published.
-    expect(calls).not.toContain('preview_app');
-    expect((await srv.repo.getTrip('dev-user', trip_id))!.draft.preview_slug).toBeUndefined();
-    expect(srv.blobs.items.size).toBe(0);
+    expect(next_step).toMatch(/^Do not reply yet: call preview_app/);
+
+    // Data and a private app preview in one go; nothing is published.
+    const preview = await step('preview_app', { trip_id });
+    expect(preview.data.preview_url).toEqual(expect.stringContaining('/t/preview-'));
+    expect(preview.data.next_step).toContain('summary from export_plan');
+    expect(preview.data.next_step).toContain('only when the user explicitly asks');
+    expect(calls).not.toContain('publish_app');
+    expect((await srv.repo.getTrip('dev-user', trip_id))!.published_version).toBe(0);
 
     // The tool advertises its output schema to MCP clients.
     const { tools } = await client.listTools();
@@ -98,6 +107,40 @@ describe('plan only (output: "plan"): from the interview to export_plan without 
     });
     await client.close();
   }, 60_000);
+});
+
+describe('places before the plan', () => {
+  test('must-see places go on the map before planning, unless none were found', async () => {
+    const { client, call } = await connect(srv.url);
+    const start = await call('start_trip', {
+      description: 'Lisbon offsite, plan only.',
+      output: 'plan',
+      known: [
+        { field: 'destination', value: { name: 'Lisbon', countries: ['PT'] } },
+        { field: 'dates', value: { start: '2027-03-25', end: '2027-03-27' } },
+        { field: 'party', value: { adults: 6 } },
+        { field: 'trip_types', value: ['city'] },
+        { field: 'must_see', value: ['Cristo Rei'] },
+      ],
+    });
+    const trip_id = start.data.trip_id as string;
+    let r = start;
+    for (let i = 0; i < 12 && (r.data.questions as unknown[]).length; i++) {
+      const fields = (r.data.questions as { fields: string[] }[]).flatMap((q) => q.fields);
+      r = await call('update_brief', {
+        trip_id,
+        answers: fields.map((field) => ({ field, dont_know: true })),
+      });
+    }
+    const gated = await call('get_planning_context', { trip_id });
+    expect(gated.data.places_needed).toBe(true);
+    expect(gated.data.next_step).toContain('propose_places');
+    expect(gated.data.day_schema).toBeUndefined();
+
+    const skipped = await call('get_planning_context', { trip_id, skip_places: true });
+    expect(skipped.data.day_schema).toBeDefined();
+    await client.close();
+  });
 });
 
 describe('export_plan errors', () => {

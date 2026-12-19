@@ -1,6 +1,7 @@
 # Curated destination traps: documents, health, money, power, food, ski.
 
 - id: it-ski-liability
+  approval: true
   when: { all: [{ fact: dest_countries, includes: IT }, { field: trip_types, includes: ski }] }
   checklist:
     title: Third-party liability insurance for skiing
@@ -13,6 +14,7 @@
     - { title: "Polish MFA – Italy, travel advice", url: "https://www.gov.pl/web/dyplomacja/wlochy" }
 
 - id: eu-ehic
+  approval: true
   when: { all: [{ fact: abroad, eq: true }, { fact: dest_ehic, eq: true }] }
   checklist:
     title: European Health Insurance Card (EHIC)
@@ -24,6 +26,7 @@
       }
 
 - id: uk-eta
+  approval: true
   when: { fact: dest_countries, includes: GB }
   checklist:
     title: UK Electronic Travel Authorisation (ETA)
@@ -35,6 +38,7 @@
       }
 
 - id: us-esta
+  approval: true
   when: { fact: dest_countries, includes: US }
   checklist:
     title: ESTA for the USA
@@ -43,6 +47,7 @@
     - { title: ESTA – official application, url: "https://esta.cbp.dhs.gov/" }
 
 - id: entry-requirements
+  approval: true
   when:
     all:
       - { fact: dest_non_eu, eq: true }
@@ -57,6 +62,7 @@
       }
 
 - id: kids-documents
+  approval: true
   when: { all: [{ fact: has_kids, eq: true }, { fact: abroad, eq: true }] }
   checklist:
     title: A travel document for every child
@@ -95,6 +101,7 @@
       }
 
 - id: diet-confirm-stay
+  approval: true
   advice: true
   when: { all: [{ fact: has_diet, eq: true }, { field: stays, known: true }] }
   checklist:

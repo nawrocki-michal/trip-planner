@@ -47,7 +47,14 @@ function tripRoutes(): Plugin {
           if (!response) return next();
           res.statusCode = response.status;
           response.headers.forEach((v, k) => {
-            res.setHeader(k, v);
+            // Dev only: Vite injects CSS as <style> tags, which the production CSP (style-src 'self')
+            // blocks. Production serves built CSS files, so the policy there stays strict.
+            res.setHeader(
+              k,
+              k === 'content-security-policy'
+                ? v.replace("style-src 'self'", "style-src 'self' 'unsafe-inline'")
+                : v,
+            );
           });
           res.end(Buffer.from(await response.arrayBuffer()));
         } catch (err) {

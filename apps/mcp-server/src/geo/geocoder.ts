@@ -14,6 +14,8 @@ export interface GeoResult {
   provider_id: string;
   /** ISO 3166-1 alpha-2, upper case, when the provider gives it. */
   country?: string;
+  /** Other names of the place (local, official, other languages), used only for matching. */
+  alt_names?: string[];
 }
 
 export interface GeoQuery {
@@ -41,9 +43,14 @@ const normalize = (s: string) =>
 /** 0–1: how well a result matches the requested name and area. */
 export function confidence(q: GeoQuery, r: GeoResult): number {
   const want = new Set(normalize(q.name));
-  const got = new Set(normalize(r.name));
-  const common = [...want].filter((w) => got.has(w)).length;
-  let score = want.size ? common / Math.max(want.size, Math.min(got.size, want.size + 2)) : 0;
+  // The provider may answer in English ("Flea Market") for a local name ("Feira da Ladra"):
+  // the best match among all its names counts.
+  const nameScore = (name: string) => {
+    const got = new Set(normalize(name));
+    const common = [...want].filter((w) => got.has(w)).length;
+    return want.size ? common / Math.max(want.size, Math.min(got.size, want.size + 2)) : 0;
+  };
+  let score = Math.max(nameScore(r.name), ...(r.alt_names ?? []).map(nameScore));
   if (q.near) {
     const km = haversineKm(q.near, r);
     if (km > 150) score *= 0.3;
@@ -96,19 +103,40 @@ export class NominatimGeocoder implements Geocoder {
     return run;
   }
 
+  /**
+   * Tries the most precise query first and stops at the first hit:
+   * 1. the bare name inside the destination's box (models often repeat the city in the name or put a
+   *    description in `hint`, and "Cristo Rei, Lisbon" picks a namesake while the statue is in Almada),
+   * 2. name + hint (skipped when the name already contains the hint),
+   * 3. the bare name anywhere, the box only as a preference.
+   */
   private async request(q: GeoQuery): Promise<GeoResult[]> {
+    const hint = q.hint?.trim();
+    const attempts: { text: string; bounded: boolean }[] = [];
+    if (q.near) attempts.push({ text: q.name, bounded: true });
+    if (hint && !q.name.toLowerCase().includes(hint.toLowerCase()))
+      attempts.push({ text: `${q.name}, ${hint}`, bounded: false });
+    attempts.push({ text: q.name, bounded: false });
+    for (const [i, a] of attempts.entries()) {
+      if (i > 0) await new Promise((r) => setTimeout(r, this.minIntervalMs));
+      const rows = await this.query(a.text, q.near, a.bounded);
+      if (rows.length) return rows;
+    }
+    return [];
+  }
+
+  private async query(text: string, near: GeoQuery['near'], bounded: boolean): Promise<GeoResult[]> {
     const u = new URL('/search', this.baseUrl);
-    u.searchParams.set('q', q.hint ? `${q.name}, ${q.hint}` : q.name);
+    u.searchParams.set('q', text);
     u.searchParams.set('format', 'jsonv2');
     u.searchParams.set('limit', '3');
     u.searchParams.set('accept-language', 'en');
     u.searchParams.set('addressdetails', '1');
-    if (q.near) {
+    u.searchParams.set('namedetails', '1');
+    if (near) {
       const d = 0.5;
-      u.searchParams.set(
-        'viewbox',
-        `${q.near.lng - d},${q.near.lat + d},${q.near.lng + d},${q.near.lat - d}`,
-      );
+      u.searchParams.set('viewbox', `${near.lng - d},${near.lat + d},${near.lng + d},${near.lat - d}`);
+      if (bounded) u.searchParams.set('bounded', '1');
     }
     const res = await this.fetchImpl(u, { headers: { 'user-agent': `Trip Planner/1.0 (${this.contact})` } });
     if (!res.ok) throw new Error(`nominatim ${res.status}`);
@@ -122,6 +150,7 @@ export class NominatimGeocoder implements Geocoder {
       category?: string;
       type?: string;
       address?: { country_code?: string };
+      namedetails?: Record<string, string>;
     }[];
     return rows.map((r) => ({
       name: r.name || r.display_name.split(',')[0]!,
@@ -132,6 +161,7 @@ export class NominatimGeocoder implements Geocoder {
       provider: this.provider,
       provider_id: `${r.osm_type}/${r.osm_id}`,
       ...(r.address?.country_code ? { country: r.address.country_code.toUpperCase() } : {}),
+      ...(r.namedetails ? { alt_names: [...new Set(Object.values(r.namedetails))].slice(0, 20) } : {}),
     }));
   }
 }
@@ -213,7 +243,8 @@ export class CachedGeocoder implements Geocoder {
     const hit = await this.repo.cacheGet(this.provider, key, 30);
     if (hit) return hit as GeoResult[];
     const results = await this.inner.search(q);
-    await this.repo.cachePut(this.provider, key, results);
+    // An empty answer is not cached: a retry with the same name must reach the provider again.
+    if (results.length) await this.repo.cachePut(this.provider, key, results);
     return results;
   }
 }

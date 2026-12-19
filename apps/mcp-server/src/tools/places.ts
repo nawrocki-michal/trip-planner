@@ -167,7 +167,12 @@ export function registerPlaceTools(server: McpServer, env: ToolEnv): void {
                 .min(2)
                 .max(80)
                 .describe('Place name as written, e.g. "Pastéis de Belém".'),
-              hint: z.string().trim().max(80).optional().describe('City or area, e.g. "Lisbon".'),
+              hint: z
+                .string()
+                .trim()
+                .max(80)
+                .optional()
+                .describe('City or area only, e.g. "Almada". Not a description of the place.'),
             }),
           )
           .min(1)
@@ -269,7 +274,7 @@ export function registerPlaceTools(server: McpServer, env: ToolEnv): void {
           directions.length
             ? `Destinations from the inspirations: ${directions.map((d) => `${d.name} (${d.count})`).join(', ')}. Suggest 2–3 destinations to the user; save the choice as destination.`
             : null,
-          'Show the list and ask which places are right. Then confirm_places.',
+          'If the user already asked for these places (their inspiration or must-see list), confirm the right matches with confirm_places without asking again; otherwise show the list and ask which places are right, then confirm_places.',
         ];
         return ok(text.filter(Boolean).join('\n\n'), {
           trip_id,
