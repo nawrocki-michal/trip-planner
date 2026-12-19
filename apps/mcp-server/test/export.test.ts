@@ -65,7 +65,9 @@ describe('plan only (output: "plan"): from the interview to export_plan without 
       last = await step('save_module', { trip_id, module: mod });
     }
     expect(last.data.missing_modules).toEqual([]);
-    expect(last.data.next_step).toBe(`Everything is saved. Call export_plan (trip_id: ${trip_id}).`);
+    expect(last.data.next_step).toContain(
+      `Before you reply to the user, call export_plan (trip_id: ${trip_id})`,
+    );
 
     const exp = await step('export_plan', { trip_id });
     const { next_step, ...plan } = exp.data;
@@ -101,6 +103,40 @@ describe('plan only (output: "plan"): from the interview to export_plan without 
     });
     await client.close();
   }, 60_000);
+});
+
+describe('places before the plan', () => {
+  test('must-see places go on the map before planning, unless none were found', async () => {
+    const { client, call } = await connect(srv.url);
+    const start = await call('start_trip', {
+      description: 'Lisbon offsite, plan only.',
+      output: 'plan',
+      known: [
+        { field: 'destination', value: { name: 'Lisbon', countries: ['PT'] } },
+        { field: 'dates', value: { start: '2027-03-25', end: '2027-03-27' } },
+        { field: 'party', value: { adults: 6 } },
+        { field: 'trip_types', value: ['city'] },
+        { field: 'must_see', value: ['Cristo Rei'] },
+      ],
+    });
+    const trip_id = start.data.trip_id as string;
+    let r = start;
+    for (let i = 0; i < 12 && (r.data.questions as unknown[]).length; i++) {
+      const fields = (r.data.questions as { fields: string[] }[]).flatMap((q) => q.fields);
+      r = await call('update_brief', {
+        trip_id,
+        answers: fields.map((field) => ({ field, dont_know: true })),
+      });
+    }
+    const gated = await call('get_planning_context', { trip_id });
+    expect(gated.data.places_needed).toBe(true);
+    expect(gated.data.next_step).toContain('propose_places');
+    expect(gated.data.day_schema).toBeUndefined();
+
+    const skipped = await call('get_planning_context', { trip_id, skip_places: true });
+    expect(skipped.data.day_schema).toBeDefined();
+    await client.close();
+  });
 });
 
 describe('export_plan errors', () => {

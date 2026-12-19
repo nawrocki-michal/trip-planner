@@ -7,7 +7,7 @@ import { fail, isResult, loadTrip, ok, type ToolEnv, TripId, withNextStep } from
 import { checkTrip } from './planning.ts';
 
 const EXPORT_STEP =
-  "Give the user a short summary. The full plan is the JSON in this result (second text block, also structured content). Before acting on it, confirm the items in `assumptions` with the user. Never act on a `next_actions` item with `requires_approval: true` without the user's explicit yes.";
+  "Give the user a short summary from this result: the days in one line each, the `assumptions` to confirm (field: value) and the `next_actions` that require approval. The full plan is the JSON in this result (second text block, also structured content). Before acting on it, confirm the items in `assumptions` with the user. Never act on a `next_actions` item with `requires_approval: true` without the user's explicit yes.";
 
 export function registerExportTools(server: McpServer, env: ToolEnv): void {
   const origin = env.config.APP_ORIGIN.replace(/\/$/, '');

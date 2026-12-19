@@ -121,6 +121,8 @@ function planningStep(trip: Trip, draft: Draft, problems: ValidationProblem[]): 
     return `Save the next module with save_module: ${missing.join(', ')} (each in a separate call).${noTab} Tell the user only briefly what you are working on.`;
   if (problems.length)
     return `Fix the problems listed above (save_itinerary, update_day or save_module), then ${finish(trip)}.`;
+  if (planOnly(trip))
+    return `Everything is saved. Before you reply to the user, call export_plan (trip_id: ${trip.id}): the plan is not finished until it is exported, and your summary (days, assumptions, what needs approval) must come from its result.`;
   return `Everything is saved. Call ${finish(trip)} (trip_id: ${trip.id}).`;
 }
 
@@ -172,15 +174,46 @@ export function registerPlanningTools(server: McpServer, env: ToolEnv): void {
         'active app modules with their content schemas, the Day schema and writing rules.',
         'After this: research facts on the web, then save_itinerary and save_module for every active module.',
       ].join(' '),
-      inputSchema: z.object({ trip_id: TripId }),
+      inputSchema: z.object({
+        trip_id: TripId,
+        skip_places: z
+          .boolean()
+          .default(false)
+          .describe('Only when propose_places found none of the places: plan without them.'),
+      }),
       annotations: { readOnlyHint: false, openWorldHint: false },
     },
-    async ({ trip_id }) => {
+    async ({ trip_id, skip_places }) => {
       return withTrip(env, trip_id, async (trip) => {
         if (trip.brief.stage !== 'ready' && trip.brief.stage !== 'generated')
           return fail(
             `The brief is not ready (stage: ${trip.brief.stage}). First finish the questions (get_next_questions).`,
           );
+        // Places from the user's inspirations go on the map before the plan is written: agents
+        // that know the destination well tend to skip this and plan from memory.
+        if (!skip_places) {
+          const [all, inspirations] = await Promise.all([
+            env.repo.listPlaces(trip_id),
+            env.repo.listInspirations(trip_id),
+          ]);
+          const mustSee = fieldValue(trip.brief, 'must_see') ?? [];
+          if ((inspirations.length || mustSee.length) && !all.length)
+            return ok(
+              ...withNextStep(
+                "The places from the user's inspirations and must-see list are not on the map yet.",
+                { trip_id, places_needed: true },
+                `Before planning: call propose_places (trip_id: ${trip_id}) with the specific places from the inspirations and the must-see list (bare names; hint = the city or area only), then confirm_places, then get_planning_context again. If propose_places finds none of them, call get_planning_context with skip_places: true.`,
+              ),
+            );
+          if (all.length && all.every((p) => p.status === 'proposed'))
+            return ok(
+              ...withNextStep(
+                `Proposed places are waiting for confirmation: ${all.map((p) => `${p.data.name} [${p.id}]`).join(', ')}.`,
+                { trip_id, places_needed: true },
+                `Call confirm_places (trip_id: ${trip_id}): confirm the places the user already asked for (inspiration or must-see) without asking again, reject wrong matches, then get_planning_context again.`,
+              ),
+            );
+        }
         const brief = trip.brief.accepted_at ? trip.brief : acceptBrief(trip.brief, env.now());
         if (brief !== trip.brief) await env.repo.updateTrip(env.user.id, trip_id, { brief });
 
@@ -470,7 +503,7 @@ export function registerPlanningTools(server: McpServer, env: ToolEnv): void {
           trip,
           draft,
           (p) => p.startsWith('modules') || p.startsWith('tabs') || p.startsWith('sources'),
-          `Module ${mod.type} (${mod.id}) saved.${missing.length ? ` Still missing: ${missing.join(', ')}.` : ` All active modules have content – time for ${finish(trip)}.`}`,
+          `Module ${mod.type} (${mod.id}) saved.${missing.length ? ` Still missing: ${missing.join(', ')}.` : ` All active modules have content – time for ${finish(trip)}${planOnly(trip) ? ', before you reply to the user' : ''}.`}`,
         );
       });
     },
