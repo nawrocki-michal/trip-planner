@@ -186,6 +186,9 @@ export function registerPlaceTools(server: McpServer, env: ToolEnv): void {
         const taken = new Set(existing.map((p) => p.id));
         const proposed: StoredPlace[] = [];
         const notFound: string[] = [];
+        // A failed lookup (provider or cache down) is not "not found": telling the model to rename the
+        // place sends it after the wrong fix.
+        const lookupFailed: string[] = [];
 
         for (const c of candidates.slice(0, budget)) {
           const q = {
@@ -198,6 +201,8 @@ export function registerPlaceTools(server: McpServer, env: ToolEnv): void {
             results = await env.geocoder.search(q);
           } catch (err) {
             console.error('[geocode]', err);
+            lookupFailed.push(c.name);
+            continue;
           }
           const best = results.map((r) => ({ r, conf: confidence(q, r) })).sort((a, b) => b.conf - a.conf)[0];
           if (!best) {
@@ -252,7 +257,12 @@ export function registerPlaceTools(server: McpServer, env: ToolEnv): void {
         const text = [
           proposed.length
             ? `Proposals (${proposed.length}):\n${proposed.map(placeLine).join('\n')}`
-            : 'No places found.',
+            : lookupFailed.length
+              ? 'No places proposed yet.'
+              : 'No places found.',
+          lookupFailed.length
+            ? `Lookup failed on the server (temporary error, not a problem with the names): ${lookupFailed.join(', ')}. Call propose_places again with exactly these candidates; do not rename them or add the city.`
+            : null,
           notFound.length
             ? `Not found: ${notFound.join(', ')}. Ask for a more precise name or the city.`
             : null,
@@ -265,6 +275,7 @@ export function registerPlaceTools(server: McpServer, env: ToolEnv): void {
           trip_id,
           places: proposed.map((p) => ({ ...p.data, status: p.status })),
           not_found: notFound,
+          lookup_failed: lookupFailed,
           directions,
         });
       });
