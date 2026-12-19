@@ -28,6 +28,9 @@
     "url": {
       "type": ["string", "null"]
     },
+    "preview_url": {
+      "type": ["string", "null"]
+    },
     "generated_at": {
       "type": "string",
       "format": "date-time",
@@ -864,6 +867,7 @@
     "status",
     "version",
     "url",
+    "preview_url",
     "generated_at",
     "trip",
     "days",

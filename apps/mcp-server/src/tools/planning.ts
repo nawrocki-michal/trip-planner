@@ -21,6 +21,7 @@ import { assemble, defaultMeta, suggestTheme, trapChecklist } from '../assemble.
 import { cluster, travelMinutes } from '../geo/distance.ts';
 import type { Draft, Trip } from '../store/types.ts';
 import { fail, ok, type ToolEnv, TripId, withNextStep, withTrip } from './common.ts';
+import { buildPreview } from './preview.ts';
 
 export interface Checked {
   doc: TripDocumentInput | null;
@@ -113,7 +114,7 @@ export const planOnly = (trip: Pick<Trip, 'brief'>) => trip.brief.output === 'pl
 const finish = (trip: Trip) => (planOnly(trip) ? 'export_plan' : 'preview_app');
 
 /** The next step while writing the plan: days, then each missing module, then the preview. */
-function planningStep(trip: Trip, draft: Draft, problems: ValidationProblem[]): string {
+function planningStep(trip: Trip, draft: Draft, problems: ValidationProblem[], previewUrl?: string): string {
   if (!draft.days?.length) return `Save the day plan with save_itinerary (trip_id: ${trip.id}).`;
   const missing = missingModules(trip, draft);
   const noTab = planOnly(trip) ? ' No `tab` texts: this trip has no app.' : '';
@@ -122,7 +123,9 @@ function planningStep(trip: Trip, draft: Draft, problems: ValidationProblem[]): 
   if (problems.length)
     return `Fix the problems listed above (save_itinerary, update_day or save_module), then ${finish(trip)}.`;
   if (planOnly(trip))
-    return `Everything is saved. Before you reply to the user, call export_plan (trip_id: ${trip.id}) and then preview_app (trip_id: ${trip.id}): the plan is not finished until it is exported, your summary (days, assumptions, what needs approval) must come from the export, and the private app preview goes with it.`;
+    return previewUrl
+      ? `Everything is saved and the private app preview is ready: ${previewUrl} (not published). Before you reply to the user, call export_plan (trip_id: ${trip.id}): your summary (days, assumptions, what needs approval) must come from the export, and the reply includes this preview link.`
+      : `Everything is saved. Before you reply to the user, call export_plan (trip_id: ${trip.id}) and then preview_app (trip_id: ${trip.id}): the plan is not finished until it is exported, your summary (days, assumptions, what needs approval) must come from the export, and the private app preview goes with it.`;
   return `Everything is saved. Call ${finish(trip)} (trip_id: ${trip.id}).`;
 }
 
@@ -150,14 +153,32 @@ async function saveDraft(
   const brief = accepted.stage === 'generated' ? accepted : { ...accepted, stage: 'generated' as const };
   await env.repo.updateTrip(env.user.id, trip.id, { draft, brief });
   await env.repo.logTripEvent(trip.id, 'generated', env.now());
+  // Plan-only trips: once the plan is complete the server builds the private app preview itself,
+  // so the data and the app always go out together. Asked to do it, agents skipped it when the
+  // user said "don't publish". The preview is not published; a failure here does not fail the save.
+  let previewUrl: string | undefined;
+  if (planOnly(trip) && checked.doc && !checked.problems.length && !missingModules(trip, draft).length) {
+    try {
+      const built = await buildPreview(env, trip, draft, TripDocument.parse(checked.doc));
+      if (built.ok) previewUrl = built.url;
+      else console.error('[preview]', built.text);
+    } catch (err) {
+      console.error('[preview]', err);
+    }
+  }
   const rest = checked.problems.length
     ? `\n\nRemaining problems in the trip (fix before publishing):\n${formatProblems(checked.problems)}`
     : '';
   return ok(
     ...withNextStep(
       `${summary}${rest}`,
-      { saved: true, problems: checked.problems, missing_modules: missingModules(trip, draft) },
-      planningStep(trip, draft, checked.problems),
+      {
+        saved: true,
+        problems: checked.problems,
+        missing_modules: missingModules(trip, draft),
+        ...(previewUrl ? { preview_url: previewUrl } : {}),
+      },
+      planningStep(trip, draft, checked.problems, previewUrl),
     ),
     checked.doc ? { doc: checked.doc } : undefined,
   );

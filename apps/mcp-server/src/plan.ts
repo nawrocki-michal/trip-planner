@@ -28,6 +28,7 @@ export interface PlanInput {
   status: TripPlan['status'];
   version: number | null;
   url: string | null;
+  preview_url?: string | null;
   now: Date;
 }
 
@@ -209,6 +210,7 @@ export function projectPlan(input: PlanInput): TripPlan {
     status: input.status,
     version: input.version,
     url: input.url,
+    preview_url: input.preview_url ?? null,
     generated_at: input.now.toISOString(),
     trip: {
       title: doc.meta.title,
